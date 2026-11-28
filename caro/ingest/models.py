@@ -361,21 +361,30 @@ _FOLD = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZآ", "abcdefghijklmnopqrstuvwxy
 _RUNS_ON = frozenset(n for _make, _model, ns in _RUN17 + _TWO_MAKES for n in ns if n[-1].isdigit())
 
 
-def names(text: str, name: str) -> bool:
-    """Does `text` hold `name` as a model's name? Both as the reader
-    normalizes them, Latin letters case-folded and «آ» read as «ا»."""
+def name_spans(text: str, name: str) -> list[tuple[int, int]]:
+    """Where `text` holds `name` as a model's name, as `names` reads it:
+    each place, as its start and end in the text. The search reads a model
+    whose every place lies inside a longer place of another model's name as
+    no model (`caro.ranking`, the owner's choice of 2026-11-28)."""
     text, name = text.translate(_FOLD), name.translate(_FOLD)
     if name.isdigit():
-        return name in text
+        return [(m.start(), m.end()) for m in re.finditer(re.escape(name), text)]
     runs_on = r"(?!\d)" if name in _RUNS_ON else ""
+    out = []
     for m in re.finditer(_BEFORE + re.escape(name) + runs_on + _ENDING + r"(?!" + _LETTER + ")",
                          text):
         if _NOT_A_MODEL_AFTER.match(text, m.end()):
             continue
         if _NOT_A_MODEL_BEFORE.search(text, 0, m.start()):
             continue
-        return True
-    return False
+        out.append((m.start(), m.end()))
+    return out
+
+
+def names(text: str, name: str) -> bool:
+    """Does `text` hold `name` as a model's name? Both as the reader
+    normalizes them, Latin letters case-folded and «آ» read as «ا»."""
+    return bool(name_spans(text, name))
 
 
 def search_aliases() -> dict[str, tuple[str, ...]]:

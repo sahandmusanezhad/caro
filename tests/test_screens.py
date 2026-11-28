@@ -1561,12 +1561,11 @@ check(f"PN2: {len(_PN_LABELS)} labels as the page draws them, written out: «ه�
       _pn_got == [w for _, w in _PN_LABELS],
       why_pg or str([(k, g) for (k, w), g in zip(_PN_LABELS, _pn_got or []) if g != w]))
 
-# A label a buyer reads, typed back as a query, names the model again: the
-# make's label and the model's, joined by a space. The six whose name holds
-# another model's name that one too (D132). Farda's T5 is the one the
-# measurement found naming none: «فردا موتورز T5» holds none of its names.
-_PN_TWO = {"x33 cross": "x33", "x22 pro": "x22", "x55 pro": "x55", "arrizo 5t sport fl": "arrizo 5t",
-           "tivoli-assembled": "tivoli", "sandero-stepway": "sandero"}
+# A label a buyer reads, typed back as a query, names the model again, and
+# alone: the make's label and the model's, joined by a space. A name that
+# holds another model's names it alone since 2026-11-28 (L1). Farda's T5 is
+# the one the measurement found naming none: «فردا موتورز T5» holds none of
+# its names.
 _pn_labels, why_pl = call("lib/format.ts", "modelLabel", [[p] for mk, md in _pn_pairs for p in (mk, md)])
 _pn_al = search_aliases()
 _pn_P = RuleIntentParser()
@@ -1577,10 +1576,10 @@ for _i, (_mk, _md) in enumerate(_pn_pairs):
     _h = set(_pn_P.parse(_q).model_hints) if _q else set()
     if _want not in _h:
         _pn_none.append((_mk, _md, _q))
-    elif _h != ({_want, _PN_TWO[_want]} if _want in _PN_TWO else {_want}):
+    elif _h != {_want}:
         _pn_bad.append((_q, sorted(_h)))
 check(f"PN3: each of the {len(_pn_pairs)} models' labels, its make's and its own typed as a query, names that model "
-      "again, alone but for the six whose name holds another's -- and Farda's T5, «فردا موتورز T5», names none",
+      "again, alone -- and Farda's T5, «فردا موتورز T5», names none",
       _pn_labels is not None and not _pn_bad and [(m, d) for m, d, _ in _pn_none] == [("Farda", "T5")],
       why_pl or str((_pn_bad[:4], _pn_none[:4])))
 

@@ -42,7 +42,7 @@ from typing import Protocol, Sequence
 import numpy as np
 
 from caro.appraisal import QUANTILES, MarketEstimator, NotBenchmarked, Row
-from caro.ingest.models import _FOLD, MAKE_ALSO, MAKES, names, search_aliases
+from caro.ingest.models import _FOLD, MAKE_ALSO, MAKES, name_spans, names, search_aliases
 from caro.ingest.persian import OTHER_CAPITALS, PROVINCE_SPELLINGS, PROVINCES
 
 # ---------------------------------------------------------------------------
@@ -483,6 +483,24 @@ _NUMBERS_OF: dict[str, frozenset[int]] = {
     "اس": frozenset({3, 5, 7}),
 }
 _NAME_BEFORE = re.compile(r"(?<!\w)(" + "|".join(_NUMBERS_OF) + r")\s*$")
+
+
+# THE LONGER NAME WINS (2026-11-28, the owner's choice on a measurement, L1).
+# A name that held another model's named both: «ام وی ام x22 پرو» read the X22
+# Pro and the X22, and showed the X22s too, and so for the eight whose name
+# holds another's (D132). A model read only by names each of whose places in
+# the query lies inside a longer place where another model's name was read is
+# not read. Named in a place of its own as well, it is: «x22 پرو یا x22» reads
+# both. A model's number alone (206, 131) is read as before. Measured, the
+# predictions locked first: of the 1,939 queries the suites hand the parser,
+# the 28 that named one of the eight and the model inside it read the longer
+# alone, and nothing else changed.
+def _held_by_another(k: str, spans: dict) -> bool:
+    """Is each place where model `k`'s name was read inside a longer place
+    where another model's name was?"""
+    mine = spans.get(k) or []
+    return bool(mine) and all(any(o != k and t[0] <= s[0] and s[1] <= t[1] and t[1] - t[0] > s[1] - s[0]
+                                  for o, ts in spans.items() for t in ts) for s in mine)
 
 
 def _names_model(q: str, alias: str, bare: str) -> bool:
@@ -1059,6 +1077,10 @@ class RuleIntentParser:
         bare = _MONEY.sub(" ", q)
         models = tuple(k for k, al in MODEL_ALIASES.items()
                        if any(_names_model(q, a, bare) for a in al))
+        spans = {k: [s for a in MODEL_ALIASES[k] if a not in _NUMERIC_ALIASES for s in name_spans(q, a)]
+                 for k in models}
+        models = tuple(k for k in models if not _held_by_another(k, spans)
+                       or any(_names_model(q, a, bare) for a in MODEL_ALIASES[k] if a in _NUMERIC_ALIASES))
         # A make is read where no model is named (2026-11-27, the owner's
         # choice on a measurement; caro/ingest/models.py, MAKES), and a
         # company's name reads its own makes after its own (MAKE_ALSO, the
