@@ -1333,8 +1333,9 @@ print("\nrun17's hundred, by name (2026-11-26, the owner's choice on a measureme
 # written out with its first Persian name and its first Latin one -- not read
 # from the table, so that a name dropped from it turns a row red -- and each
 # is asked for by either, the Latin in capitals, under a ceiling. A name that
-# holds another model's name names both: «x22 پرو» is the X22 Pro's and holds
-# the X22's, as measured.
+# holds another model's names it alone since 2026-11-28 (the owner's choice on
+# a measurement, L1): «x22 پرو» is the X22 Pro's, and the X22's name inside it
+# is not read.
 _RN_HUNDRED = [
     ("s7", "هایما اس 7", "haima s7"),
     ("8s", "هایما 8 اس", "haima 8s"),
@@ -1438,20 +1439,15 @@ _RN_HUNDRED = [
     ("lx (sx)", "اکستریم lx", "xtrim lx"),
     ("ario", "آریو", "ario"),
 ]
-_RN_ALSO_FA = {"x33 cross": "x33", "x33s": "x33", "x22 pro": "x22", "x55 pro": "x55",
-               "arrizo 5t sport fl": "arrizo 5t", "tivoli-assembled": "tivoli", "sandero-stepway": "sandero",
-               "gl": "g"}
-_RN_ALSO_LA = {k: v for k, v in _RN_ALSO_FA.items() if k not in ("x33s", "gl")}
 _rn_bad = []
 for _key, _fa, _la in _RN_HUNDRED:
-    for _name, _also in ((_fa, _RN_ALSO_FA), (_la.upper(), _RN_ALSO_LA)):
+    for _name in (_fa, _la.upper()):
         _sp = P.parse(f"{_name} زیر 5 میلیارد")
-        _want = {_key, _also[_key]} if _key in _also else {_key}
-        if set(_sp.model_hints) != _want or _sp.budget_max_toman != 5_000_000_000 or _sp.budget_min_toman:
+        if _sp.model_hints != (_key,) or _sp.budget_max_toman != 5_000_000_000 or _sp.budget_min_toman:
             _rn_bad.append((_name, _sp.model_hints, _sp.budget_max_toman, _sp.budget_min_toman))
-check(f"RN1: each of the {len(_RN_HUNDRED)} is named by its Persian name and by its Latin one in capitals, under "
-      "a ceiling of five billion and no floor; alone, but the eight whose name holds another's, and the six of "
-      "them whose Latin name does", len(_RN_HUNDRED) == 100 and not _rn_bad, str(_rn_bad[:6]))
+check(f"RN1: each of the {len(_RN_HUNDRED)} is named by its Persian name and by its Latin one in capitals, alone, "
+      "under a ceiling of five billion and no floor -- the eight whose name holds another's too",
+      len(_RN_HUNDRED) == 100 and not _rn_bad, str(_rn_bad[:6]))
 _rn_four = [P.parse(f"{n} زیر 10 میلیارد").model_hints
             for n in ("دیگنیتی پرایم", "فیدلیتی پرایم", "جک اس 5", "هایما اس 5", "DIGNITY PRIME", "JAC S5")]
 check("RN2: the four models two makes write -- «Prime» of Dignity and of Fidelity, «S5» of JAC and of Haima -- "
@@ -1603,6 +1599,37 @@ for q, want in [
 ]:
     _sp = P.parse(q)
     check(f"«{q}» → {list(want)}", _sp.model_hints == want, str(_sp.model_hints))
+
+
+# ---------------------------------------------------------------------------
+print("\nthe longer name wins (2026-11-28, the owner's choice on a measurement, L1)")
+# A name that held another model's named both: «ام وی ام x22 پرو» read the X22
+# Pro and the X22. A model whose every place lies inside a longer place where
+# another model's name was read is not read; in a place of its own as well, it
+# is. The eight and the models inside them are written out here.
+_LN = [("ام وی ام x33 کراس", "x33 cross"), ("ام وی ام x33 اس", "x33s"), ("ام وی ام x22 پرو", "x22 pro"),
+       ("ام وی ام x55 پرو", "x55 pro"), ("آریزو 5 تی اسپرت", "arrizo 5t sport fl"), ("تیوولی مونتاژ", "tivoli-assembled"),
+       ("ساندرو استپ وی", "sandero-stepway"), ("اطلس جی ال", "gl"), ("X33 CROSS", "x33 cross"),
+       ("X22 PRO", "x22 pro"), ("X55 PRO", "x55 pro"), ("ARRIZO 5T SPORT", "arrizo 5t sport fl"),
+       ("TIVOLI ASSEMBLED", "tivoli-assembled"), ("SANDERO STEPWAY", "sandero-stepway")]
+_ln_bad = [(q, P.parse(f"{q} زیر 5 میلیارد").model_hints) for q, k in _LN
+           if P.parse(f"{q} زیر 5 میلیارد").model_hints != (k,)]
+check(f"LN1: each of the eight whose name holds another model's is named alone, by its Persian name and by its "
+      f"Latin one in capitals -- {len(_LN)} names, «ام وی ام x22 پرو» the X22 Pro and not the X22",
+      not _ln_bad, str(_ln_bad))
+for q, want, why in [
+    ("ام وی ام x22 پرو یا ام وی ام x22 زیر 2 میلیارد", {"x22 pro", "x22"}, "each in a place of its own: both"),
+    ("تیوولی مونتاژ یا تیوولی زیر 2 میلیارد", {"tivoli-assembled", "tivoli"}, "  the same"),
+    ("اطلس جی ال یا اطلس جی زیر 2 میلیارد", {"gl", "g"}, "  the same"),
+    ("ام وی ام x22 زیر 2 میلیارد", {"x22"}, "the model inside, named alone, is read"),
+    ("آریزو 5 تی زیر 2 میلیارد", {"arrizo 5t"}, "  the same"),
+    ("اطلس جی زیر 2 میلیارد", {"g"}, "  the same"),
+    ("چری تیگو 7 پرو مکس زیر 3 میلیارد", {"tiggo 7", "tiggo7pro max"},
+     "two names that overlap, neither holding the other: both, as before"),
+    ("پژو 206 زیر 1 میلیارد", {"206"}, "a model's number alone is read as before"),
+]:
+    _sp = P.parse(q)
+    check(f"«{q}» → {sorted(want)} ({why})", set(_sp.model_hints) == want, str(_sp.model_hints))
 
 
 # ---------------------------------------------------------------------------

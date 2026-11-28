@@ -3191,12 +3191,11 @@ check(f"MD3: on {RUN}, «سمند», «تارا» and «رانا زیر ۲ می�
 
 # run17's hundred (2026-11-26, the owner's choice on a measurement, M2kc): each
 # asked for by its first Persian name alone shows that model's listings in the
-# served corpus and no other's; the eight whose name holds another model's
-# show the two, as measured. Counted from the served corpus.
+# served corpus and no other's, the eight whose name holds another model's too
+# since 2026-11-28 (the owner's choice on a measurement, L1). Counted from the
+# served corpus.
 from caro.ingest import models as _rn_models                         # noqa: E402
 
-_RN_ALSO = {"X33 Cross": "X33", "X33s": "X33", "X22 Pro": "X22", "X55 Pro": "X55",
-            "Arrizo 5T Sport FL": "Arrizo 5T", "Tivoli-Assembled": "Tivoli", "Sandero-Stepway": "Sandero", "GL": "G"}
 _rn_ids = {}
 for _x in _md_cars:
     _rn_ids.setdefault((_x.make, _x.model), set()).add(_x.listing_id)
@@ -3205,13 +3204,25 @@ for _mk, _md, _ns in _rn_models._RUN17 + _rn_models._TWO_MAKES:
     _q = next(n for n in _ns if any("\u0600" <= ch <= "\u06ff" for ch in n))
     _r = _md_c.get("/api/search", params={"q": _q, "k": 100}).json()
     _got = {e["id"] for e in _r["evidence"] + _r.get("evidence_unchecked", [])}
-    _want = _rn_ids.get((_mk, _md), set()) | (_rn_ids.get((_mk, _RN_ALSO[_md]), set()) if _md in _RN_ALSO else set())
+    _want = _rn_ids.get((_mk, _md), set())
     if _got != _want or not _want:
         _rn_bad.append((_q, len(_got), len(_want)))
 check(f"RN7: on {RUN}, each of the hundred, and each of the four two makes write, asked for by its first "
       "Persian name shows that model's listings -- the four, their make's alone -- and none of another model's, "
-      "but for the eight whose name holds another's, which show the two",
+      "the eight whose name holds another's too",
       len(_rn_models.MODELS) == 117 and not _rn_bad, str(_rn_bad[:6]))
+
+
+# The longer name wins (2026-11-28, the owner's choice on a measurement, L1):
+# the X22 Pro asked for shows its listings and not the X22's; both asked for,
+# each in a place of its own, show both.
+_ln_pro = {e["id"] for e in _md_c.get("/api/search", params={"q": "ام وی ام x22 پرو", "k": 100}).json()["evidence"]}
+_ln_both = {e["id"] for e in _md_c.get("/api/search", params={"q": "ام وی ام x22 پرو یا ام وی ام x22", "k": 100}).json()["evidence"]}
+check(f"LN5: on {RUN}, «ام وی ام x22 پرو» shows the X22 Pro's listings and none of the X22's; «… یا ام وی ام x22» "
+      "shows both",
+      _ln_pro == _rn_ids.get(("MVM", "X22 Pro"), set()) and bool(_ln_pro)
+      and _ln_both == _rn_ids.get(("MVM", "X22 Pro"), set()) | _rn_ids.get(("MVM", "X22"), set()),
+      str((len(_ln_pro), len(_ln_both))))
 
 
 # A make named in the sentence (2026-11-27, the owner's choice on a
