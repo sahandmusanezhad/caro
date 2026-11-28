@@ -136,16 +136,18 @@ an item says so.
    run17's 45 («هایما زیر ۲ میلیارد»); «آ» is read as «ا» («اریزو»); and the
    hundred's names were reviewed («جنسیس» with its make only, «ری را»,
    «هایما x7», «سیتروین»). Left: «کیا» and «سهند» are words too and are read
-   as makes («کیا دارن ماشین میفروشن»); a name that holds another model's
-   names both («x22 پرو» shows the X22s too); and a Divar page whose brand
-   is Genesis is left to the table. The same day, the owner's choice on a
+   as makes («کیا دارن ماشین میفروشن»); and a Divar page whose brand is
+   Genesis is left to the table. The same day, the owner's choice on a
    measurement (G2, D134): «ایران خودرو» reads IKCO, Peugeot and Reera (210 of
    run17's listings, from 104), and «سایپا» Saipa, Atlas and Sahand (81,
    from 75); a filter's make is the corpus's make. The same day, the owner's
    choice on a measurement (N3, D135): the site draws every make and model of
    run17 by a Persian name written for the page («هایما · اس ۷», not «Haima ·
    S7»), and each label, typed back as a query, names its model again but
-   Farda's T5 («فردا موتورز T5»). Offered on 2026-11-02
+   Farda's T5 («فردا موتورز T5»). On 2026-11-28, the owner's choice on a
+   measurement (L1): a name that holds another model's names its own
+   model alone («ام وی ام x22 پرو» the X22 Pro, not the X22s too), and both
+   are read where each is named in a place of its own. Offered on 2026-11-02
    and on 2026-11-26 and not chosen: a short unread name listed as unread.
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item

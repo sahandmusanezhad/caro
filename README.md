@@ -466,7 +466,8 @@ in the printout and here.
 `caro/ranking.py` reads a Persian request with rules, not a model; each rule
 added or changed since D82 was measured on phrasings written for it before it
 was built. It reads the model (by name, as a word of its own, a Latin name
-in capitals too and «آ» as «ا», or by its number where the number stands
+in capitals too and «آ» as «ا», the longer of two names where one holds the
+other since 2026-11-28 («x22 پرو» the X22 Pro alone), or by its number where the number stands
 alone; 117 models, run17's hundred among them since 2026-11-26 and the four
 two makes write, by make and model, since 2026-11-27, so all of run17's 492
 listings are of a model a query can name), the make where no model is named
