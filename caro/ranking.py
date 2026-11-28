@@ -42,7 +42,7 @@ from typing import Protocol, Sequence
 import numpy as np
 
 from caro.appraisal import QUANTILES, MarketEstimator, NotBenchmarked, Row
-from caro.ingest.models import _FOLD, MAKE_ALSO, MAKES, name_spans, names, search_aliases
+from caro.ingest.models import _FOLD, MAKE_ALSO, MAKES, MODELS, name_spans, names, search_aliases
 from caro.ingest.persian import OTHER_CAPITALS, PROVINCE_SPELLINGS, PROVINCES
 
 # ---------------------------------------------------------------------------
@@ -495,6 +495,17 @@ _NAME_BEFORE = re.compile(r"(?<!\w)(" + "|".join(_NUMBERS_OF) + r")\s*$")
 # predictions locked first: of the 1,939 queries the suites hand the parser,
 # the 28 that named one of the eight and the model inside it read the longer
 # alone, and nothing else changed.
+def _key_makes() -> dict[str, str]:
+    """Each search key's make: «sonata» Hyundai, «jac|s5» JAC."""
+    written: dict[str, int] = {}
+    for _mk, md, _n in MODELS:
+        written[md.lower()] = written.get(md.lower(), 0) + 1
+    return {(f"{mk}|{md}" if written[md.lower()] > 1 else md).lower(): mk for mk, md, _n in MODELS}
+
+
+_KEY_MAKE = _key_makes()
+
+
 def _held_by_another(k: str, spans: dict) -> bool:
     """Is each place where model `k`'s name was read inside a longer place
     where another model's name was?"""
@@ -1085,7 +1096,15 @@ class RuleIntentParser:
         # choice on a measurement; caro/ingest/models.py, MAKES), and a
         # company's name reads its own makes after its own (MAKE_ALSO, the
         # owner's choice of the same day): «ایران خودرو» IKCO, Peugeot, Reera.
-        makes = () if models else tuple(mk for mk, ns in MAKES if any(names(q, n) for n in ns))
+        # A make beside a model (2026-11-28, the owner's choice on a
+        # measurement, K1) is one the query names that no model named is
+        # of, nor of its company's makes: Kia in «سوناتا یا کیا», not Hyundai
+        # in «هیوندای سوناتا» nor IKCO in «ایران خودرو 206». It is not read,
+        # and is listed under «نفهمیدیم» below.
+        named = tuple(mk for mk, ns in MAKES if any(names(q, n) for n in ns))
+        own = {_KEY_MAKE[k] for k in models}
+        beside = tuple(mk for mk in named if not ({mk, *MAKE_ALSO.get(mk, ())} & own)) if models else ()
+        makes = () if models else named
         makes = tuple(dict.fromkeys(m for mk in makes for m in (mk, *MAKE_ALSO.get(mk, ()))))
 
         year_min = None
@@ -1232,6 +1251,17 @@ class RuleIntentParser:
                     budget_tail, [(0, len(budget_tail))], tail_spans):
                 if not any(item in u for u in unparsed):
                     unparsed += (item,)
+
+        # A make beside a model is listed by the name it was written by, last,
+        # unless an item listed already holds it: «سوناتا یا کیا» lists «کیا»,
+        # so that a make the search did not ask for is not dropped without a
+        # word. «پراید ایران خودرو تبریز» lists the plant's phrase alone.
+        for mk in beside:
+            at = [t for n in dict(MAKES)[mk] for t in name_spans(q, n)]
+            if at:
+                s, e = min(at, key=lambda t: (t[0], -t[1]))
+                if not any(q[s:e] in u for u in unparsed):
+                    unparsed += (q[s:e],)
 
         return IntentSpec(
             raw_query=query, budget_max_toman=budget_max,
