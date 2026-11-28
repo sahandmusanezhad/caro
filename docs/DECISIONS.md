@@ -10435,3 +10435,96 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); the
 longer name reaches a site once the server serves `main`.
+
+## D137 — A make named beside a model it is not of is listed as not understood, «سوناتا یا کیا» listing «کیا», by the owner's choice on a measurement (K1)
+
+A make is read only where no model is named (D133). So «سوناتا یا کیا زیر 3
+میلیارد» read the Sonata and dropped Kia without a word: the clause held a
+model's name, and so counted as understood. Asked after D136 which round to
+take next, the owner chose this one.
+
+**Measured** on `main` at `520957a`. The predictions were written and locked
+on 2026-11-28 at 20:26:21Z (sha256 `0530276c…`), with the candidates (sha256
+`39684acf…`) and with the suites' 1,948 queries and 314 listing texts,
+gathered on that commit (sha256 `45293a6e…`). Of the 1,948 queries, 9 named a
+model and a make that is not its own: «پراید با جک و زاپاس», and eight «پراید
+ایران خودرو <a plant>» whose «نفهمیدیم» already lists the plant's phrase. A
+make named is a model's own where a model named is of that make or of its
+company's makes (D134): Hyundai in «هیوندای سوناتا», IKCO in «ایران خودرو 206».
+Any other is beside it. Each rule was written into a copy of the repository
+of its own:
+
+    K0    today
+    K1    a make beside a model is listed under «نفهمیدیم» by the name it
+          was written by, last, unless an item listed already holds it
+    K2    a make beside a model is read as an alternative, with its
+          company's makes: a listing of a model named or of such a make is a
+          candidate, in the evidence and in the ranked path's filter; the
+          panel draws it as «یا برند»; a filter's make or model clears it
+
+    cells                                                    K0     K1     K2
+    13 made sentences: the make beside the model listed        0      8      0
+    the same: the make read as an alternative                 0      0      8
+    the suites' 1,948 queries, read differently                       1      9
+    the suites' 314 listing texts, read differently                   0      0
+    «سوناتا یا کیا» on run17, listings                          4      4     12
+    «پراید با جک و زاپاس» on run17, listings                    1      1     16
+    «سوناتا یا ایران خودرو» on run17, listings                  4      4    214
+
+The one query K1 reads differently is «پراید با جک و زاپاس», which now lists
+«جک». The eight with a plant's phrase read as before, the phrase holding the
+make's name. K2 reads all nine differently: the jack's «جک» would show
+fifteen JACs, and the plant's phrases would show IKCO's, Peugeot's and
+Reera's 210 beside the Pride. With a filter's make Hyundai, «سوناتا یا کیا»
+shows the Sonata's 4 under every rule. Under K2 the ranked path's filter
+passes a Kia beside the Sonata. Under K0 and K1 it does not.
+
+Seven of the ten predictions held. The three that failed all fail on one
+item, and it is today's. «یه سوناتا برای سهند زیر 3 میلیارد» lists «یه سونا »
+under «نفهمیدیم» under every rule, where the predictions said that nothing
+would be listed under K0, «سهند» alone under K1, and nothing under K2. «یه
+سوناتا زیر 3 میلیارد» lists it too, and «سوناتا زیر 3 میلیارد» and «یه سوناتا»
+do not: the budget's reading cuts the «تا» out of «سوناتا» after «یه», so that
+the clause left holds no model's name. With that item set aside, each of the
+three read as predicted. Put to the owner, the owner chose K1, and chose the
+«یه سونا» item as the next round.
+
+Merged on 2026-11-28 in #80:
+
+    commit    what it does                                          suites    bare
+    a067cae   the make beside a model, the rows, the counts           4217    3439
+    76cb9f4   the README and the roadmap's parser item                4217    3439
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as K1 was measured.
+
+**The rule** (`caro/ranking.py`). `_KEY_MAKE` gives each search key's make. A
+make the query names is beside the models named where none of them is of the
+make or of its company's makes. Such a make is still not read, and it is
+listed under «نفهمیدیم» by the name it was written by, last, unless an item
+listed already holds it.
+
+**Tests** (`tests/test_ranking.py`): eleven made sentences. The makes beside
+a model are listed («کیا», «هایما», «پژو», «ایران خودرو»), and «جک» is pinned
+as the cost. The models' own makes list nothing, nor does a sentence of two
+models. The plant's phrase holds the make's name.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 8, all caught. They were nothing listed; a company's
+makes left out of «own»; a make listed though an item holds it; a model's
+own make listed too; a make beside a model read as a make; the make's key
+listed in place of the name it was written by; no make taken as a model's
+own; and the four keyed by their model alone in the makes' keys.
+
+**Left.**
+- «یه سوناتا … زیر 3 میلیارد» lists «یه سونا ». That is the owner's next round.
+- A make's name that is a word too is listed beside a model («جک»).
+- D133's other items stand.
+
+**On `main` after `90e2872`**, read on 2026-11-28: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); the
+listed make reaches a site once the server serves `main`.
