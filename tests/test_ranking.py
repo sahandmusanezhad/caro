@@ -1633,6 +1633,30 @@ for q, want, why in [
 
 
 # ---------------------------------------------------------------------------
+print("\na make beside a model is listed as not understood (2026-11-28, the owner's choice on a measurement, K1)")
+# A make is read only where no model is named (D133), so «سوناتا یا کیا»
+# dropped Kia without a word. A make that no model named is of, nor of its
+# company's makes, is listed under «نفهمیدیم» by the name it was written by.
+for q, models, unread, why in [
+    ("سوناتا یا کیا زیر 3 میلیارد", ("sonata",), ("کیا",), "Kia beside the Sonata"),
+    ("پژو 206 یا هایما زیر 1 میلیارد", ("206",), ("هایما",), "  Haima beside the 206, Peugeot its own"),
+    ("جک اس 5 یا هایما زیر 3 میلیارد", ("jac|s5",), ("هایما",), "  JAC its own, Haima beside"),
+    ("دنا یا پژو زیر 1 میلیارد", ("dena",), ("پژو",), "  Peugeot beside IKCO's Dena: a company's makes go one way"),
+    ("سوناتا یا ایران خودرو زیر 3 میلیارد", ("sonata",), ("ایران خودرو",), "  a company's name beside a model"),
+    ("پراید با جک و زاپاس زیر 500 میلیون", ("pride",), ("جک",), "the cost: «جک» a jack, listed"),
+    ("هیوندای سوناتا زیر 3 میلیارد", ("sonata",), (), "a model's own make: nothing listed"),
+    ("سایپا پراید زیر 500 میلیون", ("pride",), (), "  the same"),
+    ("ایران خودرو 206 زیر 1 میلیارد", ("206",), (), "  the 206 is of IKCO's makes"),
+    ("پژو پارس یا سمند زیر 1 میلیارد", ("pars", "samand"), (), "  Peugeot the Pars's own"),
+    ("پراید ایران خودرو تبریز", ("pride",), ("ایران خودرو تبریز",), "the plant's phrase holds the make's name"),
+]:
+    _sp = P.parse(q)
+    check(f"«{q}» → {list(models)}, «نفهمیدیم» {list(unread) or 'nothing'} ({why})",
+          set(_sp.model_hints) == set(models) and _sp.makes == () and _sp.unparsed == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
 print("\nthe hundred's names, reviewed (2026-11-27, the owner's choice on a measurement, B3)")
 # The owner asked the session to review the names of D132's hundred itself;
 # the review's corrections were measured with the round of makes.

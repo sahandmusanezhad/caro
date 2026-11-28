@@ -147,7 +147,12 @@ an item says so.
    Farda's T5 («فردا موتورز T5»). On 2026-11-28, the owner's choice on a
    measurement (L1, D136): a name that holds another model's names its own
    model alone («ام وی ام x22 پرو» the X22 Pro, not the X22s too), and both
-   are read where each is named in a place of its own. Offered on 2026-11-02
+   are read where each is named in a place of its own. The same day, the
+   owner's choice on a measurement (K1): a make named beside a model it is
+   not of is listed under «نفهمیدیم» («سوناتا یا کیا» lists «کیا»), not read;
+   «جک» in «پراید با جک و زاپاس» is listed too. Next, by the owner's choice:
+   «یه سوناتا … زیر 3 میلیارد» lists «یه سونا », the budget's reading cutting
+   the «تا» out of «سوناتا». Offered on 2026-11-02
    and on 2026-11-26 and not chosen: a short unread name listed as unread.
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
