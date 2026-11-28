@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D135, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D136, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -145,7 +145,7 @@ an item says so.
    run17 by a Persian name written for the page («هایما · اس ۷», not «Haima ·
    S7»), and each label, typed back as a query, names its model again but
    Farda's T5 («فردا موتورز T5»). On 2026-11-28, the owner's choice on a
-   measurement (L1): a name that holds another model's names its own
+   measurement (L1, D136): a name that holds another model's names its own
    model alone («ام وی ام x22 پرو» the X22 Pro, not the X22s too), and both
    are read where each is named in a place of its own. Offered on 2026-11-02
    and on 2026-11-26 and not chosen: a short unread name listed as unread.

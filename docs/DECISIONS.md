@@ -10345,3 +10345,93 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); the
 names reach a site once the server serves `main`.
+
+## D136 — The longer name wins: «ام وی ام x22 پرو» reads the X22 Pro and not the X22s too, by the owner's choice on a measurement (L1)
+
+The search read every model whose name a query held as a word of its own, so
+a name that held another model's named both. «ام وی ام x22 پرو» read the X22
+Pro and the X22, and showed the X22s too. The same held for the eight whose
+name holds another's (D132): X33 Cross, X33s, X22 Pro, X55 Pro, Arrizo 5T
+Sport FL, Tivoli-Assembled, Sandero-Stepway and Atlas GL. Asked after D135
+which round to take next, the owner chose this one.
+
+**Measured** on `main` at `5f399c9`. The predictions were written and locked
+on 2026-11-28 at 18:48:17Z (sha256 `d68ca9e5…`), with the candidates (sha256
+`64c1c211…`) and with the suites' 1,939 queries and 314 listing texts,
+gathered on that commit (sha256 `1aa0df55…`). In the table, 27 names of 7
+models are words inside a name of another model, the eight's. Read today, 28
+of the 1,939 queries named one of the eight and the model inside it, each in
+one place. Each rule was written into a copy of the repository of its own:
+
+    L0    today
+    L1    a model read only by names, each of whose places in the query
+          lies inside a longer place where another model's name was read,
+          is not read; a model's number alone (206, 131) is read as today
+
+    cells                                                    L0     L1
+    the eight's 16 names, naming their model alone            2     16
+    both named, each in a place of its own: both, of 4        4      4
+    the models inside, named alone: read, of 7                7      7
+    the suites' 1,939 queries, read differently                     28
+    the suites' 314 listing texts, read differently                  0
+    «ام وی ام x22 پرو» on run17, listings                       8      5
+    the site's labels typed back, the model alone, of 117   110    116
+
+The two of the eight's names that named their model alone under L0 are
+«X33S» and «ATLAS GL»: neither holds the other model's name as a word. On run17
+the eight's first names showed 7, 2, 8, 2, 6, 2, 2 and 4 listings under L0,
+and 6, 1, 5, 1, 3, 1, 1 and 1 under L1, each of the longer model. «ام وی ام x22
+پرو یا ام وی ام x22» shows 8 under both. «چری تیگو 7 پرو مکس» reads Chery's Tiggo 7
+and Fownix's Tiggo 7 Pro Max under both: the two names overlap, and neither
+holds the other. Farda's T5 still names none (D135). Every prediction held,
+10 of 10. Put to the owner, the owner chose L1.
+
+Merged on 2026-11-28 in #78:
+
+    commit    what it does                                          suites    bare
+    06430c9   the places, the rule, the rows, the counts              4206    3428
+    5289cdd   the README and the roadmap's parser item                4206    3428
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as L1 was measured.
+
+**The rule** (`caro/ingest/models.py`, `caro/ranking.py`). `name_spans` gives
+each place where `names` reads a model's name, as its start and end, and
+`names` is that list not empty. The parser does not read a model whose every
+place lies inside a longer place where another model's name was read. Named
+in a place of its own as well, it is read. A model's number alone is read as
+before.
+
+**Tests.**
+- `tests/test_ranking.py`: RN1 holds the hundred to their model alone, the
+  eight too. LN1 holds the eight's fourteen names that named two. Eight made
+  sentences: both named in places of their own, the models inside named
+  alone, the overlap, and a model's number.
+- `tests/test_api_contract.py`: RN7, each of the hundred's listings alone;
+  LN5, the X22 Pro over HTTP, alone and with the X22.
+- `tests/test_screens.py`: PN3, the round trip, each model alone but
+  Farda's T5.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 8, of which 6 were caught. The six were no model dropped;
+a model dropped where one of its places is held, not every one; a place held
+by any longer place that ends after it; the places counted from the first
+alone; the shorter name winning; and `name_spans` without the filter of a
+place's words. Two live. One counts a name of the same length as longer; no
+name in the table is two models', so no two models are read at the same
+place. The other drops a model's number too; no number alone lies inside
+another model's name in the table. No row was added just to catch them.
+
+**Left.**
+- Two names that overlap, neither holding the other, still name both
+  («چری تیگو 7 پرو مکس»).
+- Farda's T5 does not name its model again (D135).
+- D133's other items stand.
+
+**On `main` after `37314a9`**, read on 2026-11-28: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); the
+longer name reaches a site once the server serves `main`.
