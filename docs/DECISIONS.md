@@ -10622,3 +10622,93 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); the cue
 read at a word's start reaches a site once the server serves `main`.
+
+## D139 — A name in what is not understood is a word of its own, «گرند ویتارا» listed, by the owner's choice on a measurement (W2)
+
+The clause rule behind «نفهمیدیم» and the place reader looked for a model's
+or a make's name as text, inside another word too, where the parser reads one
+only as a word of its own. So «گرند ویتارا زیر ۵ میلیارد» read no model and
+listed nothing, «تارا» standing inside «ویتارا»: the cost D138 pinned. The
+owner chose it as the next round.
+
+**Measured** on `main` at `12caa1e`. The predictions were written and locked
+on 2026-11-29 at 08:53:48Z (sha256 `ff050e15…`), with the candidates (sha256
+`41f50ad2…`) and with the suites' 1,969 queries and 314 listing texts,
+gathered on that commit (sha256 `75fe4e58…`). A copy of the parser that
+records what its clause rule sees, and reads every query as the parser does,
+found 10 clauses counted understood by a name that stands in them only as
+text: «گلفروشی ونک» («گلف»), «پارس تندر», «تندر پارس» and their years
+(«پارس», which `names` refuses beside «تندر»), «رنو تندر پارس», «گرند
+ویتارا», «گرندویتارا» and «ویتارا مونتاژ» («تارا»). Each rule was written
+into a copy of the repository of its own:
+
+    W0    today
+    W1    a clause is understood by a name only where it names it as a word
+          of its own, as the parser reads a model and a make
+    W2    W1, and the place reader blanks a model's name only where it
+          stands as a word of its own
+
+    cells                                                    W0     W1     W2
+    19 made sentences: what is listed                          3     12     12
+    the same: a place listed whole                             0      0      2
+    the suites' 1,969 queries, read differently                      10     12
+    the suites' 314 listing texts, read differently                   0      0
+
+Under W1 and W2 the ten clauses are listed whole, and «یه ماشین برای کیان»,
+«ماشین 2061 سفید» and «یه ماشین برای گلفروشی» are listed among the made
+sentences. Under W2 «پراید در تهرانپارس» lists «در تهرانپارس» where it
+listed «در تهران», and «دنا در شاهین شهر» lists «در شاهین شهر» where it
+listed nothing. The models, the makes, the budgets, the places and the
+listings shown are the same under every rule (397 and 10 unchecked, 1 and 492
+on run17). The one suite row that fails under W1 and W2 is D138's cost row.
+All eleven predictions held.
+
+Timed after the lock, not predicted, the best of three runs over the suites'
+1,969 queries: 77.6 ms a query under W0, 74.8 under W1 and 4.0 under W2. The
+place reader looked for each of some 600 model names with a pattern of its
+own, more than Python keeps compiled, so each query compiled them again; W2
+asks first whether the text holds the name. W1 with that question alone
+(W1s) read every cell as W1 did, in 3.3 ms. Put to the owner, the owner chose
+W2, and chose «رنو» before «تندر» as the next round.
+
+Merged on 2026-11-29 in #84:
+
+    commit    what it does                                          suites    bare
+    eb91d21   a name as a word of its own, the rows, the counts         4249    3471
+    9643463   the README and the roadmap's parser item                4249    3471
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as W2 was measured.
+
+**The rule** (`caro/ranking.py`, `_names_as_word`). A clause is understood
+only where it names a model or a make as the parser reads them: by `names`,
+and a model's number where no digit stands beside it. The place reader
+blanks a model's name, other than a number, only where it stands so. Both
+ask first whether the text holds the name at all.
+
+**Tests** (`tests/test_ranking.py`): seventeen sentences. A name inside
+another word, a make's too, names nothing and its clause is listed; a name
+with an ending or a «و» typed on is a word, as it was; the place reader lists
+a place's word whole. D138's cost row, which pinned «گرند ویتارا زیر ۵
+میلیارد» listing nothing, lists «گرند ویتارا».
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 5 of 6 caught. Caught: the clause rule by text again; the
+place reader by text again; a model's number with a digit beside it counted;
+a make's name counted as text; the rule undone. Living: the place reader's
+check made case-sensitive, which no row reaches, a Latin model name in
+capitals after a place cue; no row was added to catch it.
+
+**Left.**
+- «رنو تندر پارس» reads no make: the rule that refuses «پارس» before «تندر»
+  refuses Renault's name too. That is the owner's next round.
+- The Grand Vitara is not in the model table: it is listed, not read.
+- D133's other items stand.
+
+**On `main` after `5d65629`**, read on 2026-11-29: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); a name
+read as a word of its own reaches a site once the server serves `main`.

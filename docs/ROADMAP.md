@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D138, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D139, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -155,7 +155,7 @@ an item says so.
    «تا» and «زیر» as words of their own, so «یه سوناتا زیر 3 میلیارد» lists
    nothing where it listed «یه سونا », and «سوناتا 3 میلیارد» says the price
    was taken for the ceiling. The same day, the owner's choice on a
-   measurement (W2): a name counts in what is not understood only as a word of
+   measurement (W2, D139): a name counts in what is not understood only as a word of
    its own, as the parser reads it, so «گرند ویتارا زیر 5 میلیارد» lists «گرند
    ویتارا» where it listed nothing, «تارا» standing inside it, and «پراید در
    تهرانپارس» lists «در تهرانپارس», not «در تهران»; and a query is read in 4
