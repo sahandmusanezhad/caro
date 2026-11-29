@@ -150,10 +150,16 @@ an item says so.
    are read where each is named in a place of its own. The same day, the
    owner's choice on a measurement (K1, D137): a make named beside a model it is
    not of is listed under «نفهمیدیم» («سوناتا یا کیا» lists «کیا»), not read;
-   «جک» in «پراید با جک و زاپاس» is listed too. Next, by the owner's choice:
-   «یه سوناتا … زیر 3 میلیارد» lists «یه سونا », the budget's reading cutting
-   the «تا» out of «سوناتا». Offered on 2026-11-02
-   and on 2026-11-26 and not chosen: a short unread name listed as unread.
+   «جک» in «پراید با جک و زاپاس» is listed too. On 2026-11-29, the owner's
+   choice on a measurement (Y2): a budget's cue is read at a word's start, and
+   «تا» and «زیر» as words of their own, so «یه سوناتا زیر 3 میلیارد» lists
+   nothing where it listed «یه سونا », and «سوناتا 3 میلیارد» says the price
+   was taken for the ceiling. Next, by the owner's choice: a clause that holds
+   a model's name only inside another word («تارا» in «گرند ویتارا», which the
+   table does not hold) is not counted as understood. Offered on 2026-11-02,
+   on 2026-11-26 and on 2026-11-29 and not chosen: a short unread name listed
+   as unread; offered on 2026-11-29 and not chosen: «جک», a word, not listed
+   beside a model.
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
    2). A session, on the corpus of item 2. It is what reopens the ranked

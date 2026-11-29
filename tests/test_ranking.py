@@ -1657,6 +1657,43 @@ for q, models, unread, why in [
 
 
 # ---------------------------------------------------------------------------
+print("\na budget's cue is read at a word's start (2026-11-29, the owner's choice on a measurement, Y2)")
+# The ceiling's cues were looked for inside a word too: the «تا» of «سوناتا»
+# was taken for one, the clause from it was consumed with the amount, and «یه
+# سوناتا زیر 3 میلیارد» left «یه سونا» under «نفهمیدیم». A cue is read where no
+# letter stands right before it, or a «و» typed on, and «تا» and «زیر» where
+# no letter follows them. With no cue left, the price is taken for the
+# ceiling and that is said, as for any lone amount.
+_CU_PRICE = "عدد قیمت را سقف بودجه فرض کردیم"
+for q, ceiling, unread, price, why in [
+    ("یه سوناتا زیر 3 میلیارد", 3_000_000_000, (), False, "the «تا» of «سوناتا» is no cue"),
+    ("یک سوناتا مدل 2015 زیر 3 میلیارد", 3_000_000_000, (), False, "  with a year"),
+    ("یه سوناتا 3 میلیارد", 3_000_000_000, (), True, "  with no cue, the lone amount's assumption"),
+    ("تویوتا 20 میلیارد", 20_000_000_000, (), True, "  nor the «تا» of «تویوتا», a «و» before it"),
+    ("پراید در خوزستان زیر 300 میلیون", 300_000_000, (), False, "  nor of «خوزستان», which left «در خوزس»"),
+    ("یه ماشین مونتاژ زیر 1 میلیارد", 1_000_000_000, ("یه ماشین مونتاژ",), False,
+     "  nor of «مونتاژ»: its phrase listed whole"),
+    ("تارا 2 میلیارد", 2_000_000_000, (), True, "«تا» with a letter after it is no cue"),
+    ("یه ماشین تازه زیر 500 میلیون", 500_000_000, ("یه ماشین تازه",), False, "  «تازه» listed with its phrase"),
+    ("پراید، زیرسازی شده زیر 300 میلیون", 300_000_000, ("زیرسازی شده",), False,
+     "  nor «زیر»: «زیرسازی شده» is listed"),
+    ("پراید، کیت تاکسی زیر 300 میلیون", 300_000_000, (), False, "  «تاکسی» the use case's, as it was"),
+    ("پراید تا 300 میلیون", 300_000_000, (), False, "a cue that is a word, as it was"),
+    ("پراید تا300 میلیون", 300_000_000, (), False, "  a figure typed on"),
+    ("قیمتش زیر 3 میلیارد باشه، سوناتا", 3_000_000_000, (), False, "  «قیمتش», as it was"),
+    ("cs55 مونتاژ زیر 5 میلیارد", 5_000_000_000, (), False, "  the suites' query that listed «cs55 مون»"),
+    ("گرند ویتارا زیر ۵ میلیارد", 5_000_000_000, (), False,
+     "the cost: the Grand Vitara, not in the table, lists nothing, «تارا» inside it"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → a ceiling of {ceiling:,}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f"{', the price taken for it said' if price else ''} ({why})",
+          _sp.budget_max_toman == ceiling and _un == unread and (_CU_PRICE in _sp.assumptions) == price,
+          str((_sp.budget_max_toman, _sp.unparsed, _sp.assumptions)))
+
+
+# ---------------------------------------------------------------------------
 print("\nthe hundred's names, reviewed (2026-11-27, the owner's choice on a measurement, B3)")
 # The owner asked the session to review the names of D132's hundred itself;
 # the review's corrections were measured with the round of makes.
