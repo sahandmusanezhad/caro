@@ -488,7 +488,9 @@ five shapes, the province where the car should be (by its name, or by its
 capital's, with the assumption printed: «در مشهد» is Razavi Khorasan), the
 use, the risk profile and the red lines. It lists under «نفهمیدیم» what it
 does not read: another city after a cue it knows («در کاشان»), a figure with
-no scale word, a phrase it cannot place.
+no scale word, a phrase it cannot place, and since 2026-11-29 a phrase that
+holds a model's name only inside another word («گرند ویتارا», «تارا» standing
+inside it), a name counting there, as everywhere, as a word of its own.
 
 What it does not read yet, each pinned by a test so that it changes on
 purpose, is in the roadmap with the numbers measured for it: a city that is no
