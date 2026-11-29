@@ -307,7 +307,8 @@ MAKE_MODEL: dict[tuple[str, str], tuple[str, ...]] = {
 #     «تیباست»);
 #   - nor where «تندر», «شهر» or «آباد» is the next word, or «تهران» or «تندر»
 #     the word before: Renault's «پارس تندر» and «تندر پارس», and the places
-#     «شاهین شهر», «پارس آباد» and «تهران پارس».
+#     «شاهین شهر», «پارس آباد» and «تهران پارس». A make's name is refused by
+#     the places' words alone since 2026-11-29 (`make_spans`).
 #
 # Read so, 8 of 8, 4 of 5, 5 of 5 and 5 of 5, and 29 of 29. The endings and the
 # «و» were found after the owner's first choice, which read 24 of 27 such true
@@ -361,11 +362,14 @@ _FOLD = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZآ", "abcdefghijklmnopqrstuvwxy
 _RUNS_ON = frozenset(n for _make, _model, ns in _RUN17 + _TWO_MAKES for n in ns if n[-1].isdigit())
 
 
-def name_spans(text: str, name: str) -> list[tuple[int, int]]:
+def name_spans(text: str, name: str, after=_NOT_A_MODEL_AFTER,
+               before=_NOT_A_MODEL_BEFORE) -> list[tuple[int, int]]:
     """Where `text` holds `name` as a model's name, as `names` reads it:
     each place, as its start and end in the text. The search reads a model
     whose every place lies inside a longer place of another model's name as
-    no model (`caro.ranking`, the owner's choice of 2026-11-28)."""
+    no model (`caro.ranking`, the owner's choice of 2026-11-28). `after` and
+    `before` are the words that refuse the name around it, a model's unless
+    given (`make_spans` gives a make's)."""
     text, name = text.translate(_FOLD), name.translate(_FOLD)
     if name.isdigit():
         return [(m.start(), m.end()) for m in re.finditer(re.escape(name), text)]
@@ -373,12 +377,32 @@ def name_spans(text: str, name: str) -> list[tuple[int, int]]:
     out = []
     for m in re.finditer(_BEFORE + re.escape(name) + runs_on + _ENDING + r"(?!" + _LETTER + ")",
                          text):
-        if _NOT_A_MODEL_AFTER.match(text, m.end()):
+        if after is not None and after.match(text, m.end()):
             continue
-        if _NOT_A_MODEL_BEFORE.search(text, 0, m.start()):
+        if before is not None and before.search(text, 0, m.start()):
             continue
         out.append((m.start(), m.end()))
     return out
+
+
+# A MAKE'S NAME IS REFUSED BY A PLACE'S WORDS ALONE (2026-11-29, the owner's
+# choice on a measurement, R1). «تندر» refuses a model's name beside it, so
+# that Renault's «پارس تندر» is no Peugeot Pars, and the search read a make by
+# the same rule: «رنو تندر پارس» read no make, Renault refused before «تندر»,
+# and showed all 492 listings of run17 where it shows Renault's 7. A make's
+# name is refused where «شهر», «آباد» or «اباد» follows it or «تهران» stands
+# before it, a place («کیا شهر» is a town, Kiashahr), and not by «تندر».
+# Measured on 12 made sentences and the suites' 1,980 queries, the predictions
+# locked first: one of the queries reads differently, «رنو تندر پارس». The
+# listing parser reads no make by name and reads as it did.
+_NOT_A_MAKE_AFTER = re.compile(r"\s*(?:شهر|آباد|اباد)(?!\w)")
+_NOT_A_MAKE_BEFORE = re.compile(r"تهران\s*$")
+
+
+def make_spans(text: str, name: str) -> list[tuple[int, int]]:
+    """Where `text` holds a make's `name` as a word of its own: as
+    `name_spans`, refused by a place's words alone."""
+    return name_spans(text, name, _NOT_A_MAKE_AFTER, _NOT_A_MAKE_BEFORE)
 
 
 def names(text: str, name: str) -> bool:
