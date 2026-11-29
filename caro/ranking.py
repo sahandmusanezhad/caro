@@ -42,7 +42,8 @@ from typing import Protocol, Sequence
 import numpy as np
 
 from caro.appraisal import QUANTILES, MarketEstimator, NotBenchmarked, Row
-from caro.ingest.models import _FOLD, MAKE_ALSO, MAKES, MODELS, name_spans, names, search_aliases
+from caro.ingest.models import (_FOLD, MAKE_ALSO, MAKES, MODELS, make_spans, name_spans, names,
+                                search_aliases)
 from caro.ingest.persian import OTHER_CAPITALS, PROVINCE_SPELLINGS, PROVINCES
 
 # ---------------------------------------------------------------------------
@@ -1150,8 +1151,11 @@ class RuleIntentParser:
         # measurement, K1) is one the query names that no model named is
         # of, nor of its company's makes: Kia in «سوناتا یا کیا», not Hyundai
         # in «هیوندای سوناتا» nor IKCO in «ایران خودرو 206». It is not read,
-        # and is listed under «نفهمیدیم» below.
-        named = tuple(mk for mk, ns in MAKES if any(names(q, n) for n in ns))
+        # and is listed under «نفهمیدیم» below. A make's name is read as
+        # `make_spans` reads it (2026-11-29, the owner's choice on a
+        # measurement, R1): «رنو تندر پارس» reads Renault, «تندر» refusing a
+        # model's name and not a make's.
+        named = tuple(mk for mk, ns in MAKES if any(make_spans(q, n) for n in ns))
         own = {_KEY_MAKE[k] for k in models}
         beside = tuple(mk for mk in named if not ({mk, *MAKE_ALSO.get(mk, ())} & own)) if models else ()
         makes = () if models else named
@@ -1269,12 +1273,14 @@ class RuleIntentParser:
         # (2026-11-26; a make's, and «آ», since 2026-11-27); and since
         # 2026-11-29 only where it names one as a word of its own, as the
         # parser reads them (W2, `_names_as_word`): «گرند ویتارا» is listed,
-        # «تارا» standing inside it.
+        # «تارا» standing inside it. A make's name, as `make_spans` reads it
+        # (R1).
         unparsed = tuple(rest[a:b] for a, b in clauses
                          if len(rest[a:b].strip()) > 6
                          and not any(_names_as_word(rest[a:b], al)
-                                     for als in (*MODEL_ALIASES.values(), *(ns for _mk, ns in MAKES))
-                                     for al in als)
+                                     for als in MODEL_ALIASES.values() for al in als)
+                         and not any(make_spans(rest[a:b], n) for _mk, ns in MAKES for n in ns
+                                     if n.translate(_FOLD) in rest[a:b].translate(_FOLD))
                          and not any(s < b and e > a for s, e in spans))[:4]
         # A phrase that names a province and was not taken is listed by hand:
         # «پراید غیر از تهران» is a clause that names a model, so the rule
@@ -1310,7 +1316,7 @@ class RuleIntentParser:
         # so that a make the search did not ask for is not dropped without a
         # word. «پراید ایران خودرو تبریز» lists the plant's phrase alone.
         for mk in beside:
-            at = [t for n in dict(MAKES)[mk] for t in name_spans(q, n)]
+            at = [t for n in dict(MAKES)[mk] for t in make_spans(q, n)]
             if at:
                 s, e = min(at, key=lambda t: (t[0], -t[1]))
                 if not any(q[s:e] in u for u in unparsed):

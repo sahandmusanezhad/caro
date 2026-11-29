@@ -159,13 +159,17 @@ an item says so.
    its own, as the parser reads it, so «گرند ویتارا زیر 5 میلیارد» lists «گرند
    ویتارا» where it listed nothing, «تارا» standing inside it, and «پراید در
    تهرانپارس» lists «در تهرانپارس», not «در تهران»; and a query is read in 4
-   ms, from 78. Next, by the owner's choice: «رنو» before «تندر», which the
-   rule that refuses «پارس» before «تندر» refuses as Renault's name too, so
-   «رنو تندر پارس» reads no make. Offered on 2026-11-02, on 2026-11-26 and on
-   2026-11-29 and not chosen: a short unread name listed as unread; offered
-   twice on 2026-11-29 and not chosen: «جک», a word, not listed beside a model;
-   offered the same day and not chosen: a label for Farda's T5 on the site
-   that, typed back as a query, names it.
+   ms, from 78. The same day, the owner's choice on a measurement (R1): a
+   make's name is refused by a place's words alone («شهر», «آباد», «تهران»),
+   not by «تندر», so «رنو تندر پارس» reads Renault and shows its 7 listings
+   of run17, not all 492, and «کیا شهر», a town, still reads no Kia. Next,
+   by the owner's choice: «سهند» and «کیا», people's names too, read as a
+   name and not a make where they are one («یه ماشین برای سهند»). Offered on
+   2026-11-02, on 2026-11-26 and on 2026-11-29 and not chosen: a short unread
+   name listed as unread; offered three times on 2026-11-29 and not chosen:
+   «جک», a word, not listed beside a model; offered twice the same day and not
+   chosen: a label for Farda's T5 on the site that, typed back as a query,
+   names it.
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
    2). A session, on the corpus of item 2. It is what reopens the ranked

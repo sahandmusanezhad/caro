@@ -1710,7 +1710,7 @@ for q, unread, makes, why in [
     ("یه ماشین برای گلفروشی زیر 1 میلیارد", ("یه ماشین برای گلفروشی",), (), "  in a phrase"),
     ("یه ماشین برای کیان زیر 1 میلیارد", ("یه ماشین برای کیان",), (), "  a make's, «کیا» inside «کیان»"),
     ("پارس تندر زیر 2 میلیارد", ("پارس تندر",), (), "«پارس» before «تندر», which `names` refuses"),
-    ("رنو تندر پارس", ("رنو تندر پارس",), (), "  and «رنو» before «تندر», read as no make"),
+    ("رنو تندر پارس", (), ("Renault",), "  «رنو» before «تندر» is Renault's since R1: nothing listed"),
     ("رنو پارس تندر", (), ("Renault",), "  «رنو» before «پارس» is Renault's: nothing listed"),
     ("ماشین ۲۰۶۱ سفید", ("ماشین 2061 سفید",), (), "a model's number with a digit beside it"),
     ("پژو206 سفید زیر 1 میلیارد", (), (), "  with none beside it, typed on its make"),
@@ -1724,6 +1724,31 @@ for q, unread, makes, why in [
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
     check(f"«{q}» → «نفهمیدیم» {list(unread) or 'nothing'}{f', makes {list(makes)}' if makes else ''} ({why})",
           _un == unread and _sp.makes == makes, str((_sp.unparsed, _sp.makes, _sp.model_hints)))
+
+
+# ---------------------------------------------------------------------------
+print("\na make's name is refused by a place's words alone (2026-11-29, the owner's choice on a measurement, R1)")
+# «تندر» refuses a model's name beside it, so that «پارس تندر» is no Peugeot
+# Pars, and the search read a make by the same rule: «رنو تندر پارس» read no
+# make and showed every car. A make's name is refused by «شهر», «آباد» and
+# «تهران» alone, a place's words: «کیا شهر» is a town.
+for q, models, makes, unread, why in [
+    ("رنو تندر پارس", (), ("Renault",), (), "Renault before «تندر»"),
+    ("رنو تندر پارس زیر 2 میلیارد", (), ("Renault",), (), "  with a budget"),
+    ("سوناتا یا رنو تندر پارس", ("sonata",), (), ("رنو",), "  beside a model: listed (K1)"),
+    ("رنو تندر 90", ("tondar 90",), (), (), "the Tondar 90, Renault's own: no make read beside it"),
+    ("تندر پارس رنو", (), ("Renault",), (), "«رنو» after «تندر پارس», as it was"),
+    ("رنو پارس تندر", (), ("Renault",), (), "  before «پارس», as it was"),
+    ("پارس تندر زیر 2 میلیارد", (), (), ("پارس تندر",), "a model's name is refused beside «تندر», as it was"),
+    ("یه ماشین در کیا شهر", (), (), ("یه ماشین در کیا شهر",), "«کیا» before «شهر» is a town's, as it was"),
+    ("پراید در کیا شهر", ("pride",), (), ("در کیا شهر",), "  with a model: the place listed"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
 
 
 # ---------------------------------------------------------------------------
