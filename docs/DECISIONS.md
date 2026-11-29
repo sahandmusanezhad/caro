@@ -10712,3 +10712,85 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); a name
 read as a word of its own reaches a site once the server serves `main`.
+
+## D140 — A make's name is refused by a place's words alone, «رنو تندر پارس» reading Renault, by the owner's choice on a measurement (R1)
+
+`names` refuses a name that «تندر», «شهر», «آباد» or «اباد» follows, or that
+«تهران» or «تندر» stands before, so that Renault's «پارس تندر» names no
+Peugeot Pars. The search read a make by the same rule, so «رنو تندر پارس»
+read no make and showed all 492 listings of run17, Renault refused before
+«تندر»; since D139 it listed the sentence whole. The owner chose it as the
+next round.
+
+**Measured** on `main` at `d63227d`. The predictions were written and locked
+on 2026-11-29 at 13:32:05Z (sha256 `94b136ae…`), with the candidates (sha256
+`bd358357…`) and with the suites' 1,980 queries and 314 listing texts,
+gathered on that commit (sha256 `2f7c58cf…`). Of the 1,980, a make's name
+standing as a word of its own was refused by the words around it in 2, «رنو
+تندر پارس» and «رنو تندر ۹۰», and no make's name stood before «شهر», «آباد»
+or «اباد», or after «تهران», in any. The listing parser reads no make by
+name. Each rule was written into a copy of the repository of its own:
+
+    R0    today
+    R1    a make's name is not refused by «تندر» right after or before it;
+          «شهر», «آباد» and «اباد» after it and «تهران» before it still
+          refuse it
+    R2    a make's name is refused by none of those words
+
+    cells                                                    R0     R1     R2
+    «رنو تندر پارس» on run17, listings                        492      7      7
+    «رنو تندر پارس زیر 2 میلیارد», listings                    163      2      2
+    «یه ماشین در کیا شهر», listings                           492    492      8
+    the suites' 1,980 queries, read differently                       1      1
+    the suites' 314 listing texts, read differently                   0      0
+
+Of the 12 made sentences, «رنو تندر پارس», with a budget too, reads Renault
+under R1 and R2 and lists nothing, and «سوناتا یا رنو تندر پارس» lists «رنو»
+beside the Sonata (D137). The one query is «رنو تندر پارس»; «رنو تندر ۹۰»
+reads the Tondar 90, Renault's own, as before. R2's cost is «کیا شهر», a
+town's name, read as Kia. The models, the budgets, the places and the
+assumptions are the same under every rule, and test_ingest passes under
+every rule. All eleven predictions held. Put to the owner, the owner chose
+R1, and chose «سهند» and «کیا» as people's names as the next round.
+
+Merged on 2026-11-29 in #86:
+
+    commit    what it does                                          suites    bare
+    f48ddf0   a make's refusals, the rows, the counts                  4258    3480
+    4b4e211   the README and the roadmap's parser item                4258    3480
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as R1 was measured.
+
+**The rule** (`caro/ingest/models.py`, `make_spans`; `caro/ranking.py`).
+`name_spans` takes the words that refuse a name, a model's unless given. A
+make's name is refused where «شهر», «آباد» or «اباد» follows it or «تهران»
+stands before it, and the search reads a make so wherever it reads one: the
+makes it reads, the clause rule and the make beside a model.
+
+**Tests** (`tests/test_ranking.py`): nine sentences. Renault is read before
+«تندر», with a budget and beside a model; the Tondar 90 reads no make beside
+it; a model's name is refused beside «تندر» as it was; «کیا شهر» is a
+town's, with a model and without. D139's row for «رنو تندر پارس» reads
+Renault.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 5 of 6 caught. Caught: the make read by `names` again;
+the clause rule's make by a model's refusals; the make beside a model found
+by a model's refusals; a make refused by «تندر» too; a make no longer
+refused by «شهر». Living: a make no longer refused by «تهران» before it,
+which no row reaches; no row was added to catch it.
+
+**Left.**
+- «سهند» and «کیا» are people's names too, read as makes. That is the
+  owner's next round.
+- «تهران» before a make's name refuses it, pinned by no row.
+- D133's other items stand.
+
+**On `main` after `5f20b86`**, read on 2026-11-29: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); a make
+read before «تندر» reaches a site once the server serves `main`.
