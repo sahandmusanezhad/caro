@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D139, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D140, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -159,7 +159,7 @@ an item says so.
    its own, as the parser reads it, so «گرند ویتارا زیر 5 میلیارد» lists «گرند
    ویتارا» where it listed nothing, «تارا» standing inside it, and «پراید در
    تهرانپارس» lists «در تهرانپارس», not «در تهران»; and a query is read in 4
-   ms, from 78. The same day, the owner's choice on a measurement (R1): a
+   ms, from 78. The same day, the owner's choice on a measurement (R1, D140): a
    make's name is refused by a place's words alone («شهر», «آباد», «تهران»),
    not by «تندر», so «رنو تندر پارس» reads Renault and shows its 7 listings
    of run17, not all 492, and «کیا شهر», a town, still reads no Kia. Next,
