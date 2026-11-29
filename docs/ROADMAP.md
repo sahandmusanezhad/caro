@@ -154,12 +154,18 @@ an item says so.
    choice on a measurement (Y2, D138): a budget's cue is read at a word's start, and
    «تا» and «زیر» as words of their own, so «یه سوناتا زیر 3 میلیارد» lists
    nothing where it listed «یه سونا », and «سوناتا 3 میلیارد» says the price
-   was taken for the ceiling. Next, by the owner's choice: a clause that holds
-   a model's name only inside another word («تارا» in «گرند ویتارا», which the
-   table does not hold) is not counted as understood. Offered on 2026-11-02,
-   on 2026-11-26 and on 2026-11-29 and not chosen: a short unread name listed
-   as unread; offered on 2026-11-29 and not chosen: «جک», a word, not listed
-   beside a model.
+   was taken for the ceiling. The same day, the owner's choice on a
+   measurement (W2): a name counts in what is not understood only as a word of
+   its own, as the parser reads it, so «گرند ویتارا زیر 5 میلیارد» lists «گرند
+   ویتارا» where it listed nothing, «تارا» standing inside it, and «پراید در
+   تهرانپارس» lists «در تهرانپارس», not «در تهران»; and a query is read in 4
+   ms, from 78. Next, by the owner's choice: «رنو» before «تندر», which the
+   rule that refuses «پارس» before «تندر» refuses as Renault's name too, so
+   «رنو تندر پارس» reads no make. Offered on 2026-11-02, on 2026-11-26 and on
+   2026-11-29 and not chosen: a short unread name listed as unread; offered
+   twice on 2026-11-29 and not chosen: «جک», a word, not listed beside a model;
+   offered the same day and not chosen: a label for Farda's T5 on the site
+   that, typed back as a query, names it.
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
    2). A session, on the corpus of item 2. It is what reopens the ranked
