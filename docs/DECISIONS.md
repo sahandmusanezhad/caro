@@ -10528,3 +10528,97 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); the
 listed make reaches a site once the server serves `main`.
+
+## D138 — A budget's cue is read at a word's start, «یه سوناتا زیر 3 میلیارد» listing nothing, by the owner's choice on a measurement (Y2)
+
+The ceiling's cues («زیر», «تا», «حداکثر», «کمتر از», «بودجه», «قیمت») were
+looked for inside a word too. The «تا» of «سوناتا» was taken for one, the
+clause from it was consumed with the amount, and «یه سوناتا زیر 3 میلیارد»
+left «یه سونا» under «نفهمیدیم». It was found in D137's measurement, and the
+owner chose it as the next round.
+
+**Measured** on `main` at `8c99f29`. The predictions were written and locked
+on 2026-11-28 at 23:28:06Z (sha256 `22e932b0…`), with the candidates (sha256
+`1bfbfe8c…`) and with the suites' 1,956 queries and 314 listing texts,
+gathered on that commit (sha256 `eadafcad…`). Of the 1,956 queries, 12 had
+their cue taken with a letter right before it, each the «تا» of a word
+(«سوناتا», «مونتاژ», «ویتارا», «سانتافه», «تویوتا»), and 4 as the «تا» that
+starts a longer word («تارا», «تالیسمان»). Each rule was written into a copy
+of the repository of its own:
+
+    Y0    today
+    Y1    a cue is read only at a word's start: no letter right before it,
+          or a «و» typed on that no letter stands before (`_CUE_BEFORE`)
+    Y2    Y1, and «تا» and «زیر» only where no letter follows them
+
+    cells                                                    Y0     Y1     Y2
+    18 made sentences: a word's tail listed                    7      0      0
+    the 5 with no cue but a word's: the price said             0      4      5
+    a phrase the amount consumed, listed whole                 0      0      2
+    the suites' 1,956 queries, read differently                       2      2
+    the suites' 314 listing texts, read differently                   0      0
+
+The tails were «یه سونا», «یک سونا», «در خوزس» and «یه ماشین مون». The price
+said is «عدد قیمت را سقف بودجه فرض کردیم», which «سوناتا 3 میلیارد» did not
+say, the «تا» of «سوناتا» standing for a cue. The phrases listed whole are
+«یه ماشین تازه» and «زیرسازی شده». The two queries are «گرند ویتارا زیر ۵
+میلیارد» and «cs55 مونتاژ زیر 5 میلیارد», which no longer list «گرند وی» and
+«cs55 مون». The ceilings, the models, the makes, the places and the listings
+shown are the same under every rule. All eleven predictions held.
+
+The API cell's four queries named no listing of run17, so its evidence was
+0 under every rule: the Sonatas are priced from 3.82 billion, the one Pride
+is in Tehran, and the Taras start at 2.22 billion. After the lock, not
+predicted, with budgets the listings meet, the same listings were shown
+under every rule (3, 4, 1 and 1 unchecked, 9, 9), and only what is listed
+and what is assumed changed.
+
+The cost, under Y1 and Y2 alike: «گرند ویتارا», which the model table does
+not hold, lists nothing, the «تارا» inside it making its clause count as
+understood. Under Y0 the cut «گرند وی» was listed, by accident. Put to the
+owner, the owner chose Y2, and chose that cost as the next round.
+
+Merged on 2026-11-29 in #82:
+
+    commit    what it does                                          suites    bare
+    49386cb   a cue at a word's start, the rows, the counts            4232    3454
+    0af791e   the README and the roadmap's parser item                4232    3454
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as Y2 was measured, the
+after-the-lock API run too.
+
+**The rule** (`caro/ranking.py`, `_CEILING_CUE`). A ceiling's cue is read
+where no letter stands right before it, or a «و» typed on that no letter
+stands before, as `_cue_at` reads the other cues. «تا» and «زیر», which take
+no ending, are read only where no letter follows them; a figure typed on
+(«تا300 میلیون») is no letter. With no cue left, a lone amount is taken for
+the ceiling and that is said, as it always was.
+
+**Tests** (`tests/test_ranking.py`): fifteen sentences. A cue inside a word
+is refused, and so are «تا» and «زیر» at the start of a longer word. The
+cues that are words are read as they were. The two suites' queries are
+there too, with the Grand Vitara pinned as the cost.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 5 of 8 caught. Caught: no word's-start rule; «تا» read
+with a letter after it; «زیر» read with a letter after it; a figure after
+«تا» or «زیر» refused; the rule undone. Living: a «و» typed on refused before
+a cue; a figure before a cue refused; «قیمت» refused with a letter after it.
+No sentence measured or tested has a cue glued to a «و», a cue right after a
+figure, or «قیمت» with an ending as its only cue, and no row was added to
+catch them.
+
+**Left.**
+- «گرند ویتارا» lists nothing. That is the owner's next round.
+- A cue glued to a «و» or right after a figure, and «قیمتش» as the only cue,
+  are read but pinned by no row.
+- D133's other items stand.
+
+**On `main` after `cd90a75`**, read on 2026-11-29: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); the cue
+read at a word's start reaches a site once the server serves `main`.
