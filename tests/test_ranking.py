@@ -1682,8 +1682,8 @@ for q, ceiling, unread, price, why in [
     ("پراید تا300 میلیون", 300_000_000, (), False, "  a figure typed on"),
     ("قیمتش زیر 3 میلیارد باشه، سوناتا", 3_000_000_000, (), False, "  «قیمتش», as it was"),
     ("cs55 مونتاژ زیر 5 میلیارد", 5_000_000_000, (), False, "  the suites' query that listed «cs55 مون»"),
-    ("گرند ویتارا زیر ۵ میلیارد", 5_000_000_000, (), False,
-     "the cost: the Grand Vitara, not in the table, lists nothing, «تارا» inside it"),
+    ("گرند ویتارا زیر ۵ میلیارد", 5_000_000_000, ("گرند ویتارا",), False,
+     "the Grand Vitara, not in the table, listed whole: its cost here, paid by W2"),
 ]:
     _sp = P.parse(q)
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
@@ -1691,6 +1691,39 @@ for q, ceiling, unread, price, why in [
           f"{', the price taken for it said' if price else ''} ({why})",
           _sp.budget_max_toman == ceiling and _un == unread and (_CU_PRICE in _sp.assumptions) == price,
           str((_sp.budget_max_toman, _sp.unparsed, _sp.assumptions)))
+
+
+# ---------------------------------------------------------------------------
+print("\na name in what is not understood is a word of its own (2026-11-29, the owner's choice on a "
+      "measurement, W2)")
+# The clause rule and the place reader looked for a model's or a make's name
+# as text, inside another word too, where the parser reads one only as a word
+# of its own: a clause that held «تارا» inside «ویتارا» was counted understood
+# and dropped without a word, though no model was read in it. Both read a name
+# as the parser does now; the models and the makes read are as they were.
+for q, unread, makes, why in [
+    ("گرند ویتارا زیر 5 میلیارد", ("گرند ویتارا",), (), "«تارا» inside «ویتارا» names nothing"),
+    ("گرندویتارا تا 4 میلیارد", ("گرندویتارا",), (), "  written as one word"),
+    ("ویتارا مونتاژ زیر 5 میلیارد", ("ویتارا مونتاژ",), (), "  assembled"),
+    ("سوزوکی گرند ویتارا زیر 5 میلیارد", (), ("Suzuki",), "  with its make, read as a word: nothing listed"),
+    ("گلفروشی ونک", ("گلفروشی ونک",), (), "«گلف» inside «گلفروشی»"),
+    ("یه ماشین برای گلفروشی زیر 1 میلیارد", ("یه ماشین برای گلفروشی",), (), "  in a phrase"),
+    ("یه ماشین برای کیان زیر 1 میلیارد", ("یه ماشین برای کیان",), (), "  a make's, «کیا» inside «کیان»"),
+    ("پارس تندر زیر 2 میلیارد", ("پارس تندر",), (), "«پارس» before «تندر», which `names` refuses"),
+    ("رنو تندر پارس", ("رنو تندر پارس",), (), "  and «رنو» before «تندر», read as no make"),
+    ("رنو پارس تندر", (), ("Renault",), "  «رنو» before «پارس» is Renault's: nothing listed"),
+    ("ماشین ۲۰۶۱ سفید", ("ماشین 2061 سفید",), (), "a model's number with a digit beside it"),
+    ("پژو206 سفید زیر 1 میلیارد", (), (), "  with none beside it, typed on its make"),
+    ("یه پرایدی تمیز زیر 300 میلیون", (), (), "a name with an ending is a word, as it was"),
+    ("پراید وتیبا", (), (), "  and with a «و» typed on"),
+    ("پراید در تهرانپارس", ("در تهرانپارس",), (), "the place reader: a place's word listed whole"),
+    ("دنا در شاهین شهر", ("در شاهین شهر",), (), "  «شاهین» before «شهر» is no model: the city listed"),
+    ("یه ماشین زیر 1 میلیارد", ("یه ماشین",), (), "a clause with no name, as it was"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → «نفهمیدیم» {list(unread) or 'nothing'}{f', makes {list(makes)}' if makes else ''} ({why})",
+          _un == unread and _sp.makes == makes, str((_sp.unparsed, _sp.makes, _sp.model_hints)))
 
 
 # ---------------------------------------------------------------------------

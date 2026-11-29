@@ -526,6 +526,30 @@ def _names_model(q: str, alias: str, bare: str) -> bool:
     return False
 
 
+# A NAME IN WHAT IS NOT UNDERSTOOD IS A WORD OF ITS OWN (2026-11-29, the
+# owner's choice on a measurement, W2). The clause rule of `parse` and the
+# place reader looked for a model's name as text, inside another word too,
+# where the parser reads one only as a word of its own: «گرند ویتارا زیر ۵
+# میلیارد» read no model and listed nothing, «تارا» standing inside «ویتارا»;
+# «گلفروشی ونک» held «گلف», «پارس تندر» «پارس», which `names` refuses before
+# «تندر»; and «پراید در تهرانپارس» listed «در تهران», the part before «پارس».
+# Both ask this now. Measured on 19 made sentences and the suites' 1,969
+# queries, the predictions locked first: 12 of the queries read differently,
+# in what is listed alone, and the models, the makes, the budgets, the places
+# and the listings shown are as they were. Asking first whether the text
+# holds the name at all also spares the place reader some 600 patterns a
+# query, compiled again for each: timed after the measurement, the suites'
+# queries were read in 4 ms each, from 78.
+def _names_as_word(text: str, alias: str) -> bool:
+    """Does `text` name `alias` as a word of its own: by `names`, and a model's
+    number where no digit stands beside it, as `_names_model` reads a query."""
+    if alias.translate(_FOLD) not in text.translate(_FOLD):
+        return False
+    if alias in _NUMERIC_ALIASES:
+        return re.search(r"(?<!\d)" + re.escape(alias) + r"(?!\d)", text) is not None
+    return names(text, alias)
+
+
 # A CUE IS A WORD OF ITS OWN (2026-11-20, the owner's call). The use cases,
 # the red lines, the soft budget and «کم مصرف» were found anywhere in the
 # query, so «محدوده» set a flexible budget, «اعتبار», «انبار» and «باران» a
@@ -842,7 +866,11 @@ def read_provinces(text: str) -> PlaceReading:
 #             names, the province names and the digits are blanked, and a
 #             blanked stretch is no word and ends a run: «غیر از تیبا» and
 #             «برای مسافرکشی در اسنپ» list nothing, «در تهران» is the
-#             reader's, and «پلاک ملی تهران» lists the plate and no more.
+#             reader's, and «پلاک ملی تهران» lists the plate and no more. A
+#             model's name, other than a number, is blanked where it stands
+#             as a word of its own (W2, `_names_as_word`): «در تهرانپارس» is
+#             listed whole, and «در شاهین شهر» is listed, «شاهین» being no
+#             model before «شهر».
 #   listed    last in `unparsed`, unless a phrase already there holds it:
 #             «ماشین سفید در کاشان» is listed whole by the clause rule, and
 #             «در کاشان» adds nothing.
@@ -857,8 +885,7 @@ def read_provinces(text: str) -> PlaceReading:
 # What this does not find stays dropped, and the tests pin it so that it
 # changes on purpose: a city no cue stands before («پراید کاشان»); one after
 # « و » or «یا» («در تهران و کاشان»; «یا» is itself taken as the second word of
-# «در کاشان یا دزفول»); and one inside a word that holds a model's name
-# («تهرانپارس» lists «در تهران», the part before «پارس»). And `_NEVER_A_PLACE`
+# «در کاشان یا دزفول»). And `_NEVER_A_PLACE`
 # is three words because three put a phrase on the page that is no place --
 # «در حد نو», «در حال حاضر», «توی بودجه ام» -- in the sentences measured; it is
 # a list that grows with what buyers write, not a rule.
@@ -899,10 +926,15 @@ def read_unknown_places(rest: str, clauses: list[tuple[int, int]],
 
     for a, b in spans:
         cover(a, b)
+    folded = rest.translate(_FOLD)
     for aliases in MODEL_ALIASES.values():
         for alias in aliases:
-            for m in re.finditer(re.escape(alias), rest):
-                cover(m.start(), m.end())
+            if alias.translate(_FOLD) not in folded:
+                continue
+            at = ([(m.start(), m.end()) for m in re.finditer(re.escape(alias), rest)]
+                  if alias in _NUMERIC_ALIASES else name_spans(rest, alias))
+            for s, e in at:
+                cover(s, e)
     for m in (*_PLACE.finditer(rest), *_FIGURE.finditer(rest)):
         cover(m.start(), m.end())
 
@@ -1232,12 +1264,15 @@ class RuleIntentParser:
             clauses.append((start, sep.start()))
             start = sep.end()
         clauses.append((start, len(rest)))
-        # A clause that holds a model's name, or a make's, is understood, the
-        # name's Latin letters case-folded and «آ» read as «ا», as `names`
-        # compares them (2026-11-26; a make's, and «آ», since 2026-11-27).
+        # A clause that names a model or a make is understood, the name's Latin
+        # letters case-folded and «آ» read as «ا», as `names` compares them
+        # (2026-11-26; a make's, and «آ», since 2026-11-27); and since
+        # 2026-11-29 only where it names one as a word of its own, as the
+        # parser reads them (W2, `_names_as_word`): «گرند ویتارا» is listed,
+        # «تارا» standing inside it.
         unparsed = tuple(rest[a:b] for a, b in clauses
                          if len(rest[a:b].strip()) > 6
-                         and not any(al.translate(_FOLD) in rest[a:b].translate(_FOLD)
+                         and not any(_names_as_word(rest[a:b], al)
                                      for als in (*MODEL_ALIASES.values(), *(ns for _mk, ns in MAKES))
                                      for al in als)
                          and not any(s < b and e > a for s, e in spans))[:4]
