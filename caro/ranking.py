@@ -567,6 +567,24 @@ def _cue_at(q: str, cue: str) -> re.Match | None:
     return re.search(_CUE_BEFORE + re.escape(cue.strip()) + ending
                      + r"(?!" + _CUE_LETTER + ")", q)
 
+
+# A CEILING's cue, read at a word's start alone (2026-11-29, the owner's choice
+# on a measurement, Y2): no letter right before it, or a «و» typed on that no
+# letter stands before, as `_cue_at` reads the other cues; and «تا» and «زیر»,
+# which take no ending, where no letter follows them, a figure typed on
+# («تا۳۰۰ میلیون») being no letter. The cues were looked for inside a word too:
+# the «تا» of «سوناتا» was taken for one, the clause from it was consumed with
+# the amount, and «یه سوناتا زیر ۳ میلیارد» left «یه سونا» under «نفهمیدیم»
+# («در خوزس» of «خوزستان», «یه ماشین مون» of «مونتاژ»); and «سوناتا ۳ میلیارد»,
+# with no cue at all, did not say that the price was taken for the ceiling.
+# Measured on 18 made sentences and the suites' 1,956 queries, the predictions
+# locked first: the ceilings, and the listings shown, are as they were. The
+# cost: «گرند ویتارا», which the table does not hold, lists nothing now, the
+# «تارا» inside it making its clause understood (`unparsed`, in `parse`).
+_CEILING_CUE = re.compile(
+    _CUE_BEFORE + r"(?:(?:زیر|تا)(?!" + _CUE_LETTER + r")|حداکثر|کمتر از|بودجه|قیمت)"
+    r"\s*([^،]*)")
+
 # What each use case is called on the page. The intent panel prints these
 # names under «کاربرد» (USE_CASE_FA in components/IntentPanel.tsx), and the
 # assumption that says the weights started from a use case's defaults names it
@@ -1053,11 +1071,11 @@ class RuleIntentParser:
         # only once it is shown to name an amount of money. The clause is
         # taken whole, up to the next «،», so a word after the amount goes
         # with it; `budget_tail` is what follows the amount, and is handed to
-        # `read_unknown_places` below.
+        # `read_unknown_places` below. A cue is read at a word's start, «تا»
+        # and «زیر» as words of their own (`_CEILING_CUE`): «سوناتا» holds none.
         # A range has named the ceiling already, and no clause is asked.
         budget_tail = ""
-        ceiling_cues = () if rng else re.finditer(
-            r"(?:زیر|تا|حداکثر|کمتر از|بودجه|قیمت)\s*([^،]*)", qc)
+        ceiling_cues = () if rng else _CEILING_CUE.finditer(qc)
         for m in ceiling_cues:
             got = money_amount(m.group(1))
             if got is not None:
