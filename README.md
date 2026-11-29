@@ -473,7 +473,9 @@ two makes write, by make and model, since 2026-11-27, so all of run17's 492
 listings are of a model a query can name), the make where no model is named
 (each of run17's 45, «هایما زیر ۲ میلیارد»; «ایران خودرو» reads IKCO, Peugeot
 and Reera, and «سایپا» Saipa, Atlas and Sahand; one named beside a model it is
-not of is listed under «نفهمیدیم», «سوناتا یا کیا» listing «کیا»), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر
+not of is listed under «نفهمیدیم», «سوناتا یا کیا» listing «کیا»; a make's name
+refused by a place's words alone since 2026-11-29, so «رنو تندر پارس» reads
+Renault and «کیا شهر» no Kia), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر
 از», «بودجه», «قیمت», each at a word's start, «تا» and «زیر» as words of their
 own since 2026-11-29, so that «سوناتا» holds none; or a lone amount, with the
 assumption printed), its
