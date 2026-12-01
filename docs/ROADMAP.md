@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D140, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D141, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -163,7 +163,7 @@ an item says so.
    make's name is refused by a place's words alone («شهر», «آباد», «تهران»),
    not by «تندر», so «رنو تندر پارس» reads Renault and shows its 7 listings
    of run17, not all 492, and «کیا شهر», a town, still reads no Kia. On
-   2026-12-01, the owner's choice on a measurement (H2): «سهند» and «کیا», and
+   2026-12-01, the owner's choice on a measurement (H2, D141): «سهند» and «کیا», and
    the models «تارا», «دنا», «رانا», «ساینا» and «شاهین», people's names too,
    are no car's right after «برای» or a title, so «یه ماشین برای سهند زیر 2
    میلیارد» shows the 163 listings under 2 billion, not Sahand's 2, and lists
