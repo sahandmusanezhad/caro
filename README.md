@@ -466,7 +466,9 @@ in the printout and here.
 `caro/ranking.py` reads a Persian request with rules, not a model; each rule
 added or changed since D82 was measured on phrasings written for it before it
 was built. It reads the model (by name, as a word of its own, a Latin name
-in capitals too and «آ» as «ا», the longer of two names where one holds the
+in capitals too and «آ» as «ا», right after «تهران» since 2026-12-01 («در تهران
+تیبا میخوام» the Tiba) but «پارس», «تهران پارس» being a place, the longer of
+two names where one holds the
 other since 2026-11-28 («x22 پرو» the X22 Pro alone), or by its number where the number stands
 alone; 117 models, run17's hundred among them since 2026-11-26 and the four
 two makes write, by make and model, since 2026-11-27, so all of run17's 492
@@ -475,7 +477,8 @@ listings are of a model a query can name), the make where no model is named
 and Reera, and «سایپا» Saipa, Atlas and Sahand; one named beside a model it is
 not of is listed under «نفهمیدیم», «سوناتا یا کیا» listing «کیا»; a make's name
 refused by a place's words alone since 2026-11-29, so «رنو تندر پارس» reads
-Renault and «کیا شهر» no Kia; and a make's or a model's name that is a
+Renault and «کیا شهر» no Kia, and not by «تهران» since 2026-12-01, «در تهران
+پژو میخوام» reading Peugeot; and a make's or a model's name that is a
 person's, «سهند», «کیا», «تارا», «دنا», «رانا», «ساینا», «شاهین», no car's right
 after «برای» or a title since 2026-12-01, «یه ماشین برای سهند», nor «کیا»
 right before a verb, «who», «کیا دارن ماشین میفروشن»), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر

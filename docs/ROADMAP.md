@@ -171,14 +171,19 @@ an item says so.
    measurement (Q1, D142): «کیا» right before a verb of a short list, in the third
    person plural, is «who» and no make, so «کیا دارن ماشین میفروشن» shows the
    492 listings, not the 8 Kias, and lists the sentence as not understood.
-   Next, by the owner's choice: a model's name right after «تهران», which
-   `names` refuses (the rule written for «تهران پارس»), so «در تهران تیبا
-   میخوام» reads no model and lists nothing. Offered on 2026-11-02, on
-   2026-11-26 and on 2026-11-29 and not chosen: a short unread name listed as
-   unread; offered three times on 2026-11-29 and not chosen: «جک», a word, not
-   listed beside a model; offered twice that day and twice on 2026-12-01 and
+   The same day, the owner's choice on a measurement (T1): a name right after
+   «تهران» is read, «پارس» alone refused there, the place «تهران پارس», so «در
+   تهران تیبا میخوام» reads the Tiba and shows run17's Tibas in Tehran, none,
+   not its 126 listings of Tehran, and «در تهران پژو میخوام» reads Peugeot.
+   Next, by the owner's choice: «شاهین دژ», a town, whose «شاهین» is read as
+   Saipa's Shahin («ماشین در شاهین دژ»), «دژ» refusing no name as «شهر» does.
+   Offered on 2026-11-02, on 2026-11-26, on 2026-11-29 and on 2026-12-01 and
+   not chosen: a short unread name listed as unread; offered three times on
+   2026-11-29 and once on 2026-12-01 and not chosen: «جک», a word, not listed
+   beside a model; offered twice on 2026-11-29 and twice on 2026-12-01 and
    not chosen: a label for Farda's T5 on the site that, typed back as a query,
-   names it.
+   names it; offered on 2026-12-01 and not chosen: «کیا» as «who» at the
+   start of a clause that a verb ends («کیا تو تهران تیبا میفروشن»).
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
    2). A session, on the corpus of item 2. It is what reopens the ranked
