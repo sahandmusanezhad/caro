@@ -549,6 +549,31 @@ def _a_person(text: str, s: int, e: int) -> bool:
             and _PERSON_BEFORE.search(text, 0, s) is not None)
 
 
+# «کیا» IS «WHO» BEFORE A VERB (2026-12-01, the owner's choice on a
+# measurement, Q1). «کیا» is Kia, and in speech «who» as well: «کیا دارن ماشین
+# میفروشن» (who is selling cars) read Kia and showed the 8 Kias alone. Right
+# before a verb of the list, in the third person plural, it is «who» and no
+# make: the search reads no make by it, and the clause rule does not count it,
+# so the sentence is listed whole under «نفهمیدیم». Measured on 10 made
+# sentences and the suites' 1,997 queries, the predictions locked first: one
+# of the queries reads differently. «کیا پراید میفروشن», a model between it
+# and the verb, still reads Kia, listed beside the Pride. The list grows with
+# what buyers write.
+_WHO_VERB = r"(?:دارن|دارند|هستن|هستند|می ?فروشن|می ?فروشند|فروختن|می ?تونن|می ?دونن|می ?خوان)"
+_WHO_NEXT = re.compile(r"\s+" + _WHO_VERB + r"(?!\w)")
+
+
+def _who(text: str, s: int, e: int) -> bool:
+    """Is the name `text[s:e]` «کیا» as «who», right before a verb of the
+    list?"""
+    return text[s:e] == "کیا" and _WHO_NEXT.match(text, e) is not None
+
+
+def _no_car(text: str, s: int, e: int) -> bool:
+    """Is the make's name `text[s:e]` no car's: a person's, or «who»?"""
+    return _a_person(text, s, e) or _who(text, s, e)
+
+
 # A NAME IN WHAT IS NOT UNDERSTOOD IS A WORD OF ITS OWN (2026-11-29, the
 # owner's choice on a measurement, W2). The clause rule of `parse` and the
 # place reader looked for a model's name as text, inside another word too,
@@ -1177,9 +1202,10 @@ class RuleIntentParser:
         # `make_spans` reads it (2026-11-29, the owner's choice on a
         # measurement, R1): «رنو تندر پارس» reads Renault, «تندر» refusing a
         # model's name and not a make's; and not where it is a person's (H2,
-        # `_a_person`): «یه ماشین برای سهند» reads no make.
+        # `_a_person`), «یه ماشین برای سهند» reading no make, nor «who» (Q1,
+        # `_who`), «کیا دارن ماشین میفروشن» reading none.
         named = tuple(mk for mk, ns in MAKES
-                      if any(not _a_person(q, s, e) for n in ns for s, e in make_spans(q, n)))
+                      if any(not _no_car(q, s, e) for n in ns for s, e in make_spans(q, n)))
         own = {_KEY_MAKE[k] for k in models}
         beside = tuple(mk for mk in named if not ({mk, *MAKE_ALSO.get(mk, ())} & own)) if models else ()
         makes = () if models else named
@@ -1298,12 +1324,13 @@ class RuleIntentParser:
         # 2026-11-29 only where it names one as a word of its own, as the
         # parser reads them (W2, `_names_as_word`): «گرند ویتارا» is listed,
         # «تارا» standing inside it. A make's name, as `make_spans` reads it
-        # (R1). A person's name counts for neither (H2).
+        # (R1). A person's name counts for neither (H2), nor «کیا» as «who»
+        # (Q1).
         unparsed = tuple(rest[a:b] for a, b in clauses
                          if len(rest[a:b].strip()) > 6
                          and not any(_names_as_word(rest[a:b], al)
                                      for als in MODEL_ALIASES.values() for al in als)
-                         and not any(not _a_person(rest[a:b], s, e) for _mk, ns in MAKES for n in ns
+                         and not any(not _no_car(rest[a:b], s, e) for _mk, ns in MAKES for n in ns
                                      if n.translate(_FOLD) in rest[a:b].translate(_FOLD)
                                      for s, e in make_spans(rest[a:b], n))
                          and not any(s < b and e > a for s, e in spans))[:4]
@@ -1341,7 +1368,7 @@ class RuleIntentParser:
         # so that a make the search did not ask for is not dropped without a
         # word. «پراید ایران خودرو تبریز» lists the plant's phrase alone.
         for mk in beside:
-            at = [t for n in dict(MAKES)[mk] for t in make_spans(q, n) if not _a_person(q, *t)]
+            at = [t for n in dict(MAKES)[mk] for t in make_spans(q, n) if not _no_car(q, *t)]
             if at:
                 s, e = min(at, key=lambda t: (t[0], -t[1]))
                 if not any(q[s:e] in u for u in unparsed):
