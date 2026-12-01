@@ -10794,3 +10794,87 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); a make
 read before «تندر» reaches a site once the server serves `main`.
+
+## D141 — A person's name is no car's, «یه ماشین برای سهند» reading no make, by the owner's choice on a measurement (H2)
+
+«سهند» and «کیا» are makes, and «تارا», «دنا», «رانا», «ساینا» and «شاهین»
+models, and each is a person's name too. The search read them wherever they
+stood as a word of its own: «یه ماشین برای سهند زیر 2 میلیارد» showed
+Sahand's 2 listings alone, «یه ماشین برای تارا» the Taras, and «یه سوناتا
+برای سهند» listed «سهند» beside the Sonata (D137). D133 had pinned «یه ماشین
+برای سهند زیر 1 میلیارد» reading Sahand as the cost of reading a make. The
+owner chose this as the round after D140.
+
+**Measured** on `main` at `7d031f6`. The predictions were written and locked
+on 2026-12-01 at 17:35:38Z (sha256 `1c35f88c…`), with the candidates (sha256
+`5b35b9f4…`) and with the suites' 1,986 queries and 314 listing texts,
+gathered on that commit (sha256 `9bf2bba8…`). Of the 1,986, «سهند» or «کیا»
+stood as a make's name in 21, and right after «برای» in one; no make's or
+model's name stood right after «برای» or a title in any other. Each rule was
+written into a copy of the repository of its own:
+
+    H0    today
+    H1    «سهند» and «کیا» right after «برای» or a title («آقای», «آقا»,
+          «خانم», «جناب») are a person's name and no make
+    H2    H1, and the same for the models «تارا», «دنا», «رانا», «ساینا»
+          and «شاهین»
+
+    cells                                                    H0     H1     H2
+    «یه ماشین برای سهند زیر 2 میلیارد» on run17, listings        2    163    163
+    «یه ماشین برای کیا زیر 5 میلیارد», listings                  4    397    397
+    «یه ماشین برای تارا زیر 3 میلیارد», listings                 9      9    291
+    the suites' 1,986 queries, read differently                       1      1
+    the suites' 314 listing texts, read differently                   0      0
+
+Under H1 and H2 every make reads 10 listings unchecked beside those counted,
+those with no price. Of the 13 made sentences, under H2 the five with a name
+after «برای» or a title read no make or model and list the sentence whole
+under «نفهمیدیم», and «یه سوناتا برای سهند» lists nothing. Each name reads as
+before elsewhere: «سهند زیر ۲ میلیارد», «تارا زیر ۳ میلیارد», «لاستیک برای
+پراید», and «یه شاهین برای شاهین», whose first «شاهین» is no person's. The one
+query is «یه ماشین برای سهند زیر 1 میلیارد». «کیا» as «who» («کیا دارن ماشین
+میفروشن») reads Kia under every rule. All eleven predictions held. Put to the
+owner, the owner chose H2, and chose «کیا» as «who» as the next round.
+
+Merged on 2026-12-01 in #88:
+
+    commit    what it does                                          suites    bare
+    27db962   a person's name, the rows, the counts                    4269    3491
+    561250b   the README and the roadmap's parser item                4269    3491
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as H2 was measured.
+
+**The rule** (`caro/ranking.py`, `_a_person`). A name of `_PERSON_NAMES`
+right after «برای» or a title is a person's: the search reads no make and no
+model by it there, and the clause rule does not count it; elsewhere it reads
+as it did. The list grows with what buyers write.
+
+**Tests** (`tests/test_ranking.py`): eleven sentences. «سهند», «کیا», «تارا»
+and «دنا» after «برای» or a title read no car and list the sentence whole; a
+model beside such a name lists nothing for it; «یه شاهین برای شاهین» reads
+the Shahin; the names elsewhere, and «لاستیک برای پراید», read as they did.
+D133's row for «یه ماشین برای سهند زیر 1 میلیارد» reads no make.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 7 of 8 caught. Caught: the makes read with no person's
+rule; the model read with none; the clause rule's model with none; the
+clause rule's make with none; «برای» alone, no title; the makes' names
+alone, no model's; the rule undone. Living: the make beside a model with no
+person's rule, in effect equivalent, a make being beside a model only where
+one of its places is no person's and the name listed the same text; no row
+was added to catch it.
+
+**Left.**
+- «کیا» as «who» reads Kia. That is the owner's next round.
+- The list of names that are people's grows with what buyers write.
+- D133's other items stand.
+
+**On `main` after `c06094d`**, read on 2026-12-01: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); a
+person's name read as no car's reaches a site once the server serves
+`main`.
