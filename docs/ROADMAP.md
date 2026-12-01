@@ -175,15 +175,20 @@ an item says so.
    «تهران» is read, «پارس» alone refused there, the place «تهران پارس», so «در
    تهران تیبا میخوام» reads the Tiba and shows run17's Tibas in Tehran, none,
    not its 126 listings of Tehran, and «در تهران پژو میخوام» reads Peugeot.
-   Next, by the owner's choice: «شاهین دژ», a town, whose «شاهین» is read as
-   Saipa's Shahin («ماشین در شاهین دژ»), «دژ» refusing no name as «شهر» does.
-   Offered on 2026-11-02, on 2026-11-26, on 2026-11-29 and on 2026-12-01 and
-   not chosen: a short unread name listed as unread; offered three times on
-   2026-11-29 and once on 2026-12-01 and not chosen: «جک», a word, not listed
-   beside a model; offered twice on 2026-11-29 and twice on 2026-12-01 and
-   not chosen: a label for Farda's T5 on the site that, typed back as a query,
-   names it; offered on 2026-12-01 and not chosen: «کیا» as «who» at the
-   start of a clause that a verb ends («کیا تو تهران تیبا میفروشن»).
+   The same day, the owner's choice on a measurement (Z2): «دژ» after a
+   model's or a make's name refuses it, as «شهر» and «آباد» do, so «ماشین در
+   شاهین دژ», a town, shows run17's 492 listings, not its 14 Shahins, and lists
+   the sentence as not understood, and the listing parser reads a Dena «ساکن
+   شاهین دژ» as a Dena. Next, by the owner's choice: «سهند», a town near
+   Tabriz as well as a make, so «ماشین در سهند» reads the make Sahand.
+   Offered on 2026-11-02, on 2026-11-26, on 2026-11-29 and twice on
+   2026-12-01 and not chosen: a short unread name listed as unread; offered
+   three times on 2026-11-29 and twice on 2026-12-01 and not chosen: «جک», a
+   word, not listed beside a model; offered twice on 2026-11-29 and twice on
+   2026-12-01 and not chosen: a label for Farda's T5 on the site that, typed
+   back as a query, names it; offered twice on 2026-12-01 and not chosen:
+   «کیا» as «who» at the start of a clause that a verb ends («کیا تو تهران
+   تیبا میفروشن»).
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
    2). A session, on the corpus of item 2. It is what reopens the ranked
