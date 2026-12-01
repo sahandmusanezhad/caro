@@ -1548,7 +1548,7 @@ for q, models, makes, why in [
     ("هایما 7 تا 9 میلیارد", (), ("Haima",), "a make and a number the owner's list holds back"),
     ("فردا میرم ماشین بخرم زیر 1 میلیارد", (), (), "«فردا» alone is no make: Farda is «فردا موتورز»"),
     ("مکث کردم سر خرید پراید", ("pride",), (), "  nor «مکث» alone, Max Motor's «مکث موتور»"),
-    ("کیا دارن ماشین میفروشن", (), ("Kia",), "a make's name that is a word too is read: the cost, measured"),
+    ("کیا دارن ماشین میفروشن", (), (), "«کیا» before a verb is «who» since Q1: no make"),
     ("یه ماشین برای سهند زیر 1 میلیارد", (), (), "  but «سهند» after «برای» is a person's since H2: no make"),
 ]:
     _sp = P.parse(q)
@@ -1769,6 +1769,29 @@ for q, models, makes, unread, why in [
     ("کیا زیر 5 میلیارد", (), ("Kia",), (), "  the same"),
     ("تارا زیر 3 میلیارد", ("tara",), (), (), "  the model's"),
     ("لاستیک برای پراید", ("pride",), (), (), "a name that is no person's, after «برای», as it was"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
+print("\n«کیا» before a verb is «who» (2026-12-01, the owner's choice on a measurement, Q1)")
+# «کیا» is Kia, and in speech «who» as well. Right before a verb of the list,
+# in the third person plural, it is «who»: no make is read by it, and the
+# sentence is listed whole under «نفهمیدیم».
+for q, models, makes, unread, why in [
+    ("کیا دارن ماشین میفروشن", (), (), ("کیا دارن ماشین میفروشن",), "«who» before «دارن»"),
+    ("کیا دارن", (), (), ("کیا دارن",), "  alone"),
+    ("کیا هستن که 206 دارن", ("206",), (), (), "  before «هستن», a model after it: nothing beside it"),
+    ("کیا پراید میفروشن", ("pride",), (), ("کیا",), "a model between it and the verb: Kia, listed beside"),
+    ("کیا ماشین دارن", (), ("Kia",), (), "  a word between: Kia, as it was"),
+    ("کیا اسپورتیج میخوام", ("sportage",), (), (), "the make before its model, as it was"),
+    ("کیا زیر 5 میلیارد", (), ("Kia",), (), "  alone, as it was"),
+    ("پژو یا کیا زیر 1 میلیارد", (), ("Peugeot", "Kia"), (), "  beside another make, as it was"),
 ]:
     _sp = P.parse(q)
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
