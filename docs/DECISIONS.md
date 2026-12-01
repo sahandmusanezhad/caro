@@ -10960,3 +10960,94 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); «کیا»
 before a verb read as «who» reaches a site once the server serves `main`.
+
+## D143 — A name right after «تهران» is read, «در تهران تیبا میخوام» reading the Tiba, by the owner's choice on a measurement (T1)
+
+`names` refused a model's name that «تهران» stood right before, and
+`make_spans` a make's (D140), for one place, «تهران پارس» (Tehranpars),
+whose «پارس» is no Peugeot Pars. So it refused every name after it: «در
+تهران تیبا میخوام» read no model and showed the 126 listings of Tehran in
+run17, «در تهران پژو میخوام» read no make, and «در تهران سمند و دنا» the
+Dena alone. Found in the «who» round (D142); the owner chose it as the round
+after it.
+
+**Measured** on `main` at `2786c36`. The predictions were written and locked
+on 2026-12-01 at 18:57:54Z (sha256 `e17a92e5…`), with the candidates (sha256
+`4b57fc8c…`) and with the suites' 2,002 queries and 314 listing texts,
+gathered on that commit (sha256 `cb6033dd…`). «تهران» refused a model's name
+in one of the 2,002 queries and in one of the 314 texts, «پارس» both times,
+and a make's name in none. Today's readings of the made sentences were read
+on main before the predictions; they were inputs, not predicted. Each rule
+was written into a copy of the repository of its own:
+
+    T0    today
+    T1    «تهران» refuses one name after it, «پارس», the place «تهران پارس»;
+          every other model's or make's name right after it is read
+    T2    «تهران» refuses no name: «تهران پارس» read as Peugeot's Pars
+
+    cells, run17 (matched / apart)                   T0         T1         T2
+    «در تهران تیبا میخوام»                       126 / 21     0 / 1      0 / 1
+    «تو تهران دنا زیر 2 میلیارد»                  30 / 15     1 / 2      1 / 2
+    «در تهران سمند و دنا»                         13 / 0     18 / 4     18 / 4
+    «در تهران پژو میخوام»                        126 / 21    26 / 8     26 / 8
+    «پراید در تهران پارس»                          1 / 0      1 / 0      9 / 2
+    «تهران پارس»                                 126 / 21   126 / 21     8 / 2
+    the suites' 2,002 queries, read differently                  0          1
+    the suites' 314 listing texts, read differently              0          1
+
+Under T1, «تهران پراید زیر 500 میلیون» reads the Pride, «تهران تندر 90» the
+Tondar 90, and «کیا تو تهران تیبا میفروشن» the Tiba, listing «کیا», a make
+beside a model it does not make (D137); the listing parser reads «فروش فوری
+تهران تیبا ۲» as Saipa's Tiba and «تهران دنا پلاس توربو» as IKCO's Dena. The
+place holds: «پراید در تهران پارس» reads the Pride alone, «تهران پارس 206»
+the 206 alone, «تهران پارس» no model. «در تهران تیبا میخوام» shows no
+listing, run17 holding no Tiba in Tehran, and one apart, a Tiba whose
+province is not known. Under T2 «تهران پارس» is the Pars, and three checks
+of the suites fail.
+
+All 13 predictions held. Read after the measurement on main, not predicted:
+«شاهین دژ», a town in West Azerbaijan, reads the Shahin, «دژ» refusing no
+name as «شهر» does. Put to the owner, the owner chose T1, and chose that
+town as the next round.
+
+Merged on 2026-12-01 in #92:
+
+    commit    what it does                                          suites    bare
+    6e07d45   the place's word, the rows, the counts                   4289    3511
+    82bc1ab   the README and the roadmap's parser item                4289    3511
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as T1 was measured.
+
+**The rule** (`caro/ingest/models.py`, `_A_PLACE_AFTER`, `name_spans`,
+`make_spans`). A name is refused by the words before it that make it a
+place's, whichever reader asks: «پارس» right after «تهران». «تندر» before a
+model's name refuses it as it did; «تهران» refuses no other name, and no
+make's, no make being named «پارس».
+
+**Tests** (`tests/test_ranking.py`, `tests/test_ingest.py`): ten sentences
+and four listing texts. A model's name and a make's after «تهران» are read;
+«پارس» there is the place, alone, with a model and after one; `names` reads
+«تیبا», «پراید», «دنا» and «پژو پارس» after «تهران», and not «پارس».
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 7 of 8 caught. Caught: «تهران» refusing a model's name
+again; «تهران» refusing a make's name again; the place's check dropped; the
+place's check made for every name; the place's word read from the text's
+start; «تندر» before a model's name refusing it no more; the place's word
+made another name's. Living: the place's words with a space between them,
+in effect equivalent, «پارس» typed onto «تهران» being no name already, a
+letter standing right before it. No row was added to catch it.
+
+**Left.**
+- «شاهین دژ», a town, reads the Shahin. That is the owner's next round.
+- A name in another place of two words that no rule knows reads as a car's.
+- D133's other items stand.
+
+**On `main` after `927a824`**, read on 2026-12-01: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); a name
+read right after «تهران» reaches a site once the server serves `main`.
