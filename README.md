@@ -467,7 +467,8 @@ in the printout and here.
 added or changed since D82 was measured on phrasings written for it before it
 was built. It reads the model (by name, as a word of its own, a Latin name
 in capitals too and «آ» as «ا», right after «تهران» since 2026-12-01 («در تهران
-تیبا میخوام» the Tiba) but «پارس», «تهران پارس» being a place, the longer of
+تیبا میخوام» the Tiba) but «پارس», «تهران پارس» being a place, and not right
+before «دژ» since the same day, «شاهین دژ» being a town, the longer of
 two names where one holds the
 other since 2026-11-28 («x22 پرو» the X22 Pro alone), or by its number where the number stands
 alone; 117 models, run17's hundred among them since 2026-11-26 and the four
@@ -478,7 +479,7 @@ and Reera, and «سایپا» Saipa, Atlas and Sahand; one named beside a model 
 not of is listed under «نفهمیدیم», «سوناتا یا کیا» listing «کیا»; a make's name
 refused by a place's words alone since 2026-11-29, so «رنو تندر پارس» reads
 Renault and «کیا شهر» no Kia, and not by «تهران» since 2026-12-01, «در تهران
-پژو میخوام» reading Peugeot; and a make's or a model's name that is a
+پژو میخوام» reading Peugeot, and by «دژ» after it since the same day; and a make's or a model's name that is a
 person's, «سهند», «کیا», «تارا», «دنا», «رانا», «ساینا», «شاهین», no car's right
 after «برای» or a title since 2026-12-01, «یه ماشین برای سهند», nor «کیا»
 right before a verb, «who», «کیا دارن ماشین میفروشن»), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر
@@ -639,7 +640,7 @@ git clone https://github.com/sahandmusanezhad/caro && cd caro
 #                                   add --extras, and npm install in
 #                                   webapp/web, for all nineteen suites
 
-python3 tests/run_all.py            # 4289 assertions, no API key, no network
+python3 tests/run_all.py            # 4299 assertions, no API key, no network
 python3 tests/run_all.py ranking    # one suite by name: here the ranking benchmark
 python3 demo/export_demo.py         # regenerate demo/demo_data.json from live output
 python3 scripts/readme_charts.py    # redraw the README's charts from data/corpora
@@ -653,10 +654,10 @@ dependency of `caro/`.** Three of the nineteen test suites need more, and the
 runner says so rather than failing:
 
 ```
-python3 tests/run_all.py            # 3511 assertions across 16 of 19 suites
+python3 tests/run_all.py            # 3521 assertions across 16 of 19 suites
 ./scripts/setup.sh --extras         # scipy + the API packages
 (cd webapp/web && npm install)      # node packages: the screens suite draws with them
-python3 tests/run_all.py            # 4289 across all nineteen
+python3 tests/run_all.py            # 4299 across all nineteen
 ```
 
 A suite whose extra module or program is absent is skipped by name with the
@@ -867,7 +868,7 @@ until the owner deletes it, its open issues made here first
 ```
 caro/            ingest · tracking (W0) · appraisal (W1) · hierarchical (D32)
                  ranking (W3) · agents (W2) · corpus_reader · synthetic · catalog · sql
-tests/           4289 assertions across nineteen suites
+tests/           4299 assertions across nineteen suites
 webapp/          api (FastAPI, imports caro) · web (Next.js 15, TypeScript, Tailwind) · role.py (the image's roles)
 Dockerfile       the API's image, for the API and the workers; webapp/web/Dockerfile is the site's
 compose*.yml     a laptop (compose.yml); the server's environments (compose.vps.yml) and its edge (compose.edge.yml)
