@@ -308,7 +308,8 @@ MAKE_MODEL: dict[tuple[str, str], tuple[str, ...]] = {
 #   - nor where «تندر», «شهر» or «آباد» is the next word, or «تهران» or «تندر»
 #     the word before: Renault's «پارس تندر» and «تندر پارس», and the places
 #     «شاهین شهر», «پارس آباد» and «تهران پارس». A make's name is refused by
-#     the places' words alone since 2026-11-29 (`make_spans`).
+#     the places' words alone since 2026-11-29 (`make_spans`), and «تهران»
+#     refuses «پارس» alone since 2026-12-01 (`_A_PLACE_AFTER`).
 #
 # Read so, 8 of 8, 4 of 5, 5 of 5 and 5 of 5, and 29 of 29. The endings and the
 # «و» were found after the owner's first choice, which read 24 of 27 such true
@@ -331,7 +332,19 @@ _LETTER = r"[^\W\d_]"
 _BEFORE = r"(?:(?<!" + _LETTER + r")|(?<=(?<!" + _LETTER + r")و))"
 _ENDING = r"(?:ی|یی|م|ت|ش|مو|تو|شو|مون|تون|شون|مان|تان|شان|ها|های|هایی|ه|ست)?"
 _NOT_A_MODEL_AFTER = re.compile(r"\s*(?:تندر|شهر|آباد|اباد)(?!\w)")
-_NOT_A_MODEL_BEFORE = re.compile(r"(?:تهران|تندر)\s*$")
+_NOT_A_MODEL_BEFORE = re.compile(r"تندر\s*$")
+
+# A NAME RIGHT AFTER «تهران» IS READ (2026-12-01, the owner's choice on a
+# measurement, T1). «تهران» stood before the names for one place, «تهران
+# پارس» (Tehranpars), whose «پارس» is no Peugeot Pars, and it refused every
+# name after it: «در تهران تیبا میخوام» read no model and showed the 126
+# listings of Tehran in run17, «در تهران پژو میخوام» no make, and «در تهران
+# سمند و دنا» the Dena alone. A name is refused by the words before it that
+# make it a place's, whichever reader asks: «پارس» right after «تهران». No
+# make is named «پارس», so «تهران» refuses no make's name. Measured on 16 made
+# sentences, 6 made texts and the suites' 2,002 queries and 314 texts, the
+# predictions locked first: none of the suites' reads differently.
+_A_PLACE_AFTER = {"پارس": re.compile(r"تهران\s*$")}
 
 # A LATIN NAME IS READ IN CAPITALS TOO (2026-11-26, the owner's choice on a
 # measurement, M2kc). The table writes its Latin names in lower case and the
@@ -369,7 +382,8 @@ def name_spans(text: str, name: str, after=_NOT_A_MODEL_AFTER,
     whose every place lies inside a longer place of another model's name as
     no model (`caro.ranking`, the owner's choice of 2026-11-28). `after` and
     `before` are the words that refuse the name around it, a model's unless
-    given (`make_spans` gives a make's)."""
+    given (`make_spans` gives a make's); a name a word before it makes a
+    place's (`_A_PLACE_AFTER`) is refused either way."""
     text, name = text.translate(_FOLD), name.translate(_FOLD)
     if name.isdigit():
         return [(m.start(), m.end()) for m in re.finditer(re.escape(name), text)]
@@ -380,6 +394,8 @@ def name_spans(text: str, name: str, after=_NOT_A_MODEL_AFTER,
         if after is not None and after.match(text, m.end()):
             continue
         if before is not None and before.search(text, 0, m.start()):
+            continue
+        if name in _A_PLACE_AFTER and _A_PLACE_AFTER[name].search(text, 0, m.start()):
             continue
         out.append((m.start(), m.end()))
     return out
@@ -394,15 +410,16 @@ def name_spans(text: str, name: str, after=_NOT_A_MODEL_AFTER,
 # before it, a place («کیا شهر» is a town, Kiashahr), and not by «تندر».
 # Measured on 12 made sentences and the suites' 1,980 queries, the predictions
 # locked first: one of the queries reads differently, «رنو تندر پارس». The
-# listing parser reads no make by name and reads as it did.
+# listing parser reads no make by name and reads as it did. Since 2026-12-01
+# (T1, `_A_PLACE_AFTER`) «تهران» before a make's name refuses it no more:
+# «در تهران پژو میخوام» reads Peugeot.
 _NOT_A_MAKE_AFTER = re.compile(r"\s*(?:شهر|آباد|اباد)(?!\w)")
-_NOT_A_MAKE_BEFORE = re.compile(r"تهران\s*$")
 
 
 def make_spans(text: str, name: str) -> list[tuple[int, int]]:
     """Where `text` holds a make's `name` as a word of its own: as
-    `name_spans`, refused by a place's words alone."""
-    return name_spans(text, name, _NOT_A_MAKE_AFTER, _NOT_A_MAKE_BEFORE)
+    `name_spans`, refused by a place's words after it alone."""
+    return name_spans(text, name, _NOT_A_MAKE_AFTER, None)
 
 
 def names(text: str, name: str) -> bool:
