@@ -1731,7 +1731,8 @@ print("\na make's name is refused by a place's words alone (2026-11-29, the owne
 # «تندر» refuses a model's name beside it, so that «پارس تندر» is no Peugeot
 # Pars, and the search read a make by the same rule: «رنو تندر پارس» read no
 # make and showed every car. A make's name is refused by «شهر», «آباد» and
-# «تهران» alone, a place's words: «کیا شهر» is a town.
+# «تهران» alone, a place's words: «کیا شهر» is a town. «تهران» refuses no
+# make's name since 2026-12-01 (T1, below).
 for q, models, makes, unread, why in [
     ("رنو تندر پارس", (), ("Renault",), (), "Renault before «تندر»"),
     ("رنو تندر پارس زیر 2 میلیارد", (), ("Renault",), (), "  with a budget"),
@@ -1792,6 +1793,31 @@ for q, models, makes, unread, why in [
     ("کیا اسپورتیج میخوام", ("sportage",), (), (), "the make before its model, as it was"),
     ("کیا زیر 5 میلیارد", (), ("Kia",), (), "  alone, as it was"),
     ("پژو یا کیا زیر 1 میلیارد", (), ("Peugeot", "Kia"), (), "  beside another make, as it was"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
+print("\na name right after «تهران» is read (2026-12-01, the owner's choice on a measurement, T1)")
+# «تهران» refused a name right after it, for the place «تهران پارس», and so
+# every name: «در تهران تیبا میخوام» read no model and showed every car in
+# Tehran. It refuses «پارس» alone now, and no make's name.
+for q, models, makes, unread, why in [
+    ("در تهران تیبا میخوام", ("tiba",), (), (), "a model's name after «تهران»"),
+    ("تهران پراید زیر 500 میلیون", ("pride",), (), (), "  with a budget"),
+    ("در تهران سمند و دنا", ("dena", "samand"), (), (), "  the first of two"),
+    ("تهران تندر 90", ("tondar 90",), (), (), "  a name of two words"),
+    ("در تهران پژو میخوام", (), ("Peugeot",), (), "a make's name after «تهران»"),
+    ("کیا تو تهران تیبا میفروشن", ("tiba",), (), ("کیا",), "  a make beside a model not its own: listed (K1)"),
+    ("تهران پارس", (), (), (), "«پارس» after «تهران» is the place, as it was"),
+    ("تهران پارس 206", ("206",), (), (), "  with a model"),
+    ("پراید در تهران پارس", ("pride",), (), (), "  after a model"),
+    ("تهران پژو پارس", ("pars",), (), (), "  «پژو پارس» after «تهران» is the Pars, as it was"),
 ]:
     _sp = P.parse(q)
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())

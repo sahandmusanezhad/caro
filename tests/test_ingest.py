@@ -5374,6 +5374,10 @@ for _mn_cell, _mn_rows in [
         ("دنا پلاس ۱۴۰۰ شاهین شهر", ("IKCO", "Dena")),
         ("رانا پلاس ساکن شاهین شهر", ("IKCO", "Runna")),
         ("کوییک R پارس آباد مغان", ("Saipa", "Quik"))]),
+    ("a name right after «تهران» is read, «پارس» alone being the place (2026-12-01, the owner's choice on a "
+     "measurement, T1)", [
+        ("فروش فوری تهران تیبا ۲", ("Saipa", "Tiba")), ("تهران دنا پلاس توربو", ("IKCO", "Dena")),
+        ("تحویل تهران سمند LX", ("IKCO", "Samand")), ("سمند سورن تحویل تهران پارس", ("IKCO", "Samand"))]),
     ("an ending on a name, or a «و» typed on it, keeps it, as it was (the second measurement)", [
         ("پرایدی تمیز مدل ۹۰", ("Saipa", "Pride")), ("سمندی سالم میخوام", ("IKCO", "Samand")),
         ("تیبایی بدون رنگ", ("Saipa", "Tiba")), ("پژویی ۲۰۶", ("Peugeot", "206")),
@@ -5432,6 +5436,11 @@ check("MN: a name of digits alone is found anywhere, as before; one of letters o
        _mn_names("تندر پارس", "پارس"), _mn_names("تندر، پارس", "پارس"), _mn_names("تندر تیبا", "تیبا"),
        _mn_names("اسکندر پراید", "پراید"))
       == (True, False, True, False, False, True, True, False, False, False, True, False, True))
+check("MN: a name right after «تهران» is a name, but «پارس», the place «تهران پارس» (2026-12-01, the owner's "
+      "choice on a measurement, T1)",
+      (_mn_names("تهران تیبا", "تیبا"), _mn_names("در تهران پراید", "پراید"), _mn_names("تهران  دنا", "دنا"),
+       _mn_names("تهران پارس", "پارس"), _mn_names("تهران پژو پارس", "پژو پارس"), _mn_names("تهرانتیبا", "تیبا"))
+      == (True, True, True, False, True, False))
 
 
 # ---------------------------------------------------------------------------
