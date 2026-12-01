@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D141, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D142, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -168,7 +168,7 @@ an item says so.
    are no car's right after «برای» or a title, so «یه ماشین برای سهند زیر 2
    میلیارد» shows the 163 listings under 2 billion, not Sahand's 2, and lists
    the sentence as not understood. The same day, the owner's choice on a
-   measurement (Q1): «کیا» right before a verb of a short list, in the third
+   measurement (Q1, D142): «کیا» right before a verb of a short list, in the third
    person plural, is «who» and no make, so «کیا دارن ماشین میفروشن» shows the
    492 listings, not the 8 Kias, and lists the sentence as not understood.
    Next, by the owner's choice: a model's name right after «تهران», which

@@ -10878,3 +10878,85 @@ environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); a
 person's name read as no car's reaches a site once the server serves
 `main`.
+
+## D142 — «کیا» before a verb is «who», «کیا دارن ماشین میفروشن» reading no make, by the owner's choice on a measurement (Q1)
+
+«کیا» is Kia, and in speech «who» as well. The search read it as Kia wherever
+it stood as a word of its own, so «کیا دارن ماشین میفروشن» (who is selling
+cars) showed the 8 Kias of run17 alone; D133 had pinned that as the cost of
+reading a make. The owner chose this as the round after D141.
+
+**Measured** on `main` at `d54ca1b`. The predictions were written and locked
+on 2026-12-01 at 18:17:05Z (sha256 `0f58d060…`), with the candidates (sha256
+`0428110b…`) and with the suites' 1,997 queries and 314 listing texts,
+gathered on that commit (sha256 `a91614d3…`). «کیا» stood as a make's name in
+15 of the 1,997, and was «who» in one. Each rule was written into a copy of
+the repository of its own:
+
+    Q0    today
+    Q1    «کیا» right before a verb of a short list, in the third person
+          plural («دارن», «هستن», «میفروشن» and the like), is «who», no make
+    Q2    Q1, and «کیا» at the start of a clause that such a verb ends
+
+    cells                                                    Q0     Q1     Q2
+    «کیا دارن ماشین میفروشن» on run17, listings                  8    492    492
+    «کیا ماشین دارن», listings                                  8      8    492
+    the suites' 1,997 queries, read differently                       1      1
+    the suites' 314 listing texts, read differently                   0      0
+
+Under Q1, «کیا دارن ماشین میفروشن» and «کیا دارن» read no make and list the
+sentence under «نفهمیدیم», and «کیا هستن که 206 دارن» lists nothing beside the
+206. «کیا پراید میفروشن» and «کیا ماشین دارن» read Kia as before; Q2 would
+have read them as «who», and «کیا سراتو دارن؟» too, its Cerato read either
+way.
+
+Eight of the eleven predictions held. The three that failed all fail on one
+sentence, and on an item that is today's: «کیا تو تهران تیبا میفروشن» reads
+no Tiba under every rule, `names` refusing a model's name that «تهران» stands
+right before (the rule written for «تهران پارس»). Read after the measurement
+on main, not predicted: «در تهران تیبا میخوام», «تهران پراید زیر 500 میلیون»
+and «تو تهران دنا زیر 2 میلیارد» read no model either and list nothing, the
+province read in the same clause. With that sentence set aside, each of the
+three read as predicted. Put to the owner, the owner chose Q1, and chose that
+item as the next round.
+
+Merged on 2026-12-01 in #90:
+
+    commit    what it does                                          suites    bare
+    097a00f   «who», the rows, the counts                              4277    3499
+    a8fb10a   the README and the roadmap's parser item                4277    3499
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as Q1 was measured.
+
+**The rule** (`caro/ranking.py`, `_who`, `_no_car`). «کیا» right before a
+verb of the list is «who». A make's name that is a person's (D141) or «who»
+is no car's: the makes read, the clause rule and the make beside a model
+pass it by. The list of verbs grows with what buyers write.
+
+**Tests** (`tests/test_ranking.py`): eight sentences. «کیا» before «دارن»
+and «هستن» is «who»; with a model or a word between it and the verb it is
+Kia, as are the make's ordinary uses. D133's row for «کیا دارن ماشین
+میفروشن» reads no make.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 6 of 8 caught. Caught: the makes read with no «who» rule;
+the clause rule with none; «who» before any word; «دارن» alone; the rule
+undone; a person's name dropped from no car's. Living: the make beside a
+model with no «who» rule, in effect equivalent, a make being beside a model
+only where one of its places is no «who»; and «کیا» with an ending counted,
+which no row reaches. No row was added to catch them.
+
+**Left.**
+- A model's name right after «تهران» is refused. That is the owner's next
+  round.
+- The list of verbs grows with what buyers write.
+- D133's other items stand.
+
+**On `main` after `2786c36`**, read on 2026-12-01: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); «کیا»
+before a verb read as «who» reaches a site once the server serves `main`.
