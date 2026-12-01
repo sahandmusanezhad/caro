@@ -1549,7 +1549,7 @@ for q, models, makes, why in [
     ("فردا میرم ماشین بخرم زیر 1 میلیارد", (), (), "«فردا» alone is no make: Farda is «فردا موتورز»"),
     ("مکث کردم سر خرید پراید", ("pride",), (), "  nor «مکث» alone, Max Motor's «مکث موتور»"),
     ("کیا دارن ماشین میفروشن", (), ("Kia",), "a make's name that is a word too is read: the cost, measured"),
-    ("یه ماشین برای سهند زیر 1 میلیارد", (), ("Sahand",), "  the same"),
+    ("یه ماشین برای سهند زیر 1 میلیارد", (), (), "  but «سهند» after «برای» is a person's since H2: no make"),
 ]:
     _sp = P.parse(q)
     check(f"«{q}» → models {list(models) or 'none'}, makes {list(makes) or 'none'} ({why})",
@@ -1742,6 +1742,33 @@ for q, models, makes, unread, why in [
     ("پارس تندر زیر 2 میلیارد", (), (), ("پارس تندر",), "a model's name is refused beside «تندر», as it was"),
     ("یه ماشین در کیا شهر", (), (), ("یه ماشین در کیا شهر",), "«کیا» before «شهر» is a town's, as it was"),
     ("پراید در کیا شهر", ("pride",), (), ("در کیا شهر",), "  with a model: the place listed"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
+print("\na person's name is no car's (2026-12-01, the owner's choice on a measurement, H2)")
+# «سهند» and «کیا» are makes, and «تارا», «دنا», «رانا», «ساینا» and «شاهین»
+# models, and each is a person's name too. Right after «برای» or a title it is
+# a person's: no make and no model is read by it there, and the sentence is
+# listed whole under «نفهمیدیم».
+for q, models, makes, unread, why in [
+    ("یه ماشین برای سهند زیر 2 میلیارد", (), (), ("یه ماشین برای سهند",), "«سهند» after «برای»"),
+    ("یه ماشین برای کیا زیر 5 میلیارد", (), (), ("یه ماشین برای کیا",), "  «کیا»"),
+    ("یه ماشین برای آقای سهند", (), (), ("یه ماشین برای آقای سهند",), "  after a title"),
+    ("یه سوناتا برای سهند زیر 3 میلیارد", ("sonata",), (), (), "  beside a model: nothing listed"),
+    ("یه ماشین برای تارا زیر 3 میلیارد", (), (), ("یه ماشین برای تارا",), "a model's name too: «تارا»"),
+    ("یه ماشین برای خانم دنا", (), (), ("یه ماشین برای خانم دنا",), "  «دنا» after a title"),
+    ("یه شاهین برای شاهین زیر 3 میلیارد", ("shahin",), (), (), "  the model where it is no person's"),
+    ("سهند زیر 2 میلیارد", (), ("Sahand",), (), "a name with no «برای» is the make's, as it was"),
+    ("کیا زیر 5 میلیارد", (), ("Kia",), (), "  the same"),
+    ("تارا زیر 3 میلیارد", ("tara",), (), (), "  the model's"),
+    ("لاستیک برای پراید", ("pride",), (), (), "a name that is no person's, after «برای», as it was"),
 ]:
     _sp = P.parse(q)
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
