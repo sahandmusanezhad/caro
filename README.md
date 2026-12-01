@@ -477,7 +477,8 @@ not of is listed under «نفهمیدیم», «سوناتا یا کیا» listin
 refused by a place's words alone since 2026-11-29, so «رنو تندر پارس» reads
 Renault and «کیا شهر» no Kia; and a make's or a model's name that is a
 person's, «سهند», «کیا», «تارا», «دنا», «رانا», «ساینا», «شاهین», no car's right
-after «برای» or a title since 2026-12-01, «یه ماشین برای سهند»), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر
+after «برای» or a title since 2026-12-01, «یه ماشین برای سهند», nor «کیا»
+right before a verb, «who», «کیا دارن ماشین میفروشن»), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر
 از», «بودجه», «قیمت», each at a word's start, «تا» and «زیر» as words of their
 own since 2026-11-29, so that «سوناتا» holds none; or a lone amount, with the
 assumption printed), its

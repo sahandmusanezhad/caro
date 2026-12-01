@@ -167,11 +167,16 @@ an item says so.
    the models «تارا», «دنا», «رانا», «ساینا» and «شاهین», people's names too,
    are no car's right after «برای» or a title, so «یه ماشین برای سهند زیر 2
    میلیارد» shows the 163 listings under 2 billion, not Sahand's 2, and lists
-   the sentence as not understood. Next, by the owner's choice: «کیا» as
-   «who» («کیا دارن ماشین میفروشن»), read as Kia. Offered on 2026-11-02, on
+   the sentence as not understood. The same day, the owner's choice on a
+   measurement (Q1): «کیا» right before a verb of a short list, in the third
+   person plural, is «who» and no make, so «کیا دارن ماشین میفروشن» shows the
+   492 listings, not the 8 Kias, and lists the sentence as not understood.
+   Next, by the owner's choice: a model's name right after «تهران», which
+   `names` refuses (the rule written for «تهران پارس»), so «در تهران تیبا
+   میخوام» reads no model and lists nothing. Offered on 2026-11-02, on
    2026-11-26 and on 2026-11-29 and not chosen: a short unread name listed as
    unread; offered three times on 2026-11-29 and not chosen: «جک», a word, not
-   listed beside a model; offered twice that day and once on 2026-12-01 and
+   listed beside a model; offered twice that day and twice on 2026-12-01 and
    not chosen: a label for Farda's T5 on the site that, typed back as a query,
    names it.
    A session measures and builds; the owner decides each.
