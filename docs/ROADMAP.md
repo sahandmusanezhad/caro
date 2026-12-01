@@ -162,13 +162,17 @@ an item says so.
    ms, from 78. The same day, the owner's choice on a measurement (R1, D140): a
    make's name is refused by a place's words alone («شهر», «آباد», «تهران»),
    not by «تندر», so «رنو تندر پارس» reads Renault and shows its 7 listings
-   of run17, not all 492, and «کیا شهر», a town, still reads no Kia. Next,
-   by the owner's choice: «سهند» and «کیا», people's names too, read as a
-   name and not a make where they are one («یه ماشین برای سهند»). Offered on
-   2026-11-02, on 2026-11-26 and on 2026-11-29 and not chosen: a short unread
-   name listed as unread; offered three times on 2026-11-29 and not chosen:
-   «جک», a word, not listed beside a model; offered twice the same day and not
-   chosen: a label for Farda's T5 on the site that, typed back as a query,
+   of run17, not all 492, and «کیا شهر», a town, still reads no Kia. On
+   2026-12-01, the owner's choice on a measurement (H2): «سهند» and «کیا», and
+   the models «تارا», «دنا», «رانا», «ساینا» and «شاهین», people's names too,
+   are no car's right after «برای» or a title, so «یه ماشین برای سهند زیر 2
+   میلیارد» shows the 163 listings under 2 billion, not Sahand's 2, and lists
+   the sentence as not understood. Next, by the owner's choice: «کیا» as
+   «who» («کیا دارن ماشین میفروشن»), read as Kia. Offered on 2026-11-02, on
+   2026-11-26 and on 2026-11-29 and not chosen: a short unread name listed as
+   unread; offered three times on 2026-11-29 and not chosen: «جک», a word, not
+   listed beside a model; offered twice that day and once on 2026-12-01 and
+   not chosen: a label for Farda's T5 on the site that, typed back as a query,
    names it.
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
