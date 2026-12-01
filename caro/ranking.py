@@ -42,7 +42,7 @@ from typing import Protocol, Sequence
 import numpy as np
 
 from caro.appraisal import QUANTILES, MarketEstimator, NotBenchmarked, Row
-from caro.ingest.models import (_FOLD, MAKE_ALSO, MAKES, MODELS, make_spans, name_spans, names,
+from caro.ingest.models import (_FOLD, MAKE_ALSO, MAKES, MODELS, make_spans, name_spans,
                                 search_aliases)
 from caro.ingest.persian import OTHER_CAPITALS, PROVINCE_SPELLINGS, PROVINCES
 
@@ -519,12 +519,34 @@ def _names_model(q: str, alias: str, bare: str) -> bool:
     """Does `q` name a model by `alias`? `bare` is `q` less its amounts of
     money, which is where a number is read."""
     if alias not in _NUMERIC_ALIASES:
-        return names(q, alias)
+        return any(not _a_person(q, s, e) for s, e in name_spans(q, alias))
     for m in re.finditer(re.escape(alias), bare):
         if not ((m.start() and bare[m.start() - 1].isdigit())
                 or (m.end() < len(bare) and bare[m.end()].isdigit())):
             return True
     return False
+
+
+# A PERSON'S NAME IS NO CAR'S (2026-12-01, the owner's choice on a measurement,
+# H2). «سهند» and «کیا» are makes, and «تارا», «دنا», «رانا», «ساینا» and «شاهین»
+# models, and each is a person's name too: «یه ماشین برای سهند» showed Sahand's
+# listings alone, «یه ماشین برای تارا» the Taras, and «یه سوناتا برای سهند»
+# listed «سهند» beside the Sonata. Right after «برای» or a title («آقای»,
+# «آقا», «خانم», «جناب») such a name is a person's: the search reads no make
+# and no model by it there, and the clause rule does not count it, so the
+# sentence is listed whole under «نفهمیدیم». Measured on 13 made sentences and
+# the suites' 1,986 queries, the predictions locked first: one of the queries
+# reads differently, and elsewhere each name reads as it did («سهند زیر ۲
+# میلیارد», «لاستیک برای پراید»). The list grows with what buyers write.
+_PERSON_BEFORE = re.compile(r"(?:^|\s)(?:برای|آقای|آقا|اقای|اقا|خانم|جناب)\s*$")
+_PERSON_NAMES = ("سهند", "کیا", "تارا", "دنا", "رانا", "ساینا", "شاهین")
+
+
+def _a_person(text: str, s: int, e: int) -> bool:
+    """Is the name `text[s:e]` a person's: one of `_PERSON_NAMES`, right after
+    «برای» or a title?"""
+    return (any(text[s:e].startswith(n) for n in _PERSON_NAMES)
+            and _PERSON_BEFORE.search(text, 0, s) is not None)
 
 
 # A NAME IN WHAT IS NOT UNDERSTOOD IS A WORD OF ITS OWN (2026-11-29, the
@@ -548,7 +570,7 @@ def _names_as_word(text: str, alias: str) -> bool:
         return False
     if alias in _NUMERIC_ALIASES:
         return re.search(r"(?<!\d)" + re.escape(alias) + r"(?!\d)", text) is not None
-    return names(text, alias)
+    return any(not _a_person(text, s, e) for s, e in name_spans(text, alias))
 
 
 # A CUE IS A WORD OF ITS OWN (2026-11-20, the owner's call). The use cases,
@@ -1154,8 +1176,10 @@ class RuleIntentParser:
         # and is listed under «نفهمیدیم» below. A make's name is read as
         # `make_spans` reads it (2026-11-29, the owner's choice on a
         # measurement, R1): «رنو تندر پارس» reads Renault, «تندر» refusing a
-        # model's name and not a make's.
-        named = tuple(mk for mk, ns in MAKES if any(make_spans(q, n) for n in ns))
+        # model's name and not a make's; and not where it is a person's (H2,
+        # `_a_person`): «یه ماشین برای سهند» reads no make.
+        named = tuple(mk for mk, ns in MAKES
+                      if any(not _a_person(q, s, e) for n in ns for s, e in make_spans(q, n)))
         own = {_KEY_MAKE[k] for k in models}
         beside = tuple(mk for mk in named if not ({mk, *MAKE_ALSO.get(mk, ())} & own)) if models else ()
         makes = () if models else named
@@ -1274,13 +1298,14 @@ class RuleIntentParser:
         # 2026-11-29 only where it names one as a word of its own, as the
         # parser reads them (W2, `_names_as_word`): «گرند ویتارا» is listed,
         # «تارا» standing inside it. A make's name, as `make_spans` reads it
-        # (R1).
+        # (R1). A person's name counts for neither (H2).
         unparsed = tuple(rest[a:b] for a, b in clauses
                          if len(rest[a:b].strip()) > 6
                          and not any(_names_as_word(rest[a:b], al)
                                      for als in MODEL_ALIASES.values() for al in als)
-                         and not any(make_spans(rest[a:b], n) for _mk, ns in MAKES for n in ns
-                                     if n.translate(_FOLD) in rest[a:b].translate(_FOLD))
+                         and not any(not _a_person(rest[a:b], s, e) for _mk, ns in MAKES for n in ns
+                                     if n.translate(_FOLD) in rest[a:b].translate(_FOLD)
+                                     for s, e in make_spans(rest[a:b], n))
                          and not any(s < b and e > a for s, e in spans))[:4]
         # A phrase that names a province and was not taken is listed by hand:
         # «پراید غیر از تهران» is a clause that names a model, so the rule
@@ -1316,7 +1341,7 @@ class RuleIntentParser:
         # so that a make the search did not ask for is not dropped without a
         # word. «پراید ایران خودرو تبریز» lists the plant's phrase alone.
         for mk in beside:
-            at = [t for n in dict(MAKES)[mk] for t in make_spans(q, n)]
+            at = [t for n in dict(MAKES)[mk] for t in make_spans(q, n) if not _a_person(q, *t)]
             if at:
                 s, e = min(at, key=lambda t: (t[0], -t[1]))
                 if not any(q[s:e] in u for u in unparsed):

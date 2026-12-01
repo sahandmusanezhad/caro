@@ -475,7 +475,9 @@ listings are of a model a query can name), the make where no model is named
 and Reera, and «سایپا» Saipa, Atlas and Sahand; one named beside a model it is
 not of is listed under «نفهمیدیم», «سوناتا یا کیا» listing «کیا»; a make's name
 refused by a place's words alone since 2026-11-29, so «رنو تندر پارس» reads
-Renault and «کیا شهر» no Kia), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر
+Renault and «کیا شهر» no Kia; and a make's or a model's name that is a
+person's, «سهند», «کیا», «تارا», «دنا», «رانا», «ساینا», «شاهین», no car's right
+after «برای» or a title since 2026-12-01, «یه ماشین برای سهند»), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر
 از», «بودجه», «قیمت», each at a word's start, «تا» and «زیر» as words of their
 own since 2026-11-29, so that «سوناتا» holds none; or a lone amount, with the
 assumption printed), its
@@ -633,7 +635,7 @@ git clone https://github.com/sahandmusanezhad/caro && cd caro
 #                                   add --extras, and npm install in
 #                                   webapp/web, for all nineteen suites
 
-python3 tests/run_all.py            # 4258 assertions, no API key, no network
+python3 tests/run_all.py            # 4269 assertions, no API key, no network
 python3 tests/run_all.py ranking    # one suite by name: here the ranking benchmark
 python3 demo/export_demo.py         # regenerate demo/demo_data.json from live output
 python3 scripts/readme_charts.py    # redraw the README's charts from data/corpora
@@ -647,10 +649,10 @@ dependency of `caro/`.** Three of the nineteen test suites need more, and the
 runner says so rather than failing:
 
 ```
-python3 tests/run_all.py            # 3480 assertions across 16 of 19 suites
+python3 tests/run_all.py            # 3491 assertions across 16 of 19 suites
 ./scripts/setup.sh --extras         # scipy + the API packages
 (cd webapp/web && npm install)      # node packages: the screens suite draws with them
-python3 tests/run_all.py            # 4258 across all nineteen
+python3 tests/run_all.py            # 4269 across all nineteen
 ```
 
 A suite whose extra module or program is absent is skipped by name with the
@@ -861,7 +863,7 @@ until the owner deletes it, its open issues made here first
 ```
 caro/            ingest · tracking (W0) · appraisal (W1) · hierarchical (D32)
                  ranking (W3) · agents (W2) · corpus_reader · synthetic · catalog · sql
-tests/           4258 assertions across nineteen suites
+tests/           4269 assertions across nineteen suites
 webapp/          api (FastAPI, imports caro) · web (Next.js 15, TypeScript, Tailwind) · role.py (the image's roles)
 Dockerfile       the API's image, for the API and the workers; webapp/web/Dockerfile is the site's
 compose*.yml     a laptop (compose.yml); the server's environments (compose.vps.yml) and its edge (compose.edge.yml)
