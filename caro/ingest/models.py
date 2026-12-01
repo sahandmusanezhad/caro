@@ -309,7 +309,8 @@ MAKE_MODEL: dict[tuple[str, str], tuple[str, ...]] = {
 #     the word before: Renault's «پارس تندر» and «تندر پارس», and the places
 #     «شاهین شهر», «پارس آباد» and «تهران پارس». A make's name is refused by
 #     the places' words alone since 2026-11-29 (`make_spans`), and «تهران»
-#     refuses «پارس» alone since 2026-12-01 (`_A_PLACE_AFTER`).
+#     refuses «پارس» alone since 2026-12-01 (`_A_PLACE_AFTER`). «دژ» as the
+#     next word refuses a name since the same day (Z2, below).
 #
 # Read so, 8 of 8, 4 of 5, 5 of 5 and 5 of 5, and 29 of 29. The endings and the
 # «و» were found after the owner's first choice, which read 24 of 27 such true
@@ -331,7 +332,17 @@ MAKE_MODEL: dict[tuple[str, str], tuple[str, ...]] = {
 _LETTER = r"[^\W\d_]"
 _BEFORE = r"(?:(?<!" + _LETTER + r")|(?<=(?<!" + _LETTER + r")و))"
 _ENDING = r"(?:ی|یی|م|ت|ش|مو|تو|شو|مون|تون|شون|مان|تان|شان|ها|های|هایی|ه|ست)?"
-_NOT_A_MODEL_AFTER = re.compile(r"\s*(?:تندر|شهر|آباد|اباد)(?!\w)")
+# «دژ» AFTER A NAME REFUSES IT (2026-12-01, the owner's choice on a
+# measurement, Z2). «شاهین دژ» is a town in West Azerbaijan, and its «شاهین»
+# was read as Saipa's Shahin: «ماشین در شاهین دژ» showed the 14 Shahins of
+# run17, and the listing parser read «دنا پلاس ۱۴۰۰ ساکن شاهین دژ» as a
+# Shahin, which its table holds before the Dena. «دژ» after a model's or a
+# make's name refuses it, as «شهر» and «آباد» do; «دژی» («شاهین دژی هستم»)
+# does not. Measured on 10 made sentences, 6 made texts and the suites' 2,011
+# queries and 318 texts, the predictions locked first: none of the suites'
+# reads differently, and a rule for the town's «شاهین» alone (Z1) read every
+# cell the same.
+_NOT_A_MODEL_AFTER = re.compile(r"\s*(?:تندر|شهر|آباد|اباد|دژ)(?!\w)")
 _NOT_A_MODEL_BEFORE = re.compile(r"تندر\s*$")
 
 # A NAME RIGHT AFTER «تهران» IS READ (2026-12-01, the owner's choice on a
@@ -412,8 +423,9 @@ def name_spans(text: str, name: str, after=_NOT_A_MODEL_AFTER,
 # locked first: one of the queries reads differently, «رنو تندر پارس». The
 # listing parser reads no make by name and reads as it did. Since 2026-12-01
 # (T1, `_A_PLACE_AFTER`) «تهران» before a make's name refuses it no more:
-# «در تهران پژو میخوام» reads Peugeot.
-_NOT_A_MAKE_AFTER = re.compile(r"\s*(?:شهر|آباد|اباد)(?!\w)")
+# «در تهران پژو میخوام» reads Peugeot; and «دژ» after it refuses it, as it
+# does a model's (Z2).
+_NOT_A_MAKE_AFTER = re.compile(r"\s*(?:شهر|آباد|اباد|دژ)(?!\w)")
 
 
 def make_spans(text: str, name: str) -> list[tuple[int, int]]:

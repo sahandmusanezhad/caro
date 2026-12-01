@@ -1732,7 +1732,7 @@ print("\na make's name is refused by a place's words alone (2026-11-29, the owne
 # Pars, and the search read a make by the same rule: «رنو تندر پارس» read no
 # make and showed every car. A make's name is refused by «شهر», «آباد» and
 # «تهران» alone, a place's words: «کیا شهر» is a town. «تهران» refuses no
-# make's name since 2026-12-01 (T1, below).
+# make's name since 2026-12-01 (T1, below), and «دژ» after it does (Z2).
 for q, models, makes, unread, why in [
     ("رنو تندر پارس", (), ("Renault",), (), "Renault before «تندر»"),
     ("رنو تندر پارس زیر 2 میلیارد", (), ("Renault",), (), "  with a budget"),
@@ -1818,6 +1818,29 @@ for q, models, makes, unread, why in [
     ("تهران پارس 206", ("206",), (), (), "  with a model"),
     ("پراید در تهران پارس", ("pride",), (), (), "  after a model"),
     ("تهران پژو پارس", ("pars",), (), (), "  «پژو پارس» after «تهران» is the Pars, as it was"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
+print("\n«دژ» after a name refuses it (2026-12-01, the owner's choice on a measurement, Z2)")
+# «شاهین دژ» is a town, and its «شاهین» was read as Saipa's Shahin: «ماشین در
+# شاهین دژ» showed the Shahins alone. «دژ» after a name refuses it, as «شهر»
+# and «آباد» do, and the place is listed under «نفهمیدیم».
+for q, models, makes, unread, why in [
+    ("ماشین در شاهین دژ", (), (), ("ماشین در شاهین دژ",), "the town alone: the sentence listed"),
+    ("دنا در شاهین دژ", ("dena",), (), ("در شاهین دژ",), "  beside a model: the place listed"),
+    ("تیبا تو شاهین دژ زیر 800 میلیون", ("tiba",), (), ("تو شاهین دژ",), "  with a budget"),
+    ("پراید شاهین دژ", ("pride",), (), (), "  with no cue: nothing listed"),
+    ("شاهین دژ", (), (), ("شاهین دژ",), "  by itself"),
+    ("شاهین در شاهین دژ", ("shahin",), (), ("در شاهین دژ",), "the Shahin where «دژ» is not after it"),
+    ("شاهین دنده اتومات زیر 1 میلیارد", ("shahin",), (), (), "  as it was"),
+    ("شاهیندژ پراید", ("pride",), (), (), "the town in one word, as it was"),
 ]:
     _sp = P.parse(q)
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())

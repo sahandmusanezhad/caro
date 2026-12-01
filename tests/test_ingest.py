@@ -5378,6 +5378,10 @@ for _mn_cell, _mn_rows in [
      "measurement, T1)", [
         ("فروش فوری تهران تیبا ۲", ("Saipa", "Tiba")), ("تهران دنا پلاس توربو", ("IKCO", "Dena")),
         ("تحویل تهران سمند LX", ("IKCO", "Samand")), ("سمند سورن تحویل تهران پارس", ("IKCO", "Samand"))]),
+    ("«دژ» after a name refuses it, «شاهین دژ» being a town (2026-12-01, the owner's choice on a measurement, Z2)", [
+        ("دنا پلاس ۱۴۰۰ ساکن شاهین دژ", ("IKCO", "Dena")), ("رانا پلاس ساکن شاهین‌دژ", ("IKCO", "Runna")),
+        ("سمند LX تحویل شاهین دژ", ("IKCO", "Samand")), ("ماشین سالم در شاهین دژ", _MN_NONE),
+        ("شاهین G مدل ۱۴۰۲ شاهین دژ", ("Saipa", "Shahin"))]),
     ("an ending on a name, or a «و» typed on it, keeps it, as it was (the second measurement)", [
         ("پرایدی تمیز مدل ۹۰", ("Saipa", "Pride")), ("سمندی سالم میخوام", ("IKCO", "Samand")),
         ("تیبایی بدون رنگ", ("Saipa", "Tiba")), ("پژویی ۲۰۶", ("Peugeot", "206")),
@@ -5441,6 +5445,11 @@ check("MN: a name right after «تهران» is a name, but «پارس», the pl
       (_mn_names("تهران تیبا", "تیبا"), _mn_names("در تهران پراید", "پراید"), _mn_names("تهران  دنا", "دنا"),
        _mn_names("تهران پارس", "پارس"), _mn_names("تهران پژو پارس", "پژو پارس"), _mn_names("تهرانتیبا", "تیبا"))
       == (True, True, True, False, True, False))
+check("MN: «دژ» after a name refuses it, «شاهین دژ» being a town; «دژی» does not (2026-12-01, the owner's choice "
+      "on a measurement, Z2)",
+      (_mn_names("شاهین دژ", "شاهین"), _mn_names("شاهین  دژ", "شاهین"), _mn_names("شاهین دژی", "شاهین"),
+       _mn_names("شاهین در دژ", "شاهین"), _mn_names("شاهیندژ", "شاهین"))
+      == (False, False, True, True, False))
 
 
 # ---------------------------------------------------------------------------
