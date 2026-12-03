@@ -918,7 +918,12 @@ def read_provinces(text: str) -> PlaceReading:
 #             model's name, other than a number, is blanked where it stands
 #             as a word of its own (W2, `_names_as_word`): «در تهرانپارس» is
 #             listed whole, and «در شاهین شهر» is listed, «شاهین» being no
-#             model before «شهر».
+#             model before «شهر». A make's name is blanked where the make
+#             reader reads one (2026-12-03, the owner's choice on a
+#             measurement, X1, `make_spans`): «تو پژو چی داری» lists
+#             nothing, where it listed «تو پژو چی», and «در مرند پژو میخوام»
+#             «در مرند»; «در کیا شهر» and «در سهند» are listed as they were,
+#             a place's words refusing the make there.
 #   listed    last in `unparsed`, unless a phrase already there holds it:
 #             «ماشین سفید در کاشان» is listed whole by the clause rule, and
 #             «در کاشان» adds nothing.
@@ -982,6 +987,13 @@ def read_unknown_places(rest: str, clauses: list[tuple[int, int]],
             at = ([(m.start(), m.end()) for m in re.finditer(re.escape(alias), rest)]
                   if alias in _NUMERIC_ALIASES else name_spans(rest, alias))
             for s, e in at:
+                cover(s, e)
+    # A make's name where the make reader reads one (X1, above).
+    for _mk, ns in MAKES:
+        for n in ns:
+            if n.translate(_FOLD) not in folded:
+                continue
+            for s, e in make_spans(rest, n):
                 cover(s, e)
     for m in (*_PLACE.finditer(rest), *_FIGURE.finditer(rest)):
         cover(m.start(), m.end())

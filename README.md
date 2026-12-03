@@ -498,7 +498,9 @@ size: «۵۰۰ تا ۸۰۰ میلیون», D123 to D127), the minimum year, an o
 five shapes, the province where the car should be (by its name, or by its
 capital's, with the assumption printed: «در مشهد» is Razavi Khorasan), the
 use, the risk profile and the red lines. It lists under «نفهمیدیم» what it
-does not read: another city after a cue it knows («در کاشان»), a figure with
+does not read: another city after a cue it knows («در کاشان»; a make's name
+after it is no part of it since 2026-12-03, «در مرند پژو میخوام» listing «در
+مرند»), a figure with
 no scale word, a phrase it cannot place, and since 2026-11-29 a phrase that
 holds a model's name only inside another word («گرند ویتارا», «تارا» standing
 inside it), a name counting there, as everywhere, as a word of its own.
@@ -642,7 +644,7 @@ git clone https://github.com/sahandmusanezhad/caro && cd caro
 #                                   add --extras, and npm install in
 #                                   webapp/web, for all nineteen suites
 
-python3 tests/run_all.py            # 4309 assertions, no API key, no network
+python3 tests/run_all.py            # 4318 assertions, no API key, no network
 python3 tests/run_all.py ranking    # one suite by name: here the ranking benchmark
 python3 demo/export_demo.py         # regenerate demo/demo_data.json from live output
 python3 scripts/readme_charts.py    # redraw the README's charts from data/corpora
@@ -656,10 +658,10 @@ dependency of `caro/`.** Three of the nineteen test suites need more, and the
 runner says so rather than failing:
 
 ```
-python3 tests/run_all.py            # 3531 assertions across 16 of 19 suites
+python3 tests/run_all.py            # 3540 assertions across 16 of 19 suites
 ./scripts/setup.sh --extras         # scipy + the API packages
 (cd webapp/web && npm install)      # node packages: the screens suite draws with them
-python3 tests/run_all.py            # 4309 across all nineteen
+python3 tests/run_all.py            # 4318 across all nineteen
 ```
 
 A suite whose extra module or program is absent is skipped by name with the
@@ -870,7 +872,7 @@ until the owner deletes it, its open issues made here first
 ```
 caro/            ingest · tracking (W0) · appraisal (W1) · hierarchical (D32)
                  ranking (W3) · agents (W2) · corpus_reader · synthetic · catalog · sql
-tests/           4309 assertions across nineteen suites
+tests/           4318 assertions across nineteen suites
 webapp/          api (FastAPI, imports caro) · web (Next.js 15, TypeScript, Tailwind) · role.py (the image's roles)
 Dockerfile       the API's image, for the API and the workers; webapp/web/Dockerfile is the site's
 compose*.yml     a laptop (compose.yml); the server's environments (compose.vps.yml) and its edge (compose.edge.yml)

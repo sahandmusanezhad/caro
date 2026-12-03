@@ -1879,6 +1879,30 @@ check("«تو پژو چی داری» → makes ['Peugeot']: another make's name 
 
 
 # ---------------------------------------------------------------------------
+print("\na make's name is no place to the place reader (2026-12-03, the owner's choice on a measurement, X1)")
+# The place reader blanked a model's name and not a make's, so a make after a
+# cue was listed as a place it did not know: «تو پژو چی داری» listed «تو پژو
+# چی». A make's name is blanked where the make reader reads one.
+for q, models, makes, unread, why in [
+    ("تو پژو چی داری", (), ("Peugeot",), (), "a make after «تو»: nothing listed"),
+    ("ثبت نام در سایپا", (), ("Saipa", "Atlas", "Sahand"), (), "  after «در»"),
+    ("ثبت نام در ایران خودرو", (), ("IKCO", "Peugeot", "Reera"), (), "  a company's name of two words"),
+    ("در مرند پژو میخوام", (), ("Peugeot",), ("در مرند",), "after a town: the town listed alone"),
+    ("ساکن خوی کیا میخوام", (), ("Kia",), ("ساکن خوی",), "  another"),
+    ("حوالی بوکان هایما", (), ("Haima",), ("حوالی بوکان",), "  another"),
+    ("پراید در کیا شهر", ("pride",), (), ("در کیا شهر",), "a make's name a place's word refuses: listed, as it was"),
+    ("پراید در سهند زیر 500 میلیون", ("pride",), (), ("در سهند",), "  «سهند», the town (S1), as it was"),
+    ("پراید در مرند", ("pride",), (), ("در مرند",), "a town with no make after it, as it was"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
 print("\nthe hundred's names, reviewed (2026-11-27, the owner's choice on a measurement, B3)")
 # The owner asked the session to review the names of D132's hundred itself;
 # the review's corrections were measured with the round of makes.
