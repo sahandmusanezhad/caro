@@ -34,6 +34,7 @@ term by term, and recomputable client-side when a user drags a weight.
 
 from __future__ import annotations
 
+import functools
 import re
 import unicodedata
 from dataclasses import dataclass, field, replace
@@ -546,20 +547,67 @@ def _names_model(q: str, alias: str, bare: str) -> bool:
 # differently, «پراید غیر از تیبا» and «پراید غیر از تیبایی», whose rows had
 # pinned the Tiba read; the second of two names joined, left read (E1), read
 # «پراید و تیبا نمیخوام» as the Pride.
+#
+# A NAME INSIDE A NEGATED NAME IS NEGATED WITH IT (2026-12-03, the owner's
+# choice on a measurement, C1). A name of two words is looked for whole and
+# in its parts, «پژو 206» by its name, by its number «206», and «پژو» as
+# Peugeot, and the negation beside the whole name was not beside its parts:
+# «هر ماشینی غیر از پژو 206» read the 206 and showed run17's 32, «پژو 206
+# نمیخوام» Peugeot and its 105. A name, a number or a make's name that lies
+# inside a longer model's or make's name a negation stands beside is negated
+# with it (`_negated_names`). Measured on 11 made sentences and the suites'
+# 2,051 queries and 323 texts, the predictions locked first: none of the
+# suites' reads differently. Leaving a make's name inside out of it (C2)
+# read «پژو 206 نمیخوام» as Peugeot still.
 _NEG_BEFORE = re.compile(r"(?:^|(?<=\s))(غیر(?:\s+از)?|به\s*جز|بجز|جز|نه|خارج\s+از|بدون)\s+"
                          r"(?:[^\s،,]+(?:\s+[^\s،,]+)?\s*(?:،|,|\sو|\sیا)\s+)*$")
 _NEG_AFTER = re.compile(r"(?:\s*(?:،|,|\sو|\sیا)\s+[^\s،,]+(?:\s+[^\s،,]+)?)*"
                         r"\s*(?:نباش(?:ه|د|ن|ند)?|نمی\s*خوا(?:م|هم|یم)|نخوا(?:م|هم|یم))(?!\w)")
 
 
-def _negation(text: str, s: int, e: int) -> str | None:
-    """The phrase that negates the name `text[s:e]`, or None."""
+def _negation_direct(text: str, s: int, e: int) -> str | None:
+    """The phrase that negates the name `text[s:e]` where it stands, or None."""
     m = _NEG_BEFORE.search(text, 0, s)
     if m:
         return text[m.start(1):e]
     m = _NEG_AFTER.match(text, e)
     if m:
         return text[s:m.end()].strip()
+    return None
+
+
+@functools.lru_cache(maxsize=256)
+def _negated_names(text: str) -> tuple[tuple[int, int, str], ...]:
+    """Each model's name and make's name in `text` that a negation stands
+    beside, as its start, its end and the phrase; a number is not one."""
+    out = []
+    folded = text.translate(_FOLD)
+    for als in MODEL_ALIASES.values():
+        for a in als:
+            if a not in _NUMERIC_ALIASES and a.translate(_FOLD) in folded:
+                for s, e in name_spans(text, a):
+                    p = _negation_direct(text, s, e)
+                    if p:
+                        out.append((s, e, p))
+    for _mk, ns in MAKES:
+        for n in ns:
+            if n.translate(_FOLD) in folded:
+                for s, e in make_spans(text, n):
+                    p = _negation_direct(text, s, e)
+                    if p:
+                        out.append((s, e, p))
+    return tuple(out)
+
+
+def _negation(text: str, s: int, e: int) -> str | None:
+    """The phrase that negates the name `text[s:e]`: where it stands, or as a
+    part of a longer name a negation stands beside (C1)."""
+    p = _negation_direct(text, s, e)
+    if p:
+        return p
+    for a, b, p in _negated_names(text):
+        if a <= s and e <= b and (a, b) != (s, e):
+            return p
     return None
 
 
