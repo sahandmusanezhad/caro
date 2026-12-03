@@ -1732,7 +1732,8 @@ print("\na make's name is refused by a place's words alone (2026-11-29, the owne
 # Pars, and the search read a make by the same rule: «رنو تندر پارس» read no
 # make and showed every car. A make's name is refused by «شهر», «آباد» and
 # «تهران» alone, a place's words: «کیا شهر» is a town. «تهران» refuses no
-# make's name since 2026-12-01 (T1, below), and «دژ» after it does (Z2).
+# make's name since 2026-12-01 (T1, below), and «دژ» after it does (Z2);
+# «سهند» after a place's cue is the town (S1, below).
 for q, models, makes, unread, why in [
     ("رنو تندر پارس", (), ("Renault",), (), "Renault before «تندر»"),
     ("رنو تندر پارس زیر 2 میلیارد", (), ("Renault",), (), "  with a budget"),
@@ -1848,6 +1849,33 @@ for q, models, makes, unread, why in [
           f" ({why})",
           _sp.model_hints == models and _sp.makes == makes and _un == unread,
           str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
+print("\n«سهند» after a place's cue is the town (2026-12-03, the owner's choice on a measurement, S1)")
+# «سهند» is a make, and a town near Tabriz too: «ماشین در سهند» read the make
+# and showed Sahand's 2 listings alone. Right after a cue word of the place
+# reader's, or after «شهرک», «شهر» or «شهر جدید», it is the town, no make.
+for q, models, makes, unread, why in [
+    ("ماشین در سهند", (), (), ("ماشین در سهند",), "the town after «در»: the sentence listed"),
+    ("ماشین تو شهر جدید سهند", (), (), ("ماشین تو شهر جدید سهند",), "  after «شهر جدید»"),
+    ("ماشین ساکن سهند", (), (), ("ماشین ساکن سهند",), "  after «ساکن»"),
+    ("پژو در شهرک سهند", (), ("Peugeot",), ("در شهرک سهند",), "  after «شهرک»: beside a make, the place listed"),
+    ("پراید در سهند زیر 500 میلیون", ("pride",), (), ("در سهند",), "  beside a model, as it was"),
+    ("تو سهند داری؟", (), (), ("تو سهند داری؟",), "  after «تو» as «you» too: no make, the rule's cost"),
+    ("سهند در سهند", (), ("Sahand",), ("در سهند",), "the make before the town"),
+    ("یه سهند در تبریز", (), ("Sahand",), (), "  the make elsewhere, as it was"),
+    ("سهند زیر 2 میلیارد", (), ("Sahand",), (), "  as it was"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+_sp = P.parse("تو پژو چی داری")
+check("«تو پژو چی داری» → makes ['Peugeot']: another make's name after a cue is read, as it was (S1)",
+      _sp.makes == ("Peugeot",), str(_sp.makes))
 
 
 # ---------------------------------------------------------------------------
