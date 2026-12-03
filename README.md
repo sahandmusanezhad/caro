@@ -505,7 +505,8 @@ no scale word, a phrase it cannot place, and since 2026-11-29 a phrase that
 holds a model's name only inside another word («گرند ویتارا», «تارا» standing
 inside it), a name counting there, as everywhere, as a word of its own, and
 since 2026-12-03 a model or a make the buyer excludes, which it reads as
-none («غیر از پراید و تیبا», «پژو نباشه»).
+none («غیر از پراید و تیبا», «پژو نباشه»), a name of two words with its parts
+(«پژو 206 نمیخوام» reading neither the 206 nor Peugeot).
 
 What it does not read yet, each pinned by a test so that it changes on
 purpose, is in the roadmap with the numbers measured for it: a city that is no

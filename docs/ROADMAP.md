@@ -192,14 +192,19 @@ an item says so.
    («نباشه», «نمیخوام» …), and each name joined to it by « و », « یا » or «،»,
    is not read and is listed as not understood, so «ماشین غیر از پراید زیر 2
    میلیارد» shows run17's 163 listings under 2 billion, not its one Pride.
-   Next, by the owner's choice: the name excluded left out of the listings
-   shown, the panel saying so («بجز: پراید»). Offered on 2026-11-02, on
-   2026-11-26, on 2026-11-29, twice on 2026-12-01 and three times on
-   2026-12-03 and not chosen: a short unread name listed as unread; offered
-   three times on 2026-11-29, twice on 2026-12-01 and three times on
-   2026-12-03 and not chosen: «جک», a word, not listed beside a model;
-   offered twice on 2026-11-29 and twice on 2026-12-01 and not chosen: a
-   label for Farda's T5 on the site that, typed back as a query, names it;
+   The same day, the owner's choice on a measurement (C1): a name, a number
+   or a make's name inside a longer name a negation stands beside is negated
+   with it, so «هر ماشینی غیر از پژو 206» shows the 492 listings, not the 32
+   206s, and «پژو 206 نمیخوام» no longer the 105 Peugeots. Next, by the
+   owner's choice of the same day: the name excluded left out of the
+   listings shown, the panel saying so («بجز: پراید»). Offered on
+   2026-11-02, on 2026-11-26, on 2026-11-29, twice on 2026-12-01 and three
+   times on 2026-12-03 and not chosen: a short unread name listed as
+   unread; offered three times on 2026-11-29, twice on 2026-12-01 and three
+   times on 2026-12-03 and not chosen: «جک», a word, not listed beside a
+   model; offered twice on 2026-11-29 and twice on 2026-12-01 and not
+   chosen: a label for Farda's T5 on the site that, typed back as a query,
+   names it;
    offered twice on 2026-12-01 and three times on 2026-12-03 and not chosen:
    «کیا» as «who» at the start of a clause that a verb ends («کیا تو تهران
    تیبا میفروشن»).
