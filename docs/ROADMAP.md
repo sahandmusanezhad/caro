@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D147, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D148, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -192,7 +192,7 @@ an item says so.
    («نباشه», «نمیخوام» …), and each name joined to it by « و », « یا » or «،»,
    is not read and is listed as not understood, so «ماشین غیر از پراید زیر 2
    میلیارد» shows run17's 163 listings under 2 billion, not its one Pride.
-   The same day, the owner's choice on a measurement (C1): a name, a number
+   The same day, the owner's choice on a measurement (C1, D148): a name, a number
    or a make's name inside a longer name a negation stands beside is negated
    with it, so «هر ماشینی غیر از پژو 206» shows the 492 listings, not the 32
    206s, and «پژو 206 نمیخوام» no longer the 105 Peugeots. Next, by the
