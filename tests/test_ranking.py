@@ -1936,6 +1936,31 @@ for q, models, makes, unread, why in [
 
 
 # ---------------------------------------------------------------------------
+print("\na name inside a negated name is negated with it (2026-12-03, the owner's choice on a measurement, C1)")
+# A name of two words is looked for whole and in its parts, and the negation
+# beside the whole name was not beside its parts: «هر ماشینی غیر از پژو 206»
+# read the 206, «پژو 206 نمیخوام» Peugeot. A name, a number or a make's name
+# inside a longer name a negation stands beside is negated with it.
+for q, models, makes, unread, why in [
+    ("هر ماشینی غیر از پژو 206", (), (), ("غیر از پژو 206",), "a number inside a negated name"),
+    ("پژو 206 نمیخوام", (), (), ("پژو 206 نمیخوام",), "  a make's name inside, the negation after"),
+    ("غیر از سایپا 131", (), (), ("غیر از سایپا 131",), "  a company's name and a number inside"),
+    ("هر ماشینی بجز پژو پارس", (), (), ("بجز پژو پارس",), "a model's shorter name inside"),
+    ("سایپا 131 نباشه", (), (), ("سایپا 131 نباشه",), "  a company's name inside, the negation after"),
+    ("هر چی جز پژو 405 و 206", (), (), ("جز پژو 405 و 206",), "  two joined"),
+    ("پژو 206 میخوام غیر از پژو 405", ("206",), (), ("غیر از پژو 405",), "one wanted, one excluded"),
+    ("پژو 206 زیر 1 میلیارد", ("206",), (), (), "no negation, as it was"),
+    ("دنا پلاس نمیخوام", ("dena",), (), (), "a word between, as it was"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
 print("\nthe hundred's names, reviewed (2026-11-27, the owner's choice on a measurement, B3)")
 # The owner asked the session to review the names of D132's hundred itself;
 # the review's corrections were measured with the round of makes.
