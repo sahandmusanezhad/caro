@@ -1903,6 +1903,39 @@ for q, models, makes, unread, why in [
 
 
 # ---------------------------------------------------------------------------
+print("\na make or a model the buyer excludes is not read (2026-12-03, the owner's choice on a measurement, E2)")
+# A negation beside a name was not read, so the name was taken as one wanted:
+# «ماشین غیر از پراید زیر 2 میلیارد» showed the Prides alone. A name right
+# after a negation or right before one, and each name joined to it by « و »,
+# « یا » or «،», is not read, and the phrase is listed. «پراید غیر از تیبا»
+# and «پراید غیر از تیبایی» were pinned reading the Tiba and listing nothing.
+for q, models, makes, unread, why in [
+    ("ماشین غیر از پراید زیر 500 میلیون", (), (), ("غیر از پراید",), "«غیر از» before a model"),
+    ("هر ماشینی بجز پژو زیر 1 میلیارد", (), (), ("بجز پژو",), "  «بجز» before a make"),
+    ("هر چی جز پراید", (), (), ("جز پراید",), "  «جز»"),
+    ("پژو نباشه زیر 1 میلیارد", (), (), ("پژو نباشه",), "«نباشه» after a make"),
+    ("پراید نمیخوام زیر 500 میلیون", (), (), ("پراید نمیخوام",), "  «نمیخوام» after a model"),
+    ("غیر از پراید و تیبا زیر 600 میلیون", (), (), ("غیر از پراید و تیبا",), "two joined by « و »: both"),
+    ("پراید و تیبا نمیخوام", (), (), ("پراید و تیبا نمیخوام",), "  the negation after them"),
+    ("نه پراید نه تیبا، یه ماشین زیر 600 میلیون", (), (), ("یه ماشین", "نه پراید", "نه تیبا"), "«نه» before each"),
+    ("بجز ایران خودرو هر ماشینی", (), (), ("بجز ایران خودرو",), "a company's name"),
+    ("یه 206 غیر از 405", ("206",), (), ("غیر از 405",), "a model by its number"),
+    ("پراید غیر از تیبا", ("pride",), (), ("غیر از تیبا",), "one named, one excluded"),
+    ("پراید غیر از تیبایی", ("pride",), (), ("غیر از تیبایی",), "  an ending on the one excluded"),
+    ("پراید نیست؟", ("pride",), (), (), "«نیست» is no negation of a name: a question"),
+    ("پراید تصادفی نباشه", ("pride",), (), (), "a negation of another word, as it was"),
+    ("پراید سفید نمیخوام", ("pride",), (), (), "  a word between, as it was"),
+    ("غیر از تهران پراید میخوام", ("pride",), (), ("غیر از تهران",), "a province negated, as it was"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
+          f" ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
 print("\nthe hundred's names, reviewed (2026-11-27, the owner's choice on a measurement, B3)")
 # The owner asked the session to review the names of D132's hundred itself;
 # the review's corrections were measured with the round of makes.
@@ -2239,8 +2272,8 @@ for q, why in [   # a cue with nothing to take: nothing is listed
     (f"{_Q} در حد نو", "«حد» is no name"),
     (f"{_Q} در حال حاضر", "«حال» is no name"),
     (f"{_Q} توی بودجه ام باشه", "«بودجه» is no name"),
-    (f"{_Q} غیر از تیبا", "a model's name is blanked, so it is no word"),
-    (f"{_Q} غیر از تیبایی", "what a blanked name leaves is no word of its own"),
+    (f"{_Q} در تیبا", "a model's name is blanked, so it is no word"),
+    (f"{_Q} در تیبایی", "what a blanked name leaves is no word of its own"),
     (f"{_Q} در تیبا کاشان", "a blanked name between ends the run"),
     (f"{_Q} پلاک ب", "one letter is no word"),
     (f"{_Q} نزدیک؛ به کاشان", "a mark between the two words of a pair ends it"),
@@ -2771,7 +2804,7 @@ for _mn_q, _mn_want, _mn_why in [
     ("پراید بیمه پارسیان", ("pride",), "a longer word after the name"),
     ("یه پرایدی زیر ۳۰۰ میلیون", ("pride",), "an ending on the name keeps it, as it was"),
     ("سمندی تمیز", ("samand",), "  another"),
-    ("پراید غیر از تیبایی", ("pride", "tiba"), "  «یی», as it was"),
+    ("پراید یا تیبایی", ("pride", "tiba"), "  «یی», as it was"),
     ("پرایدها زیر ۳۰۰ میلیون", ("pride",), "  «ها»"),
     ("پراید وتیبا", ("pride", "tiba"), "  a «و» typed on"),
     ("ماشینم پرایده زیر ۳۰۰ میلیون", ("pride",), "  the spoken copula «ه» (2026-11-20)"),
