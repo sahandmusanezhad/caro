@@ -11222,3 +11222,93 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); «سهند»
 read as the town reaches a site once the server serves `main`.
+
+## D146 — A make's name is no place to the place reader, «تو پژو چی داری» listing nothing, by the owner's choice on a measurement (X1)
+
+The place reader lists a place's cue word («در», «تو», «ساکن» and the like)
+with the one or two words after it that it does not know (D84). It blanked
+first what the parser acted on, a model's name, a province's and a figure,
+and not a make's name: «تو پژو چی داری» (do you have a Peugeot) listed «تو
+پژو چی» under «نفهمیدیم», «ثبت نام در سایپا» «در سایپا», and «در مرند پژو
+میخوام» «در مرند پژو», the make taken into the town. Read among the inputs
+of the «سهند» round (D145); the owner chose it as the round after it.
+
+**Measured** on `main` at `45c679b`. The predictions were written and locked
+on 2026-12-03 at 14:52:51Z (sha256 `9e7bfdb7…`), with the candidates (sha256
+`245b9027…`) and with the suites' 2,028 queries and 323 listing texts,
+gathered on that commit (sha256 `0b5dbc1d…`). Of the 2,028, one listed a
+cue's item holding a make's name the make reader reads, «تو پژو چی داری»,
+and one holding a make's name only as a word, «پراید در کیا شهر». Today's
+readings of the made sentences were read on main before the predictions;
+they were inputs, not predicted. Each rule was written into a copy of the
+repository of its own:
+
+    X0    today
+    X1    the place reader blanks a make's name where the make reader reads
+          one (`make_spans`): a place's words around it refuse it there too
+    X2    it blanks every make's name standing as a word, a place's words
+          after it aside
+
+    listed under «نفهمیدیم»                X0                 X1              X2
+    «تو پژو چی داری»                 «تو پژو چی»         nothing         nothing
+    «ثبت نام در سایپا»               «در سایپا»          nothing         nothing
+    «در مرند پژو میخوام»             «در مرند پژو»       «در مرند»       «در مرند»
+    «ساکن خوی کیا میخوام»            «ساکن خوی کیا»      «ساکن خوی»      «ساکن خوی»
+    «ثبت نام در ایران خودرو»         «در ایران خودرو»    nothing         nothing
+    «پراید در کیا شهر»               «در کیا شهر»        «در کیا شهر»    nothing
+    the suites' 2,028 queries, read differently            1               2
+
+No rule changed a filter: the listings shown were the same under every rule.
+Under X1 and X2, «پراید در سهند زیر 500 میلیون» lists «در سهند», «سهند» after
+«در» being the town (S1), and «یه ماشین در کیا شهر» the sentence whole, by
+the clause rule. X2 listed nothing for «پراید در کیا شهر», a town, and
+failed R1's row.
+
+All 9 predictions held. Read before the round, not predicted: a make or a
+model the buyer excludes is read as one wanted, «ماشین غیر از پراید زیر 500
+میلیون» showing run17's Prides under 500 million alone and «هر ماشینی بجز
+پژو» its Peugeots. Put to the owner, the owner chose X1, and chose that as
+the next round.
+
+Merged on 2026-12-03 in #98:
+
+    commit    what it does                                          suites    bare
+    1f744ed   a make's name blanked, the rows, the counts              4318    3540
+    f6cf7cb   the README and the roadmap's parser item                4318    3540
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as X1 was measured.
+
+**The rule** (`caro/ranking.py`, `read_unknown_places`). A make's name is
+blanked where `make_spans` reads one, after a model's, so a blanked stretch
+ends the run as a model's name does; a place's words around a make's name
+refuse it there as they refuse the make reader.
+
+**Tests** (`tests/test_ranking.py`): nine sentences. A make after «تو» or
+«در», a company's name of two words among them, lists nothing; after a town
+the town is listed alone; «در کیا شهر», «در سهند» and «در مرند» are listed as
+they were.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 2 of 5 caught. Caught: the rule undone; every make's
+name blanked as a word, a place's words aside. Living: the fold check
+dropped, in effect equivalent, the check sparing the regex work alone; the
+name's first letter alone blanked, in effect equivalent, any blanked letter
+between the cue and the next word ending the run; and a model's words
+around the name, not a make's, which no row reaches, needing a make's name
+before «تندر» in a cue's run («ساکن مرند رنو تندر»). No row was added to
+catch them.
+
+**Left.**
+- A make or a model the buyer excludes is read as one wanted. That is the
+  owner's next round.
+- D133's other items stand.
+
+**On `main` after `bf3e4df`**, read on 2026-12-03: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); a make's
+name blanked by the place reader reaches a site once the server serves
+`main`.
