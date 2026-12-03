@@ -355,7 +355,22 @@ _NOT_A_MODEL_BEFORE = re.compile(r"تندر\s*$")
 # make is named «پارس», so «تهران» refuses no make's name. Measured on 16 made
 # sentences, 6 made texts and the suites' 2,002 queries and 314 texts, the
 # predictions locked first: none of the suites' reads differently.
-_A_PLACE_AFTER = {"پارس": re.compile(r"تهران\s*$")}
+#
+# «سهند» AFTER A PLACE'S CUE IS THE TOWN (2026-12-03, the owner's choice on a
+# measurement of 2026-12-01, S1). «سهند» is a make, and a town near Tabriz
+# («شهر جدید سهند») and a mountain too: «ماشین در سهند» read the make and
+# showed Sahand's 2 listings of run17 alone. «سهند» right after a cue word of
+# the place reader's («در», «تو», «توی», «ساکن», «اطراف», «حوالی», «حومه»,
+# «نزدیک», «نزدیکی») or after «شهرک», «شهر» or «شهر جدید» is the town, no
+# make; «یه سهند در تبریز» and «سهند زیر ۲ میلیارد» read the make as they did,
+# and «تو سهند داری؟», «تو» as «you», reads none, the rule's cost. Measured on
+# 12 made sentences and the suites' 2,019 queries and 323 texts, the
+# predictions locked first: none of the suites' reads differently. Any make's
+# name after those cue words (S2) read «تو پژو چی داری» and «ثبت نام در
+# سایپا» as no make's, and «شهر جدید سهند» as Sahand still.
+_A_PLACE_AFTER = {"پارس": re.compile(r"تهران\s*$"),
+                  "سهند": re.compile(r"(?:^|\s)(?:در|تو|توی|ساکن|اطراف|حوالی|حومه|نزدیک|نزدیکی|شهرک"
+                                     r"|شهر(?:\s+جدید)?)\s*$")}
 
 # A LATIN NAME IS READ IN CAPITALS TOO (2026-11-26, the owner's choice on a
 # measurement, M2kc). The table writes its Latin names in lower case and the
