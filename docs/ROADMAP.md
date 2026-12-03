@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D144, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D145, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -180,7 +180,7 @@ an item says so.
    شاهین دژ», a town, shows run17's 492 listings, not its 14 Shahins, and lists
    the sentence as not understood, and the listing parser reads a Dena «ساکن
    شاهین دژ» as a Dena. On 2026-12-03, the owner's choice on a measurement
-   (S1): «سهند» right after a place's cue word, or after «شهرک», «شهر» or «شهر
+   (S1, D145): «سهند» right after a place's cue word, or after «شهرک», «شهر» or «شهر
    جدید», is the town near Tabriz and no make, so «ماشین در سهند» shows
    run17's 492 listings, not Sahand's 2, and lists the sentence as not
    understood. Next, by the owner's choice: a make's name in the place reader,

@@ -11135,3 +11135,90 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); «دژ»
 refusing a name reaches a site once the server serves `main`.
+
+## D145 — «سهند» after a place's cue is the town, «ماشین در سهند» reading no make, by the owner's choice on a measurement (S1)
+
+«سهند» is a make (Sahand), and a town near Tabriz («شهر جدید سهند») and a
+mountain too. The search read it as the make wherever it stood as a word of
+its own, so «ماشین در سهند» showed Sahand's 2 listings of run17 alone. Read
+after the «شاهین دژ» round's measurement (D144); the owner chose it as the
+round after it.
+
+**Measured** on `main` at `421c5cc`. The predictions were written and locked
+on 2026-12-01 at 19:56:36Z (sha256 `4f4ce5f5…`), with the candidates (sha256
+`b568c4a3…`) and with the suites' 2,019 queries and 323 listing texts,
+gathered on that commit (sha256 `03d32137…`). No make's name stood right
+after a place reader's cue word in any of them; «سهند» stood in 10 queries,
+the make, its model «سهند اس» or a person's name. Today's readings of the
+made sentences were read on main before the predictions; they were inputs,
+not predicted. Each rule was written into a copy of the repository of its
+own:
+
+    S0    today
+    S1    «سهند» right after a place's cue word («در», «تو», «توی», «ساکن»,
+          «اطراف», «حوالی», «حومه», «نزدیک», «نزدیکی»), or after «شهرک»,
+          «شهر» or «شهر جدید», is the town, no make
+    S2    any make's name right after one of those cue words is a place's,
+          no make
+
+    cells, run17 (matched / apart)                   S0         S1         S2
+    «ماشین در سهند»                                2 / 0    492 / 0    492 / 0
+    «ماشین تو شهر جدید سهند»                        2 / 0    492 / 0      2 / 0
+    «تو پژو چی داری»                              105 / 0    105 / 0    492 / 0
+    «ثبت نام در سایپا»                             81 / 0     81 / 0    492 / 0
+    the suites' 2,019 queries, read differently                 0          0
+    the suites' 323 listing texts, read differently             0          0
+
+Under S1, «ماشین در سهند», «ماشین تو شهر جدید سهند», «ماشین ساکن سهند» and
+«تو سهند داری؟» read no make and list the sentence; «پژو در شهرک سهند» reads
+Peugeot alone; «سهند در سهند», «یه سهند در تبریز» and «سهند زیر 2 میلیارد»
+read Sahand as before. «تو سهند داری؟», «تو» as «you», reading no make is the
+rule's cost, and S2's too. S2 read «تو پژو چی داری» (do you have a Peugeot)
+and «ثبت نام در سایپا» as no make's, and «شهر جدید سهند» and «شهرک سهند» as
+Sahand still.
+
+All 9 predictions held. Read among the inputs, before the predictions: the
+place reader blanks a model's name and not a make's, so «تو پژو چی داری»
+lists «تو پژو چی» as a place it does not know, and «ثبت نام در سایپا» «در
+سایپا». Put to the owner on 2026-12-03, the owner chose S1, and chose that
+as the next round.
+
+Merged on 2026-12-03 in #96:
+
+    commit    what it does                                          suites    bare
+    c5086a1   the town after a place's cue, the rows, the counts      4309    3531
+    b84e134   the README and the roadmap's parser item                4309    3531
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as S1 was measured.
+
+**The rule** (`caro/ingest/models.py`, `_A_PLACE_AFTER`). «سهند» is refused
+by the words before it that make it a place's: a place reader's cue word,
+or «شهرک», «شهر» or «شهر جدید». The make reads elsewhere as it did.
+
+**Tests** (`tests/test_ranking.py`): nine sentences. «سهند» after «در»,
+«ساکن», «شهر جدید» and «شهرک» reads no make, and after «تو» too, the cost;
+beside a model the place is listed as before; the make before the town, and
+elsewhere, reads as it did. «تو پژو چی داری» reads Peugeot.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 7 of 8 caught. Caught: the town's entry dropped; «شهر
+جدید», «شهرک», «ساکن» or «تو» dropped from its words; the town's words made
+to refuse every name; a cue counted only after a space. Living: the town
+only with a space before it, in effect equivalent, a cue typed onto «سهند»
+(«درسهند») leaving no name to refuse, a letter standing right before it.
+No row was added to catch it.
+
+**Left.**
+- The place reader blanks a model's name and not a make's. That is the
+  owner's next round.
+- «تو» as «you» before «سهند» reads no make.
+- D133's other items stand.
+
+**On `main` after `45c679b`**, read on 2026-12-03: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); «سهند»
+read as the town reaches a site once the server serves `main`.
