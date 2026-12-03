@@ -11312,3 +11312,101 @@ environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); a make's
 name blanked by the place reader reaches a site once the server serves
 `main`.
+
+## D147 — A make or a model the buyer excludes is not read, «ماشین غیر از پراید» reading no Pride, by the owner's choice on a measurement (E2)
+
+A negation beside a model's or a make's name was not read, so the name was
+taken as one the buyer wanted: «ماشین غیر از پراید زیر 2 میلیارد» showed
+run17's one Pride under 2 billion, «هر ماشینی بجز پژو» its Peugeots, and
+«پراید نمیخوام» the Prides. The reading inverted, the hazard the province
+reader declines a negated province for (D82). Read before the place reader
+round (D146); the owner chose it as the round after it.
+
+**Measured** on `main` at `bf3e4df`. The predictions were written and locked
+on 2026-12-03 at 15:21:03Z (sha256 `859c4f0e…`), with the candidates (sha256
+`5a1f7bd2…`) and with the suites' 2,034 queries and 323 listing texts,
+gathered on that commit (sha256 `22364c2f…`). A negated name stood in two
+of the queries, «پراید غیر از تیبا» and «پراید غیر از تیبایی», whose rows had
+pinned the Tiba read and nothing listed. Today's readings of the made
+sentences were read on main before the predictions; they were inputs, not
+predicted. Each rule was written into a copy of the repository of its own:
+
+    E0    today
+    E1    a model's or a make's name right after a negation («غیر از»,
+          «غیر», «به جز», «بجز», «جز», «نه», «بدون», «خارج از») or right
+          before one («نباشه», «نباشد», «نباشن», «نمیخوام», «نمیخواهم»,
+          «نمیخوایم», «نخوام», «نخواهم») is not read, the phrase listed;
+          «نیست» is not one
+    E2    E1, and each name joined to a negated one by « و », « یا » or «،»
+          negated with it
+
+    cells, run17 (matched / apart)                  E0         E1         E2
+    «ماشین غیر از پراید زیر 2 میلیارد»            1 / 0    163 / 10   163 / 10
+    «هر ماشینی بجز پژو زیر 1 میلیارد»             4 / 1     12 / 10    12 / 10
+    «پراید و تیبا نمیخوام»                       10 / 0      1 / 0    492 / 0
+    «غیر از پراید و تیبا زیر 2 میلیارد»          10 / 0      9 / 0    163 / 10
+    the suites' 2,034 queries, read differently               2          2
+    the suites' 323 listing texts, read differently           0          0
+
+Under E2, «غیر از پراید», «بجز پژو», «جز پراید», «پژو نباشه», «پراید نمیخوام»,
+«غیر از پراید و تیبا», «پراید و تیبا نمیخوام», «بجز ایران خودرو» and «غیر از
+405» read no name they negate and are listed; «پراید نیست؟», «پراید تصادفی
+نباشه», «پراید سفید نمیخوام» and «غیر از تهران پراید میخوام» read the Pride
+as before. E1 read the second of two names joined, «پراید و تیبا نمیخوام»
+the Pride. Neither leaves the name excluded out of the listings shown:
+«ماشین غیر از پراید زیر 2 میلیارد» shows the 163, the Pride among them.
+
+All 9 predictions held. Put to the owner, the owner chose E2, and chose as
+the next round the name excluded left out of the listings shown.
+
+Merged on 2026-12-03 in #100:
+
+    commit    what it does                                          suites    bare
+    611a1f9   the negation read, the rows, the counts                  4334    3556
+    e51007c   the README and the roadmap's parser item                4334    3556
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as E2 was measured.
+
+**The rule** (`caro/ranking.py`, `_negation`, `_negations`). A model's
+name, by its letters or its number, and a make's name are not read where a
+negation stands right before or after them, or before or after the names
+joined to them; each such phrase is listed under «نفهمیدیم», a longer one
+taking the place of one it holds.
+
+**Tests** (`tests/test_ranking.py`): sixteen sentences. A negation before
+or after a model's and a make's name, two names joined, «نه» before each, a
+company's name and a model's number; one named and one excluded; «نیست», a
+negation of another word, a word between, and a province negated, as they
+were. Three rows had pinned the Tiba read after «غیر از» and nothing listed;
+each keeps what it was for with a sentence that negates nothing («پراید در
+تیبا», «پراید در تیبایی», «پراید یا تیبایی»), and the two sentences are among
+the new rows.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 8 of 9 caught. Caught: the rule undone; the names joined
+before not negated; the names joined after not negated; «نیست» counted a
+negation; the phrases not listed; a negated make read; a negated number
+read; «جز» dropped. Living: a negation inside a word, which no row
+reaches, needing a word that ends in «نه» or «جز» right before a name
+(«خانه پراید»). No row was added to catch it.
+
+**Left.**
+- The name excluded is not left out of the listings shown. That is the
+  owner's next round.
+- Read after the merge, not measured: a name of two words negated, «پژو
+  206» or «سایپا 131», is not read as a whole, and its number or its make,
+  each looked for on its own, still is: «هر ماشینی غیر از پژو 206» reads
+  the 206, «پژو 206 نمیخوام» Peugeot, «غیر از سایپا 131» the Pride.
+- A negation with a word between it and the name («پراید سفید نمیخوام») is
+  not read.
+- D133's other items stand.
+
+**On `main` after `1c53b0c`**, read on 2026-12-03: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); a name
+the buyer excludes read as none reaches a site once the server serves
+`main`.
