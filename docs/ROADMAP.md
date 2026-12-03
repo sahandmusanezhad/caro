@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D145, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D146, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -183,7 +183,7 @@ an item says so.
    (S1, D145): «سهند» right after a place's cue word, or after «شهرک», «شهر» or «شهر
    جدید», is the town near Tabriz and no make, so «ماشین در سهند» shows
    run17's 492 listings, not Sahand's 2, and lists the sentence as not
-   understood. The same day, the owner's choice on a measurement (X1): the
+   understood. The same day, the owner's choice on a measurement (X1, D146): the
    place reader blanks a make's name where the make reader reads one, as it
    blanks a model's, so «تو پژو چی داری» lists nothing, not «تو پژو چی», and
    «در مرند پژو میخوام» lists «در مرند», not «در مرند پژو». Next, by the
