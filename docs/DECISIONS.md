@@ -11051,3 +11051,87 @@ routes in a browser among their steps, and `reached` said that no
 environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); a name
 read right after «تهران» reaches a site once the server serves `main`.
+
+## D144 — «دژ» after a name refuses it, «ماشین در شاهین دژ» reading no Shahin, by the owner's choice on a measurement (Z2)
+
+«شاهین دژ» is a town in West Azerbaijan, and its «شاهین» was read as Saipa's
+Shahin. «ماشین در شاهین دژ» showed the 14 Shahins of run17 alone, «دنا در
+شاهین دژ» the Shahins and the Denas, and the listing parser read «دنا پلاس
+۱۴۰۰ ساکن شاهین دژ» as a Shahin, which its table holds before the Dena.
+«شهر» and «آباد» after a name refuse it (D112, «شاهین شهر»); «دژ» did not.
+Read after the Tehran round's measurement (D143); the owner chose it as the
+round after it.
+
+**Measured** on `main` at `927a824`. The predictions were written and locked
+on 2026-12-01 at 19:27:42Z (sha256 `46c8e103…`), with the candidates (sha256
+`24fd1ab7…`) and with the suites' 2,011 queries and 318 listing texts,
+gathered on that commit (sha256 `a1dc36ad…`). «دژ» stood as a word in none of
+them. Today's readings of the made sentences were read on main before the
+predictions; they were inputs, not predicted. Each rule was written into a
+copy of the repository of its own:
+
+    Z0    today
+    Z1    «شاهین» right before «دژ» is the town, a rule for that name alone
+    Z2    «دژ» after a model's or a make's name refuses it, as «شهر» and
+          «آباد» do
+
+    cells, run17 (matched / apart)                   Z0         Z1         Z2
+    «ماشین در شاهین دژ»                           14 / 0    492 / 0    492 / 0
+    «دنا در شاهین دژ»                             54 / 0     40 / 0     40 / 0
+    «شاهین دژ»                                    14 / 0    492 / 0    492 / 0
+    the suites' 2,011 queries, read differently                 0          0
+    the suites' 318 listing texts, read differently             0          0
+
+Under Z1 and Z2 alike, «ماشین در شاهین دژ» reads no model and lists the
+sentence; «دنا در شاهین دژ» reads the Dena and lists «در شاهین دژ»; «شاهین
+در شاهین دژ» reads the Shahin and lists «در شاهین دژ»; «شاهین دژی هستم یه
+سمند میخوام» still reads the Shahin, «دژی» being no «دژ». The listing parser
+reads a Dena, a Runna and a Samand «ساکن» or «تحویل» «شاهین دژ» as theirs.
+Z1 and Z2 differ only where another name stands right before «دژ», which no
+sentence and no text had.
+
+All 11 predictions held. Read after the measurement on main, not predicted:
+«سهند», a town near Tabriz as well as a make, and «ماشین در سهند» reads the
+make Sahand. Put to the owner, the owner chose Z2, and chose that town as the
+next round.
+
+Merged on 2026-12-01 in #94:
+
+    commit    what it does                                          suites    bare
+    5b33002   «دژ», the rows, the counts                              4299    3521
+    c76d361   the README and the roadmap's parser item                4299    3521
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as Z2 was measured.
+
+**The rule** (`caro/ingest/models.py`, `_NOT_A_MODEL_AFTER`,
+`_NOT_A_MAKE_AFTER`). «دژ» after a model's or a make's name refuses it,
+beside «شهر», «آباد» and «اباد», whichever reader asks.
+
+**Tests** (`tests/test_ranking.py`, `tests/test_ingest.py`): eight sentences
+and five listing texts. «شاهین دژ», alone, after a model, after a cue and
+with a budget, reads no Shahin and lists the place where a cue stands before
+it; the Shahin elsewhere, and «شاهیندژ», read as they did; `names` refuses
+«شاهین» before «دژ», and not before «دژی» or «در دژ».
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 4 of 6 caught. Caught: «دژ» dropped from a model's words
+after a name; «دژ» with an ending counted; «دژ» as the start of any word;
+every word after a name refusing it. Living: «دژ» dropped from a make's
+words after a name, which no row reaches, no make's name standing before
+«دژ» in any sentence or text; and «دژ» only with a space before it, in
+effect equivalent, a name with a letter right after it being no name
+already. No row was added to catch them.
+
+**Left.**
+- «سهند», a town, reads the make Sahand. That is the owner's next round.
+- A name in another place of two words that no rule knows reads as a car's.
+- D133's other items stand.
+
+**On `main` after `421c5cc`**, read on 2026-12-01: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); «دژ»
+refusing a name reaches a site once the server serves `main`.
