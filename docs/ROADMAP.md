@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D143, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D144, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -175,7 +175,7 @@ an item says so.
    «تهران» is read, «پارس» alone refused there, the place «تهران پارس», so «در
    تهران تیبا میخوام» reads the Tiba and shows run17's Tibas in Tehran, none,
    not its 126 listings of Tehran, and «در تهران پژو میخوام» reads Peugeot.
-   The same day, the owner's choice on a measurement (Z2): «دژ» after a
+   The same day, the owner's choice on a measurement (Z2, D144): «دژ» after a
    model's or a make's name refuses it, as «شهر» and «آباد» do, so «ماشین در
    شاهین دژ», a town, shows run17's 492 listings, not its 14 Shahins, and lists
    the sentence as not understood, and the listing parser reads a Dena «ساکن
