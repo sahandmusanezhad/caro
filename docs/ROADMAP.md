@@ -183,17 +183,22 @@ an item says so.
    (S1, D145): «سهند» right after a place's cue word, or after «شهرک», «شهر» or «شهر
    جدید», is the town near Tabriz and no make, so «ماشین در سهند» shows
    run17's 492 listings, not Sahand's 2, and lists the sentence as not
-   understood. Next, by the owner's choice: a make's name in the place reader,
-   which blanks a model's name and not a make's, so «تو پژو چی داری» lists
-   «تو پژو چی» as a place it does not know. Offered on 2026-11-02, on
-   2026-11-26, on 2026-11-29, twice on 2026-12-01 and on 2026-12-03 and not
-   chosen: a short unread name listed as unread; offered three times on
-   2026-11-29, twice on 2026-12-01 and once on 2026-12-03 and not chosen:
-   «جک», a word, not listed beside a model; offered twice on 2026-11-29 and
-   twice on 2026-12-01 and not chosen: a label for Farda's T5 on the site
-   that, typed back as a query, names it; offered twice on 2026-12-01 and once
-   on 2026-12-03 and not chosen: «کیا» as «who» at the start of a clause that
-   a verb ends («کیا تو تهران تیبا میفروشن»).
+   understood. The same day, the owner's choice on a measurement (X1): the
+   place reader blanks a make's name where the make reader reads one, as it
+   blanks a model's, so «تو پژو چی داری» lists nothing, not «تو پژو چی», and
+   «در مرند پژو میخوام» lists «در مرند», not «در مرند پژو». Next, by the
+   owner's choice: a make or a model the buyer excludes, read as one wanted,
+   so «ماشین غیر از پراید زیر 500 میلیون» shows run17's Prides under 500
+   million alone, and «هر ماشینی بجز پژو» its Peugeots. Offered on
+   2026-11-02, on 2026-11-26, on 2026-11-29, twice on 2026-12-01 and twice
+   on 2026-12-03 and not chosen: a short unread name listed as unread;
+   offered three times on 2026-11-29 and twice on each of 2026-12-01 and
+   2026-12-03 and not chosen: «جک», a word, not listed beside a model;
+   offered twice on 2026-11-29 and twice on 2026-12-01 and not chosen: a
+   label for Farda's T5 on the site that, typed back as a query, names it;
+   offered twice on 2026-12-01 and twice on 2026-12-03 and not chosen: «کیا»
+   as «who» at the start of a clause that a verb ends («کیا تو تهران تیبا
+   میفروشن»).
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
    2). A session, on the corpus of item 2. It is what reopens the ranked

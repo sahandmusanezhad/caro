@@ -498,7 +498,9 @@ size: «۵۰۰ تا ۸۰۰ میلیون», D123 to D127), the minimum year, an o
 five shapes, the province where the car should be (by its name, or by its
 capital's, with the assumption printed: «در مشهد» is Razavi Khorasan), the
 use, the risk profile and the red lines. It lists under «نفهمیدیم» what it
-does not read: another city after a cue it knows («در کاشان»), a figure with
+does not read: another city after a cue it knows («در کاشان»; a make's name
+after it is no part of it since 2026-12-03, «در مرند پژو میخوام» listing «در
+مرند»), a figure with
 no scale word, a phrase it cannot place, and since 2026-11-29 a phrase that
 holds a model's name only inside another word («گرند ویتارا», «تارا» standing
 inside it), a name counting there, as everywhere, as a word of its own.
