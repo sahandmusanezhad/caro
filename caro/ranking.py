@@ -519,12 +519,78 @@ def _names_model(q: str, alias: str, bare: str) -> bool:
     """Does `q` name a model by `alias`? `bare` is `q` less its amounts of
     money, which is where a number is read."""
     if alias not in _NUMERIC_ALIASES:
-        return any(not _a_person(q, s, e) for s, e in name_spans(q, alias))
+        return any(not _a_person(q, s, e) and _negation(q, s, e) is None
+                   for s, e in name_spans(q, alias))
     for m in re.finditer(re.escape(alias), bare):
         if not ((m.start() and bare[m.start() - 1].isdigit())
-                or (m.end() < len(bare) and bare[m.end()].isdigit())):
+                or (m.end() < len(bare) and bare[m.end()].isdigit())) \
+                and _negation(bare, m.start(), m.end()) is None:
             return True
     return False
+
+
+# A MAKE OR A MODEL THE BUYER EXCLUDES IS NOT READ (2026-12-03, the owner's
+# choice on a measurement, E2). A negation beside a name was not read, so the
+# name was taken as one wanted: «ماشین غیر از پراید زیر ۲ میلیارد» showed
+# run17's one Pride under 2 billion, «هر ماشینی بجز پژو» its Peugeots, and
+# «پراید نمیخوام» the Prides, the reading inverted -- the hazard the province
+# reader declines a negated province for (D82). A model's or a make's name
+# right after a negation («غیر از», «غیر», «به جز», «بجز», «جز», «نه», «بدون»,
+# «خارج از») or right before one («نباشه», «نباشد», «نباشن», «نمیخوام»,
+# «نمیخواهم», «نمیخوایم», «نخوام», «نخواهم»), and each name joined to it by
+# « و », « یا » or «،», is not read, and the phrase is listed under
+# «نفهمیدیم»: «غیر از پراید و تیبا» reads neither. «نیست» is no such word:
+# «پراید نیست؟» asks for a Pride. The name excluded is not left out of the
+# listings shown. Measured on 15 made sentences and the suites' 2,034 queries
+# and 323 texts, the predictions locked first: two of the queries read
+# differently, «پراید غیر از تیبا» and «پراید غیر از تیبایی», whose rows had
+# pinned the Tiba read; the second of two names joined, left read (E1), read
+# «پراید و تیبا نمیخوام» as the Pride.
+_NEG_BEFORE = re.compile(r"(?:^|(?<=\s))(غیر(?:\s+از)?|به\s*جز|بجز|جز|نه|خارج\s+از|بدون)\s+"
+                         r"(?:[^\s،,]+(?:\s+[^\s،,]+)?\s*(?:،|,|\sو|\sیا)\s+)*$")
+_NEG_AFTER = re.compile(r"(?:\s*(?:،|,|\sو|\sیا)\s+[^\s،,]+(?:\s+[^\s،,]+)?)*"
+                        r"\s*(?:نباش(?:ه|د|ن|ند)?|نمی\s*خوا(?:م|هم|یم)|نخوا(?:م|هم|یم))(?!\w)")
+
+
+def _negation(text: str, s: int, e: int) -> str | None:
+    """The phrase that negates the name `text[s:e]`, or None."""
+    m = _NEG_BEFORE.search(text, 0, s)
+    if m:
+        return text[m.start(1):e]
+    m = _NEG_AFTER.match(text, e)
+    if m:
+        return text[s:m.end()].strip()
+    return None
+
+
+def _negations(q: str, bare: str) -> tuple[str, ...]:
+    """Each phrase in `q` that negates a model's or a make's name, in order;
+    a number's in `bare`, `q` less its amounts of money."""
+    found = []
+    folded = q.translate(_FOLD)
+    for als in MODEL_ALIASES.values():
+        for a in als:
+            if a in _NUMERIC_ALIASES:
+                for m in re.finditer(re.escape(a), bare):
+                    if (m.start() and bare[m.start() - 1].isdigit()) or (
+                            m.end() < len(bare) and bare[m.end()].isdigit()):
+                        continue
+                    p = _negation(bare, m.start(), m.end())
+                    if p:
+                        found.append((m.start(), p))
+            elif a.translate(_FOLD) in folded:
+                for s, e in name_spans(q, a):
+                    p = _negation(q, s, e)
+                    if p:
+                        found.append((s, p))
+    for _mk, ns in MAKES:
+        for n in ns:
+            if n.translate(_FOLD) in folded:
+                for s, e in make_spans(q, n):
+                    p = _negation(q, s, e)
+                    if p:
+                        found.append((s, p))
+    return tuple(dict.fromkeys(p for _s, p in sorted(found)))
 
 
 # A PERSON'S NAME IS NO CAR'S (2026-12-01, the owner's choice on a measurement,
@@ -1215,9 +1281,11 @@ class RuleIntentParser:
         # measurement, R1): «رنو تندر پارس» reads Renault, «تندر» refusing a
         # model's name and not a make's; and not where it is a person's (H2,
         # `_a_person`), «یه ماشین برای سهند» reading no make, nor «who» (Q1,
-        # `_who`), «کیا دارن ماشین میفروشن» reading none.
+        # `_who`), «کیا دارن ماشین میفروشن» reading none; nor where a negation
+        # stands beside it (E2, `_negation`), «هر ماشینی بجز پژو» reading none.
         named = tuple(mk for mk, ns in MAKES
-                      if any(not _no_car(q, s, e) for n in ns for s, e in make_spans(q, n)))
+                      if any(not _no_car(q, s, e) and _negation(q, s, e) is None
+                             for n in ns for s, e in make_spans(q, n)))
         own = {_KEY_MAKE[k] for k in models}
         beside = tuple(mk for mk in named if not ({mk, *MAKE_ALSO.get(mk, ())} & own)) if models else ()
         makes = () if models else named
@@ -1352,6 +1420,12 @@ class RuleIntentParser:
         # list is not listed twice, and one that holds a listed clause
         # replaces it.
         for d in place.declined:
+            if not any(d in u for u in unparsed):
+                unparsed = tuple(u for u in unparsed
+                                 if u.strip() not in d) + (d,)
+        # And a phrase that negates a model's or a make's name the same way
+        # (E2, `_negations`): «غیر از پراید», «پراید و تیبا نمیخوام».
+        for d in _negations(q, bare):
             if not any(d in u for u in unparsed):
                 unparsed = tuple(u for u in unparsed
                                  if u.strip() not in d) + (d,)
