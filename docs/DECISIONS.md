@@ -11410,3 +11410,90 @@ environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); a name
 the buyer excludes read as none reaches a site once the server serves
 `main`.
+
+## D148 — A name inside a negated name is negated with it, «پژو 206 نمیخوام» reading no Peugeot, by the owner's choice on a measurement (C1)
+
+Since E2 (D147) a model's or a make's name with a negation right beside it is
+not read. A name of two words is looked for whole and in its parts, «پژو
+206» by its name, by its number «206», and «پژو» as Peugeot, and the
+negation beside the whole name was not beside its parts: «هر ماشینی غیر از
+پژو 206» read the 206 and showed run17's 32, «پژو 206 نمیخوام» Peugeot and
+its 105, «غیر از سایپا 131» the Pride. Found after the E2 merge and recorded
+in D147; the owner chose to measure it before the name excluded is left out
+of the listings.
+
+**Measured** on `main` at `1c53b0c`. The predictions were written and locked
+on 2026-12-03 at 16:07:41Z (sha256 `3ae263d7…`), with the candidates (sha256
+`2245a370…`) and with the suites' 2,051 queries and 323 listing texts,
+gathered on that commit (sha256 `ccafa8a9…`). In none of them did a negated
+name hold another name or a number. Today's readings of the made sentences
+were read on main before the predictions; they were inputs, not predicted.
+Each rule was written into a copy of the repository of its own:
+
+    C0    today
+    C1    a name, a number or a make's name that lies inside a longer model's
+          or make's name a negation stands beside is negated with it
+    C2    C1 for a model's name and number only; a make's name inside a
+          negated model's name read as before
+
+    cells, run17 (matched / apart)                  C0         C1         C2
+    «هر ماشینی غیر از پژو 206»                    32 / 0    492 / 0    492 / 0
+    «پژو 206 نمیخوام»                            105 / 0    492 / 0    105 / 0
+    «سایپا 131 نباشه»                             81 / 0    492 / 0     81 / 0
+    the suites' 2,051 queries, read differently               0          0
+    the suites' 323 listing texts, read differently           0          0
+
+Under C1, «هر ماشینی غیر از پژو 206», «پژو 206 نمیخوام», «غیر از سایپا 131»,
+«هر ماشینی بجز پژو پارس», «سایپا 131 نباشه» and «هر چی جز پژو 405 و 206» read
+no model and no make; «پژو 206 میخوام غیر از پژو 405» reads the 206 alone;
+the listed items are as they were. C2 read «پژو 206 نمیخوام» as Peugeot and
+«سایپا 131 نباشه» as Saipa, Atlas and Sahand. «دنا پلاس نمیخوام», a word
+between, reads the Dena under every rule.
+
+All 9 predictions held. Put to the owner, the owner chose C1; the round
+after it is the one chosen before, the name excluded left out of the
+listings shown.
+
+Merged on 2026-12-03 in #102:
+
+    commit    what it does                                          suites    bare
+    92c03e9   the names inside, the rows, the counts                   4343    3565
+    765243f   the README and the roadmap's parser item                4343    3565
+
+Each commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head. As built, the code read every cell exactly as C1 was measured.
+
+**The rule** (`caro/ranking.py`, `_negation`, `_negation_direct`,
+`_negated_names`). A name is negated where a negation stands beside it, or
+where it lies inside a longer model's or make's name a negation stands
+beside; the negated names of a text are found once and kept.
+
+**Tests** (`tests/test_ranking.py`): nine sentences. A number, a make's
+name and a model's shorter name inside a negated name, the negation before
+and after; two joined; one wanted and one excluded; no negation, and a word
+between, as they were.
+
+**Mutants**, bytecode off, in a worktree of their own and against a baseline
+on the clean code: 3 of 6 caught. Caught: the rule undone; the start
+counted strictly; the end counted strictly. Living: a name's own span
+counted, in effect equivalent, a name negated where it stands being found
+first; a make's name dropped from the names negated, in effect equivalent
+where no make's name holds another name, and none does; and a name
+overlapping a negated one, not inside it, which no row reaches, needing
+two names that share a word without one holding the other. No row was
+added to catch them.
+
+**Left.**
+- The name excluded is not left out of the listings shown. That is the
+  owner's next round.
+- A negation with a word between it and the name is not read.
+- D133's other items stand.
+
+**On `main` after `250a674`**, read on 2026-12-03: `ci` and `images` passed
+at the first attempt, the e2e walk and the images job's walk of the key
+routes in a browser among their steps, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119); a name
+inside a negated name read as negated reaches a site once the server
+serves `main`.
