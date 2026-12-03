@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D146, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D147, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -187,7 +187,7 @@ an item says so.
    place reader blanks a make's name where the make reader reads one, as it
    blanks a model's, so «تو پژو چی داری» lists nothing, not «تو پژو چی», and
    «در مرند پژو میخوام» lists «در مرند», not «در مرند پژو». The same day, the
-   owner's choice on a measurement (E2): a model's or a make's name right
+   owner's choice on a measurement (E2, D147): a model's or a make's name right
    after a negation («غیر از», «بجز», «جز», «نه» …) or right before one
    («نباشه», «نمیخوام» …), and each name joined to it by « و », « یا » or «،»,
    is not read and is listed as not understood, so «ماشین غیر از پراید زیر 2
