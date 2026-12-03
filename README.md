@@ -479,7 +479,9 @@ and Reera, and «سایپا» Saipa, Atlas and Sahand; one named beside a model 
 not of is listed under «نفهمیدیم», «سوناتا یا کیا» listing «کیا»; a make's name
 refused by a place's words alone since 2026-11-29, so «رنو تندر پارس» reads
 Renault and «کیا شهر» no Kia, and not by «تهران» since 2026-12-01, «در تهران
-پژو میخوام» reading Peugeot, and by «دژ» after it since the same day; and a make's or a model's name that is a
+پژو میخوام» reading Peugeot, and by «دژ» after it since the same day; «سهند»
+no make right after a place's cue, or after «شهر» or «شهرک», since 2026-12-03,
+«ماشین در سهند» being the town; and a make's or a model's name that is a
 person's, «سهند», «کیا», «تارا», «دنا», «رانا», «ساینا», «شاهین», no car's right
 after «برای» or a title since 2026-12-01, «یه ماشین برای سهند», nor «کیا»
 right before a verb, «who», «کیا دارن ماشین میفروشن»), the ceiling of a budget (after «زیر», «تا», «حداکثر», «کمتر
