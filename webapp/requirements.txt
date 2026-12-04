@@ -31,6 +31,16 @@
 fastapi>=0.115.6,<1
 uvicorn[standard]>=0.34.0,<1
 pydantic>=2.10.4,<3
+# The logs API that FastAPI's own telemetry calls, below the release that
+# moved it. FastAPI depends on opentelemetry-api with a floor and no
+# ceiling. opentelemetry-api 1.46.0, released on 2026-12-04, moved its logs
+# API from `opentelemetry._logs` to `opentelemetry.logs`, and its
+# `get_logger` takes everything after the name by keyword. FastAPI 0.165.1
+# still looks for the old module, so it took the default logger provider for
+# a configured one and called the old signature: every request failed with a
+# 500, and the contract suite with it, in CI on main after fa562e0. This
+# comes off once a FastAPI release reads the logs API where 1.46 put it.
+opentelemetry-api<1.46
 # Error reports (webapp/api/observability.py), the plan's phase 0. Imported
 # only where SENTRY_DSN is set; 2.0 is the API the code uses: init with
 # before_send, before_breadcrumb and include_local_variables.
