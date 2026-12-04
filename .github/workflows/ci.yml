@@ -2,9 +2,10 @@
 #
 # Four jobs, run side by side:
 #
-#   suites    all nineteen suites of tests/run_all.py. The runner exits 0 when
-#             a suite is skipped for a missing dependency, and "skipped is not
-#             passed" is this project's rule, so this job fails on any skip.
+#   suites    all nineteen suites of tests/run_all.py. It fails when one
+#             fails. The runner exits 0 when a suite is skipped for a missing
+#             dependency, and "skipped is not passed" is this project's rule,
+#             so this job fails on any skip too.
 #             Then the alerts' own tests, by promtool (docs/SLO.md).
 #   web       the site's type check, lint and production build.
 #   e2e       the site and the API side by side, every key route in a
@@ -79,8 +80,13 @@ jobs:
         run: npm ci --no-audit --no-fund
         working-directory: webapp/web
 
+      # The runner's own status decides the step, not tee's: a step with no
+      # `shell:` runs under `bash -e` with no pipefail, so from 2026-11-04 to
+      # 2026-12-04 a suite that failed passed this job (D150). A skip fails
+      # it too, since the runner exits 0 on one. DP50 runs these lines.
       - name: Run every suite
         run: |
+          set -o pipefail
           python tests/run_all.py | tee run_all.log
           if grep -q "did NOT run" run_all.log; then
             echo "::error::a suite was skipped; skipped is not passed"
