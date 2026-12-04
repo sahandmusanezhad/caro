@@ -3255,6 +3255,49 @@ check(f"MK6: on {RUN}, a filter's make is the corpus's make and is not widened -
       str((_r["evidence_total"], _mk_count.get("IKCO"))))
 
 
+# The names excluded (2026-12-04, the owner's choice on a measurement, F1): a
+# model or a make the sentence excludes is left out of the listings shown, and
+# no other listing is. Counted from the served corpus.
+def _ex_get(q):
+    return _md_c.get("/api/search", params={"q": q, "k": 100}).json()
+
+
+def _ex_all(r):
+    return r["evidence"] + r.get("evidence_unchecked", [])
+
+
+def _ex_n(r):
+    return r["evidence_total"] + r.get("evidence_unchecked_total", 0)
+
+
+_ex_plain, _ex_pride = _ex_get("ماشین زیر 2 میلیارد"), _ex_get("ماشین غیر از پراید زیر 2 میلیارد")
+_ex_pr = [x for x in _md_cars if (x.model or "").lower() == "pride"
+          and (_md_priced(x) is None or _md_priced(x) <= 2_000_000_000)]
+check(f"EX1: on {RUN}, «ماشین غیر از پراید زیر 2 میلیارد» excludes the Pride, lists nothing under «نفهمیدیم», and "
+      "shows what «ماشین زیر 2 میلیارد» shows less the Prides, none of them",
+      _ex_pride["intent"]["excluded_models"] == ["pride"] and _ex_pride["intent"]["unparsed"] == []
+      and bool(_ex_pr) and _ex_n(_ex_pride) == _ex_n(_ex_plain) - len(_ex_pr)
+      and not any((e["model"] or "").lower() == "pride" for e in _ex_all(_ex_pride)),
+      str((_ex_n(_ex_pride), _ex_n(_ex_plain), len(_ex_pr), _ex_pride["intent"]["unparsed"])))
+_ex_ik = _ex_get("بجز ایران خودرو هر ماشینی")
+_ex_three = sum(_mk_count.get(m, 0) for m in ("IKCO", "Peugeot", "Reera"))
+check(f"EX2: on {RUN}, «بجز ایران خودرو هر ماشینی» excludes IKCO's makes (G2) and shows every other listing, "
+      "none of IKCO's, Peugeot's or Reera's",
+      _ex_ik["intent"]["excluded_makes"] == ["IKCO", "Peugeot", "Reera"] and _ex_three > 0
+      and _ex_n(_ex_ik) == len(_md_cars) - _ex_three
+      and not any(e["make"] in ("IKCO", "Peugeot", "Reera") for e in _ex_all(_ex_ik)),
+      str((_ex_n(_ex_ik), len(_md_cars), _ex_three)))
+_ex_206, _ex_pg = _ex_get("هر ماشینی غیر از پژو 206"), _ex_get("پژو بجز 206")
+_ex_n206 = sum(1 for x in _md_cars if (x.model or "").lower() == "206")
+check(f"EX3: on {RUN}, «هر ماشینی غیر از پژو 206» leaves out the 206 alone, not every Peugeot, and «پژو بجز 206» "
+      "shows the Peugeots less the 206",
+      _ex_206["intent"]["excluded_models"] == ["206"] and _ex_206["intent"]["excluded_makes"] == []
+      and _ex_n206 > 0 and _ex_n(_ex_206) == len(_md_cars) - _ex_n206
+      and _ex_n(_ex_pg) == _mk_count.get("Peugeot", 0) - _ex_n206 and bool(_ex_all(_ex_pg))
+      and all(e["make"] == "Peugeot" and (e["model"] or "").lower() != "206" for e in _ex_all(_ex_pg)),
+      str((_ex_n(_ex_206), _ex_n(_ex_pg), _ex_n206, _mk_count.get("Peugeot"))))
+
+
 # ---------------------------------------------------------------------------
 print("\n28 — the build a process runs")
 # ---------------------------------------------------------------------------

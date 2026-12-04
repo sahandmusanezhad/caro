@@ -1907,32 +1907,35 @@ print("\na make or a model the buyer excludes is not read (2026-12-03, the owner
 # A negation beside a name was not read, so the name was taken as one wanted:
 # «ماشین غیر از پراید زیر 2 میلیارد» showed the Prides alone. A name right
 # after a negation or right before one, and each name joined to it by « و »,
-# « یا » or «،», is not read, and the phrase is listed. «پراید غیر از تیبا»
-# and «پراید غیر از تیبایی» were pinned reading the Tiba and listing nothing.
-for q, models, makes, unread, why in [
-    ("ماشین غیر از پراید زیر 500 میلیون", (), (), ("غیر از پراید",), "«غیر از» before a model"),
-    ("هر ماشینی بجز پژو زیر 1 میلیارد", (), (), ("بجز پژو",), "  «بجز» before a make"),
-    ("هر چی جز پراید", (), (), ("جز پراید",), "  «جز»"),
-    ("پژو نباشه زیر 1 میلیارد", (), (), ("پژو نباشه",), "«نباشه» after a make"),
-    ("پراید نمیخوام زیر 500 میلیون", (), (), ("پراید نمیخوام",), "  «نمیخوام» after a model"),
-    ("غیر از پراید و تیبا زیر 600 میلیون", (), (), ("غیر از پراید و تیبا",), "two joined by « و »: both"),
-    ("پراید و تیبا نمیخوام", (), (), ("پراید و تیبا نمیخوام",), "  the negation after them"),
-    ("نه پراید نه تیبا، یه ماشین زیر 600 میلیون", (), (), ("یه ماشین", "نه پراید", "نه تیبا"), "«نه» before each"),
-    ("بجز ایران خودرو هر ماشینی", (), (), ("بجز ایران خودرو",), "a company's name"),
-    ("یه 206 غیر از 405", ("206",), (), ("غیر از 405",), "a model by its number"),
-    ("پراید غیر از تیبا", ("pride",), (), ("غیر از تیبا",), "one named, one excluded"),
-    ("پراید غیر از تیبایی", ("pride",), (), ("غیر از تیبایی",), "  an ending on the one excluded"),
-    ("پراید نیست؟", ("pride",), (), (), "«نیست» is no negation of a name: a question"),
-    ("پراید تصادفی نباشه", ("pride",), (), (), "a negation of another word, as it was"),
-    ("پراید سفید نمیخوام", ("pride",), (), (), "  a word between, as it was"),
-    ("غیر از تهران پراید میخوام", ("pride",), (), ("غیر از تهران",), "a province negated, as it was"),
+# « یا » or «،», is not read. «پراید غیر از تیبا» and «پراید غیر از تیبایی»
+# were pinned reading the Tiba and listing nothing. The phrase was listed
+# until F1 (2026-12-04, below), which excludes the name.
+for q, models, makes, out_models, out_makes, unread, why in [
+    ("ماشین غیر از پراید زیر 500 میلیون", (), (), ("pride",), (), (), "«غیر از» before a model"),
+    ("هر ماشینی بجز پژو زیر 1 میلیارد", (), (), (), ("Peugeot",), (), "  «بجز» before a make"),
+    ("هر چی جز پراید", (), (), ("pride",), (), (), "  «جز»"),
+    ("پژو نباشه زیر 1 میلیارد", (), (), (), ("Peugeot",), (), "«نباشه» after a make"),
+    ("پراید نمیخوام زیر 500 میلیون", (), (), ("pride",), (), (), "  «نمیخوام» after a model"),
+    ("غیر از پراید و تیبا زیر 600 میلیون", (), (), ("pride", "tiba"), (), (), "two joined by « و »: both"),
+    ("پراید و تیبا نمیخوام", (), (), ("pride", "tiba"), (), (), "  the negation after them"),
+    ("نه پراید نه تیبا، یه ماشین زیر 600 میلیون", (), (), ("pride", "tiba"), (), ("یه ماشین",),
+     "«نه» before each"),
+    ("بجز ایران خودرو هر ماشینی", (), (), (), ("IKCO", "Peugeot", "Reera"), (), "a company's name, its makes"),
+    ("یه 206 غیر از 405", ("206",), (), ("405",), (), (), "a model by its number"),
+    ("پراید غیر از تیبا", ("pride",), (), ("tiba",), (), (), "one named, one excluded"),
+    ("پراید غیر از تیبایی", ("pride",), (), ("tiba",), (), (), "  an ending on the one excluded"),
+    ("پراید نیست؟", ("pride",), (), (), (), (), "«نیست» is no negation of a name: a question"),
+    ("پراید تصادفی نباشه", ("pride",), (), (), (), (), "a negation of another word, as it was"),
+    ("پراید سفید نمیخوام", ("pride",), (), (), (), (), "  a word between, as it was"),
+    ("غیر از تهران پراید میخوام", ("pride",), (), (), (), ("غیر از تهران",), "a province negated, as it was"),
 ]:
     _sp = P.parse(q)
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
-    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
-          f" ({why})",
-          _sp.model_hints == models and _sp.makes == makes and _un == unread,
-          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, "
+          f"excludes {list(out_models + out_makes) or 'nothing'}, «نفهمیدیم» {list(unread) or 'nothing'} ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _sp.excluded_models == out_models
+          and _sp.excluded_makes == out_makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.excluded_models, _sp.excluded_makes, _sp.unparsed)))
 
 
 # ---------------------------------------------------------------------------
@@ -1940,24 +1943,53 @@ print("\na name inside a negated name is negated with it (2026-12-03, the owner'
 # A name of two words is looked for whole and in its parts, and the negation
 # beside the whole name was not beside its parts: «هر ماشینی غیر از پژو 206»
 # read the 206, «پژو 206 نمیخوام» Peugeot. A name, a number or a make's name
-# inside a longer name a negation stands beside is negated with it.
-for q, models, makes, unread, why in [
-    ("هر ماشینی غیر از پژو 206", (), (), ("غیر از پژو 206",), "a number inside a negated name"),
-    ("پژو 206 نمیخوام", (), (), ("پژو 206 نمیخوام",), "  a make's name inside, the negation after"),
-    ("غیر از سایپا 131", (), (), ("غیر از سایپا 131",), "  a company's name and a number inside"),
-    ("هر ماشینی بجز پژو پارس", (), (), ("بجز پژو پارس",), "a model's shorter name inside"),
-    ("سایپا 131 نباشه", (), (), ("سایپا 131 نباشه",), "  a company's name inside, the negation after"),
-    ("هر چی جز پژو 405 و 206", (), (), ("جز پژو 405 و 206",), "  two joined"),
-    ("پژو 206 میخوام غیر از پژو 405", ("206",), (), ("غیر از پژو 405",), "one wanted, one excluded"),
-    ("پژو 206 زیر 1 میلیارد", ("206",), (), (), "no negation, as it was"),
-    ("دنا پلاس نمیخوام", ("dena",), (), (), "a word between, as it was"),
+# inside a longer name a negation stands beside is negated with it. Since F1
+# (below) the longer name is excluded, and not the make whose name is inside.
+for q, models, makes, out_models, out_makes, unread, why in [
+    ("هر ماشینی غیر از پژو 206", (), (), ("206",), (), (), "a number inside a negated name"),
+    ("پژو 206 نمیخوام", (), (), ("206",), (), (), "  a make's name inside, the negation after"),
+    ("غیر از سایپا 131", (), (), ("pride",), (), (), "  a company's name and a number inside"),
+    ("هر ماشینی بجز پژو پارس", (), (), ("pars",), (), (), "a model's shorter name inside"),
+    ("سایپا 131 نباشه", (), (), ("pride",), (), (), "  a company's name inside, the negation after"),
+    ("هر چی جز پژو 405 و 206", (), (), ("206", "405"), (), (), "  two joined"),
+    ("پژو 206 میخوام غیر از پژو 405", ("206",), (), ("405",), (), (), "one wanted, one excluded"),
+    ("پژو 206 زیر 1 میلیارد", ("206",), (), (), (), (), "no negation, as it was"),
+    ("دنا پلاس نمیخوام", ("dena",), (), (), (), (), "a word between, as it was"),
 ]:
     _sp = P.parse(q)
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
-    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, «نفهمیدیم» {list(unread) or 'nothing'}"
-          f" ({why})",
-          _sp.model_hints == models and _sp.makes == makes and _un == unread,
-          str((_sp.model_hints, _sp.makes, _sp.unparsed)))
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, "
+          f"excludes {list(out_models + out_makes) or 'nothing'}, «نفهمیدیم» {list(unread) or 'nothing'} ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _sp.excluded_models == out_models
+          and _sp.excluded_makes == out_makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.excluded_models, _sp.excluded_makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
+print("\nthe names excluded are left out of the listings shown (2026-12-04, the owner's choice on a measurement, F1)")
+# Since E2 a name excluded was not read and its phrase was listed, but the
+# listings shown still held it: «ماشین غیر از پراید زیر 2 میلیارد» showed the
+# 163 listings run17 has under 2 billion, its one Pride among them. The models
+# and the makes a sentence excludes are kept on the reading, and a listing of
+# one is left out: on the ranked path (`_passes`, below), on the evidence
+# (test_api_contract, EX1-EX3), and said on the panel (test_screens, EX4).
+for q, models, makes, out_models, out_makes, unread, why in [
+    ("ماشین غیر از پراید زیر 2 میلیارد", (), (), ("pride",), (), (), "a model excluded"),
+    ("پژو بجز 206", (), ("Peugeot",), ("206",), (), (), "a make wanted, a model of its own excluded"),
+    ("هر پژویی غیر از 206", (), ("Peugeot",), ("206",), (), (), "  the same, «هر … ی»"),
+    ("پراید زیر 500 میلیون", ("pride",), (), (), (), (), "none excluded"),
+    ("بجز سایپا و پراید", (), (), ("pride",), (), (),
+     "a company excluded beside a model of its own written apart: the model alone, as measured"),
+    ("بجز کیا و هیوندای سوناتا", ("sonata",), (), (), ("Hyundai", "Kia"), (),
+     "  a make between the negation and a model: the model read, as it was, its make excluded"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, "
+          f"excludes {list(out_models + out_makes) or 'nothing'}, «نفهمیدیم» {list(unread) or 'nothing'} ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _sp.excluded_models == out_models
+          and _sp.excluded_makes == out_makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.excluded_models, _sp.excluded_makes, _sp.unparsed)))
 
 
 # ---------------------------------------------------------------------------
@@ -2490,6 +2522,26 @@ check("bare-slug keys still match (the synthetic corpora)",
                   model_key="206", year_jalali=1398, mileage_km=1.0,
                   asking_price_toman=1.0),
               IntentSpec(raw_query="", model_hints=("206",))))
+
+# The names excluded (2026-12-04, the owner's choice on a measurement, F1): a
+# row of a model or a make the buyer excludes is left out, matched as a hint
+# or a make is, and the ladder never loosens it.
+for out_models, out_makes, want, why in [
+    (("pride",), (), ["r0", "r1", "r3", "r4"], "the Pride's row"),
+    ((), ("Peugeot",), ["r2", "r3", "r4"], "  a make's rows"),
+    ((), ("IKCO", "Peugeot", "Reera"), ["r2", "r3", "r4"], "  a company's makes"),
+    (("206",), ("Saipa",), ["r4"], "  a model and a make at once"),
+    ((), (), ["r0", "r1", "r2", "r3", "r4"], "none excluded"),
+]:
+    _got = [r.listing_id for r in INGEST_SHAPED
+            if _passes(r, IntentSpec(raw_query="", excluded_models=out_models, excluded_makes=out_makes))]
+    check(f"F1: excluding {list(out_models + out_makes) or 'nothing'} leaves {want} ({why})", _got == want, str(_got))
+_out, _cur, _rep = retrieve(INGEST_SHAPED, IntentSpec(raw_query="", budget_max_toman=480_000_000,
+                                                      excluded_models=("pride",)), min_results=1)
+check("F1: the ladder loosens the budget and not the model excluded -- a 206 under 528 million, and not the "
+      "Pride under it too",
+      bool(_rep.steps) and _cur.excluded_models == ("pride",) and [r.listing_id for r in _out] == ["r0"],
+      str((_rep.steps, [r.listing_id for r in _out])))
 
 
 
