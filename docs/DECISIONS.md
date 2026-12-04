@@ -11619,3 +11619,76 @@ environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119). The names
 excluded will be left out of the listings on a site once the server serves
 `main`.
+
+## D150 — opentelemetry-api is held below 1.46, after its move of the logs API made the API fail every request
+
+On 2026-12-04, at D149's merge (`fa562e0`), CI's `images`, `postgres` and
+`e2e` jobs failed on a change to the docs alone. The same tree had passed on
+its pull request, #105, at 13:00Z. In between, at 17:20Z, opentelemetry-api
+1.46.0 was released. FastAPI depends on it with a floor and no ceiling, so
+every install from `webapp/requirements.txt` took it:
+
+    run                              fastapi    opentelemetry-api    CI
+    #105, 13:00Z                     0.165.1    1.45.3               passed
+    main after fa562e0, 21:00Z       0.165.1    1.46.0               failed
+
+Read in the logs and reproduced here:
+- 1.46.0 moved the logs API from `opentelemetry._logs` to
+  `opentelemetry.logs`. Its `get_logger` takes everything after a logger's
+  name by keyword.
+- FastAPI 0.165.1 looks for the default logger provider in the old module.
+  So it took the default for a configured one, and its middleware called
+  `get_logger("fastapi", version, provider, schema_url=...)`.
+- That raised a TypeError on every request, answered with a 500 that is not
+  JSON.
+
+Where each job stopped:
+- the contract suite at its first request over HTTP (3d);
+- `e2e` before the API ever answered `/api/health`;
+- `images` at the suites inside the image, so no image was pushed.
+
+Nothing in this repository was at fault, and nothing was deployed: no
+environment is named yet.
+
+Merged on 2026-12-04 in #106:
+
+    commit    what it does                                            suites    bare
+    69fb4b9   opentelemetry-api below 1.46, the reason beside it        4359    3577
+
+The commit was green on its own, with the network off: the suites, the
+bare set, and the site's typecheck, lint and build. CI succeeded on the
+head.
+
+**The change.** `webapp/requirements.txt` asks for `opentelemetry-api<1.46`.
+The reason is written beside it, with when it comes off: once a FastAPI
+release reads the logs API where 1.46 put it. The image and the workflows
+install from that one file, so nothing else moved.
+
+**Checked.**
+- The failure was reproduced first. A fresh install of that day's
+  resolution failed the contract suite on `main` as CI did, and uvicorn
+  answered `/api/health` with a 500 and the same TypeError.
+- The same install from the changed file resolves 1.45.3, with everything
+  else as it was. Every suite passed on it, 4359 assertions across 19, and
+  uvicorn answered with a 200.
+
+No test was added: the contract suite is the one that caught it.
+
+**Found with it.** The `suites` job passed on `main`, though the contract
+suite failed in it too («1 suite(s) failed»). Its step pipes the runner
+into `tee`, and a step without `shell:` runs with no `pipefail`. So the job
+fails when a suite does not run, but not when one fails. It has been so
+since `ea099c5` (2026-11-04). The red was seen because other jobs failed
+too. A failure in a suite that no other job runs would have passed. It is
+put to the owner.
+
+**What it does not settle.** The ceiling holds the API on 1.45.x until it
+is lifted by hand; the weekly audit (D113) reads what it installs.
+
+**On `main` after `2296d79`**, read on 2026-12-04: `ci` and `images`
+passed at the first attempt, each install with opentelemetry-api 1.45.3.
+In the `suites` job all 4359 assertions across 19 suites passed. The
+images job built both images, walked the key routes against them in a
+browser and pushed them, and `reached` said that no environment is named
+yet. Nothing was pushed to `Tecso-Dev/caro`. The site on Vercel was not
+read: it runs `b9f9090`, not this merge (D119).
