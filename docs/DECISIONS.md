@@ -11692,3 +11692,79 @@ images job built both images, walked the key routes against them in a
 browser and pushed them, and `reached` said that no environment is named
 yet. Nothing was pushed to `Tecso-Dev/caro`. The site on Vercel was not
 read: it runs `b9f9090`, not this merge (D119).
+
+## D151 — CI's `suites` job fails when a suite fails, not only when one is skipped, by the owner's choice after D150
+
+D150 found it. Since `ea099c5` (2026-11-04), the step "Run every suite"
+pipes the runner into `tee`, to keep `run_all.log` for the check that no
+suite was skipped. A step with no `shell:` runs under `bash -e`, with no
+`pipefail`, so the pipeline's status was `tee`'s. The job failed when a
+suite was skipped, since that check reads the log, but not when one failed.
+At D149's merge (`fa562e0`) the contract suite failed in it («1 suite(s)
+failed») and the job passed. `images`, `postgres` and `e2e` failed too, so
+the red was seen. A failure in a suite that no other job runs, such as
+`ranking`, would have passed. On 2026-12-04 the owner chose to close it at
+once, in a change of its own before the next round.
+
+Merged on 2026-12-04 in #108:
+
+    commit    what it does                                            suites    bare
+    9e27726   `pipefail` in the step, the comments, DP50, the           4360    3578
+              counts
+    19f20c0   the roadmap's Operations, item 7                          4360    3578
+
+Each commit passed on its own with the network off: the suites, the bare
+set, and the site's typecheck, lint and build. CI succeeded on the head,
+and its `suites` job ran the step under `bash -e`, as DP50 does.
+
+**The change.** The step sets `pipefail` before the pipeline, so the
+runner's own status decides it. The skip check is as it was: the runner
+exits 0 when a suite is skipped for a missing module, and the step fails
+on one, since skipped is not passed. A comment above the step says why,
+and `ci.yml`'s header says the job fails when a suite fails.
+
+**Tests.** DP50 in `tests/test_deploy.py` runs the step's own lines under
+`bash -e`, as GitHub runs them. The `python` they call prints what
+`tests/run_all.py` prints and exits as it does:
+
+    the runner                            exits    the step
+    a suite failed                            1    fails
+    a suite skipped («did NOT run»)           0    fails, with its ::error:: line
+    every suite passed                        0    passes
+
+In each case the runner's report is printed in the job and kept in
+`run_all.log`. DP50 also holds what running the lines so rests on: neither
+the step nor the job has a shell, a condition or `continue-on-error` of
+its own. On the workflow as it was, DP50 fails: the failed suite passes
+the step.
+
+**Mutants**, with bytecode off, in a worktree of their own and against a
+baseline on the clean code: 14, all caught.
+- `pipefail`: dropped, turned off, set after the pipeline, or `errexit`
+  set in its place;
+- the pipeline: the report kept but not printed, its status thrown away,
+  or the report kept in another file;
+- the skip check: dropped, exiting 0, or reading another word;
+- the step: under `sh`, allowed to fail, or under a condition;
+- the job: allowed to fail.
+
+**Checked besides.** No other step in the workflows hides a failure behind
+a pipe. The only other pipe hands the registry's token to `docker login`,
+whose own status decides its step. Inside the image, the images job runs
+the runner four times, joined by `&&`, so a failure there failed it before
+this change too (D150).
+
+**What it does not settle.** Inside the image, a suite skipped for a
+missing module would pass the test stage: the runner exits 0 on one, and
+that stage has no check of its own. None was skipped there on `main`
+after `9263801` or after `776fd09`. The `suites` job installs from the same
+`webapp/requirements.txt`, and it fails on one.
+
+**On `main` after `776fd09`**, read on 2026-12-04: `ci` and `images` passed
+at the first attempt. In the `suites` job the step ran under `bash -e` with
+`pipefail` set, and all 4360 assertions across 19 suites passed. The images
+job ran the suites inside the image with none skipped, built both images,
+walked the key routes against them in a browser and pushed them, and
+`reached` said that no environment is named yet. Nothing was pushed to
+`Tecso-Dev/caro`. The site on Vercel was not read: it runs `b9f9090`, not
+this merge (D119).
