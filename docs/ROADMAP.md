@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D148, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D149, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -196,17 +196,22 @@ an item says so.
    or a make's name inside a longer name a negation stands beside is negated
    with it, so «هر ماشینی غیر از پژو 206» shows the 492 listings, not the 32
    206s, and «پژو 206 نمیخوام» no longer the 105 Peugeots. On 2026-12-04,
-   the owner's choice on a measurement (F1): the models and the makes a
-   sentence excludes are kept on the reading, a company's name with its
+   the owner's choice on a measurement (F1, D149): the models and the makes
+   a sentence excludes are kept on the reading, a company's name with its
    makes, and a listing of one is left out of those shown, the panel saying
    so in a line of its own, so «ماشین غیر از پراید زیر 2 میلیارد» shows 162
    of run17's 163 listings under 2 billion, not its one Pride, with «بجز:
    پراید», and «بجز ایران خودرو هر ماشینی» 282 of its 492, none of IKCO's,
    Peugeot's or Reera's. Found while it was built: a make or a company
    excluded beside a model of its own written apart is not excluded itself,
-   so «بجز سایپا و پراید» leaves out the Pride alone, and «بجز کیا و هیوندای
+   so «بجز سایپا و پراید» leaves out the Pride alone; «بجز کیا و هیوندای
    سوناتا», the negation not reaching «سوناتا» past «هیوندای», reads the
-   Sonata wanted and Hyundai excluded and shows nothing. Next, by the
+   Sonata wanted and Hyundai excluded and shows nothing; a longer name
+   excluded excludes the shorter one it holds, so «هر ماشینی غیر از ام وی ام
+   x22 پرو» leaves out the X22 too; and a filter naming the make or the
+   model the sentence excludes shows nothing. Seen in passing, from before
+   F1: a negated year is read as the minimum year, so «پراید مدل 1400 نباشه»
+   reads 1400 and up. Next, by the
    owner's choice of the same day: a negation with a word between it and
    the name («پراید سفید نمیخوام»). Offered on 2026-11-02, on 2026-11-26, on
    2026-11-29, twice on 2026-12-01, three times on 2026-12-03 and on
