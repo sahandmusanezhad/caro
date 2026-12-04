@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D150, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D151, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -1046,8 +1046,8 @@ names. Durations are for two people part-time.
    the reason beside it, until a FastAPI release reads the logs API where
    1.46 put it. Found with it: the `suites` job passed with a suite failing
    in it, item 7.
-7. **The suites job fails when a suite fails.** From 2026-11-04 its step
-   piped the runner into `tee` with no `pipefail`, so it failed when a
+7. **The suites job fails when a suite fails** (D151). From 2026-11-04 its
+   step piped the runner into `tee` with no `pipefail`, so it failed when a
    suite did not run but not when one failed. At D149's merge the contract
    suite failed in it and the job passed (D150). Since 2026-12-04, the
    owner's choice, the step sets `pipefail`, and DP50 runs its lines as
