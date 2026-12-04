@@ -1044,9 +1044,14 @@ names. Durations are for two people part-time.
    API that FastAPI 0.165.1's telemetry calls, and the API answered every
    request with a 500. `webapp/requirements.txt` holds it below 1.46, with
    the reason beside it, until a FastAPI release reads the logs API where
-   1.46 put it. Found with it: since 2026-11-04 the `suites` job pipes the
-   runner into `tee` with no `pipefail`, so it fails when a suite does not
-   run but not when one fails. That is put to the owner.
+   1.46 put it. Found with it: the `suites` job passed with a suite failing
+   in it, item 7.
+7. **The suites job fails when a suite fails.** From 2026-11-04 its step
+   piped the runner into `tee` with no `pipefail`, so it failed when a
+   suite did not run but not when one failed. At D149's merge the contract
+   suite failed in it and the job passed (D150). Since 2026-12-04, the
+   owner's choice, the step sets `pipefail`, and DP50 runs its lines as
+   GitHub does, with a runner that fails, skips and passes.
 
 ## The end
 
