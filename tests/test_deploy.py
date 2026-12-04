@@ -1563,6 +1563,47 @@ check("DP45: the Chromium install, in CI's e2e job and in the images job, is tri
       and all(b.count("npx playwright install") == 1 for b in _pw_blocks.values()),
       str(_pw_got))
 
+# CI's suites job: the step's own lines, run by bash as GitHub runs a step with no `shell:`
+# (`bash -e`, no pipefail), with a `python` that prints what tests/run_all.py prints and exits
+# as it does -- 1 when a suite failed, 0 when one was skipped, 0 when every one passed. From
+# 2026-11-04 to 2026-12-04 the step piped the runner into tee with nothing to keep its status,
+# so a suite that failed passed the job (D150).
+
+
+def _suites_step(block: str, status: int, said: str) -> tuple[int, str, str]:
+    """Exit status, what the step printed, and what it left in run_all.log."""
+    with _tf_pw.TemporaryDirectory() as d:
+        fake = _os_pw.path.join(d, "python")
+        with open(fake, "w", encoding="utf-8") as fh:
+            fh.write(f"#!/bin/sh\nprintf '%s\\n' '{said}'\nexit {status}\n")
+        _os_pw.chmod(fake, 0o755)
+        r = _sp_pw.run(["bash", "-e", "-c", block], cwd=d, env={"PATH": d + ":/usr/bin:/bin"},
+                       capture_output=True, text=True, encoding="utf-8", timeout=60)
+        log_path = _os_pw.path.join(d, "run_all.log")
+        log = open(log_path, encoding="utf-8").read() if _os_pw.path.exists(log_path) else ""
+        return r.returncode, r.stdout, log
+
+
+_SU_CASES = {"failed": (1, "1 suite(s) failed  (3934 assertions ran)"),
+             "skipped": (0, "1 suite(s) did NOT run — skipped is not passed"),
+             "passed": (0, "all 4359 assertions passed across 19 suite(s)")}
+_su_step = _step(_ci, "Run every suite")
+_su_job = _ci[_ci.find("\n  suites:\n"):_ci.find("\n  web:\n")]
+_su_block = _run_block(_su_step)
+_su_got = {k: _suites_step(_su_block, st, said) for k, (st, said) in _SU_CASES.items()}
+check("DP50: CI's suites job fails when a suite fails, as it does when one is skipped, and passes when "
+      "every one passes; either way the runner's report is printed in the job and kept in run_all.log. "
+      "The step has no shell, condition or continue-on-error of its own, nor the job, so GitHub runs it "
+      "as this row does",
+      bool(_su_block) and _su_step in _su_job
+      and not any(k in _su_step for k in ("shell:", "if:", "continue-on-error"))
+      and "continue-on-error" not in _su_job
+      and _su_got["failed"][0] != 0 and _su_got["skipped"][0] != 0 and _su_got["passed"][0] == 0
+      and all(said in _su_got[k][1] and said in _su_got[k][2] for k, (st, said) in _SU_CASES.items())
+      and "::error::a suite was skipped; skipped is not passed" in _su_got["skipped"][1]
+      and "::error::" not in _su_got["failed"][1] + _su_got["passed"][1],
+      str(_su_got))
+
 # ---------------------------------------------------------------------------
 print("\nTecso-Dev/caro's open issues, made again here from a copy")
 # scripts/move_issues.py, the owner's choice of 2026-11-21 (docs/LEAVING_TECSO.md):
