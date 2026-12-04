@@ -539,14 +539,14 @@ def _names_model(q: str, alias: str, bare: str) -> bool:
 # right after a negation («غیر از», «غیر», «به جز», «بجز», «جز», «نه», «بدون»,
 # «خارج از») or right before one («نباشه», «نباشد», «نباشن», «نمیخوام»,
 # «نمیخواهم», «نمیخوایم», «نخوام», «نخواهم»), and each name joined to it by
-# « و », « یا » or «،», is not read, and the phrase is listed under
-# «نفهمیدیم»: «غیر از پراید و تیبا» reads neither. «نیست» is no such word:
-# «پراید نیست؟» asks for a Pride. The name excluded is not left out of the
-# listings shown. Measured on 15 made sentences and the suites' 2,034 queries
-# and 323 texts, the predictions locked first: two of the queries read
-# differently, «پراید غیر از تیبا» and «پراید غیر از تیبایی», whose rows had
-# pinned the Tiba read; the second of two names joined, left read (E1), read
-# «پراید و تیبا نمیخوام» as the Pride.
+# « و », « یا » or «،», is not read: «غیر از پراید و تیبا» reads neither.
+# «نیست» is no such word: «پراید نیست؟» asks for a Pride. Its phrase was
+# listed under «نفهمیدیم», and the name not left out of the listings shown,
+# until F1 (`_excluded`, below). Measured on 15 made sentences and the suites'
+# 2,034 queries and 323 texts, the predictions locked first: two of the
+# queries read differently, «پراید غیر از تیبا» and «پراید غیر از تیبایی»,
+# whose rows had pinned the Tiba read; the second of two names joined, left
+# read (E1), read «پراید و تیبا نمیخوام» as the Pride.
 #
 # A NAME INSIDE A NEGATED NAME IS NEGATED WITH IT (2026-12-03, the owner's
 # choice on a measurement, C1). A name of two words is looked for whole and
@@ -611,34 +611,49 @@ def _negation(text: str, s: int, e: int) -> str | None:
     return None
 
 
-def _negations(q: str, bare: str) -> tuple[str, ...]:
-    """Each phrase in `q` that negates a model's or a make's name, in order;
-    a number's in `bare`, `q` less its amounts of money."""
-    found = []
+# THE NAMES EXCLUDED ARE LEFT OUT OF THE LISTINGS SHOWN (2026-12-04, the
+# owner's choice on a measurement, F1). Since E2 a name excluded was not read
+# and its phrase was listed under «نفهمیدیم», but the listings shown still
+# held it: «ماشین غیر از پراید زیر ۲ میلیارد» showed the 163 listings run17
+# has under 2 billion, its one Pride among them. The models and the makes a
+# sentence excludes are kept on the reading (`excluded_models`,
+# `excluded_makes`), and a listing of one is left out, on the ranked path
+# (`_passes`) and on the evidence (webapp/api/main.py) alike; the panel says
+# so in a line of its own, «بجز», and the phrase is no more listed. A
+# company's name excludes the makes it reads (G2): «بجز ایران خودرو» leaves
+# out IKCO, Peugeot and Reera. A make excluded beside a model of its own
+# excluded too is not: «هر ماشینی غیر از پژو 206» leaves out the 206, not
+# every Peugeot. Measured on 12 made sentences, 5 searches on run17 and the
+# suites' 2,059 queries and 323 texts, the predictions locked first: the 19
+# queries that negate a name read differently, each excluding it where it
+# listed its phrase. A company's name excluding its own make alone (F2) left
+# the Peugeots IKCO makes in after «بجز ایران خودرو».
+def _excluded(q: str, bare: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """The models and the makes `q` negates (`_negation`), each once, a
+    company's name with its own makes (MAKE_ALSO); a number's in `bare`, `q`
+    less its amounts of money. A make negated beside a model of its own
+    negated too is not."""
+    models, makes = [], []
     folded = q.translate(_FOLD)
-    for als in MODEL_ALIASES.values():
+    for k, als in MODEL_ALIASES.items():
         for a in als:
             if a in _NUMERIC_ALIASES:
-                for m in re.finditer(re.escape(a), bare):
-                    if (m.start() and bare[m.start() - 1].isdigit()) or (
-                            m.end() < len(bare) and bare[m.end()].isdigit()):
-                        continue
-                    p = _negation(bare, m.start(), m.end())
-                    if p:
-                        found.append((m.start(), p))
-            elif a.translate(_FOLD) in folded:
-                for s, e in name_spans(q, a):
-                    p = _negation(q, s, e)
-                    if p:
-                        found.append((s, p))
-    for _mk, ns in MAKES:
-        for n in ns:
-            if n.translate(_FOLD) in folded:
-                for s, e in make_spans(q, n):
-                    p = _negation(q, s, e)
-                    if p:
-                        found.append((s, p))
-    return tuple(dict.fromkeys(p for _s, p in sorted(found)))
+                spans = [(m.start(), m.end()) for m in re.finditer(re.escape(a), bare)
+                         if not ((m.start() and bare[m.start() - 1].isdigit())
+                                 or (m.end() < len(bare) and bare[m.end()].isdigit()))]
+                if any(_negation(bare, s, e) for s, e in spans):
+                    models.append(k)
+                    break
+            elif a.translate(_FOLD) in folded and any(_negation(q, s, e) for s, e in name_spans(q, a)):
+                models.append(k)
+                break
+    own = {_KEY_MAKE[k] for k in models}
+    for mk, ns in MAKES:
+        if any(_negation(q, s, e) for n in ns if n.translate(_FOLD) in folded for s, e in make_spans(q, n)) \
+                and not ({mk, *MAKE_ALSO.get(mk, ())} & own):
+            makes.append(mk)
+    makes = [m for mk in makes for m in (mk, *MAKE_ALSO.get(mk, ()))]
+    return tuple(dict.fromkeys(models)), tuple(dict.fromkeys(makes))
 
 
 # A PERSON'S NAME IS NO CAR'S (2026-12-01, the owner's choice on a measurement,
@@ -1211,6 +1226,10 @@ class IntentSpec:
     year_max: int | None = None
     min_mileage_km: int | None = None
     makes: tuple[str, ...] = ()
+    # The models and the makes the buyer excludes (`_excluded`): a listing of
+    # one is left out.
+    excluded_models: tuple[str, ...] = ()
+    excluded_makes: tuple[str, ...] = ()
     # Where the buyer said the car should be: the provinces named, any one of
     # which meets it. Empty when none was stated. The search over listings
     # judges it (webapp/api/constraints.py); the ranked path does not — an
@@ -1330,7 +1349,8 @@ class RuleIntentParser:
         # model's name and not a make's; and not where it is a person's (H2,
         # `_a_person`), «یه ماشین برای سهند» reading no make, nor «who» (Q1,
         # `_who`), «کیا دارن ماشین میفروشن» reading none; nor where a negation
-        # stands beside it (E2, `_negation`), «هر ماشینی بجز پژو» reading none.
+        # stands beside it (E2, `_negation`), «هر ماشینی بجز پژو» reading none
+        # and excluding Peugeot (F1, `_excluded`).
         named = tuple(mk for mk, ns in MAKES
                       if any(not _no_car(q, s, e) and _negation(q, s, e) is None
                              for n in ns for s, e in make_spans(q, n)))
@@ -1471,12 +1491,6 @@ class RuleIntentParser:
             if not any(d in u for u in unparsed):
                 unparsed = tuple(u for u in unparsed
                                  if u.strip() not in d) + (d,)
-        # And a phrase that negates a model's or a make's name the same way
-        # (E2, `_negations`): «غیر از پراید», «پراید و تیبا نمیخوام».
-        for d in _negations(q, bare):
-            if not any(d in u for u in unparsed):
-                unparsed = tuple(u for u in unparsed
-                                 if u.strip() not in d) + (d,)
         # A cue the reader knows before a word it does not -- a city -- is
         # listed last, unless a phrase already listed holds it.
         for item in read_unknown_places(rest, clauses, spans):
@@ -1508,10 +1522,12 @@ class RuleIntentParser:
                 if not any(q[s:e] in u for u in unparsed):
                     unparsed += (q[s:e],)
 
+        excluded_models, excluded_makes = _excluded(q, bare)
         return IntentSpec(
             raw_query=query, budget_max_toman=budget_max,
             budget_min_toman=budget_min, budget_hard=hard,
             model_hints=models, makes=makes, year_min=year_min, max_mileage_km=max_km,
+            excluded_models=excluded_models, excluded_makes=excluded_makes,
             provinces=place.provinces,
             use_case=use_case, deal_breakers=breakers,
             weights=w.normalized(), risk_profile=risk,
@@ -1605,6 +1621,10 @@ def _passes(row: Row, spec: IntentSpec) -> bool:
     if spec.model_hints and not _model_matches(row.model_key, spec.model_hints):
         return False
     if spec.makes and not _make_matches(row.model_key, spec.makes):
+        return False
+    if spec.excluded_models and _model_matches(row.model_key, spec.excluded_models):
+        return False
+    if spec.excluded_makes and _make_matches(row.model_key, spec.excluded_makes):
         return False
     if spec.year_min and row.year_jalali < spec.year_min:
         return False

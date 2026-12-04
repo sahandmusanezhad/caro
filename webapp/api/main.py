@@ -430,6 +430,8 @@ def _intent(spec, from_filter=()) -> Intent:
     return Intent(
         year_max=spec.year_max, min_mileage_km=spec.min_mileage_km,
         makes=list(spec.makes), from_filter=list(from_filter),
+        excluded_models=list(spec.excluded_models),
+        excluded_makes=list(spec.excluded_makes),
         query=spec.raw_query,
         budget_max_toman=spec.budget_max_toman,
         budget_min_toman=spec.budget_min_toman,
@@ -474,6 +476,7 @@ def _evidence(c, spec, cands, k: int, sort: str | None = None) -> dict:
 
     matched, apart = [], []
     makes = {market._key(m, None)[0] for m in spec.makes}
+    excluded_makes = {market._key(m, None)[0] for m in spec.excluded_makes}
     for x in c.listings:
         # The gate (D52): only `vehicle` is shown as a car. `unknown` does
         # not pass — a record whose class was never determined is not a car,
@@ -489,6 +492,13 @@ def _evidence(c, spec, cands, k: int, sort: str | None = None) -> dict:
         # as a model's page matches one (market._key); like a model, another
         # make is not a candidate at all.
         if makes and market._key(x.make, None)[0] not in makes:
+            continue
+        # A model or a make the buyer excludes is left out.
+        if spec.excluded_models and ((x.model or "").lower() in spec.excluded_models
+                                     or f"{x.make or ''}|{x.model or ''}".lower()
+                                     in spec.excluded_models):
+            continue
+        if excluded_makes and market._key(x.make, None)[0] in excluded_makes:
             continue
         missing = constraints.unchecked(constraints.judge(x, spec))
         if missing is None:

@@ -1597,6 +1597,21 @@ check("PN5: the panel draws the parser's own reading in Persian: «ایران خ
       len(_pn_pf) == 2 and _pn_pf[0].get("برند") == f"ایران{_ZW}خودرو، پژو، ری{_ZW}را"
       and _pn_pf[1].get("خودرو") == "جک اس ۵", why_pp or str(_pn_pf))
 
+# The names excluded (2026-12-04, the owner's choice on a measurement, F1): the
+# panel says them in Persian in a line of their own, «بجز», and lists nothing
+# under «نفهمیدیم».
+with serving(ART.parent):
+    _ex_real = [api.search(q=q, k=8) for q in ("ماشین غیر از پراید زیر 2 میلیارد", "بجز ایران خودرو هر ماشینی")]
+_ex_panel, why_ex = node({"component": "components/IntentPanel.tsx", "export": "default",
+                          "props": [{"intent": as_json(r.intent)} for r in _ex_real]})
+_ex_html = (_ex_panel or {}).get("markup", [])
+_ex_f = [_facts11(h) for h in _ex_html]
+check("EX4: the panel says the names excluded in a line of their own, «بجز: پراید» for «ماشین غیر از پراید زیر 2 "
+      "میلیارد» and «بجز: ایران‌خودرو، پژو، ری‌را» for «بجز ایران خودرو هر ماشینی», and nothing under «نفهمیدیم»",
+      len(_ex_f) == 2 and _ex_f[0].get("بجز") == "پراید"
+      and _ex_f[1].get("بجز") == f"ایران{_ZW}خودرو، پژو، ری{_ZW}را"
+      and not any("نفهمیدیم" in h for h in _ex_html), why_ex or str(_ex_f))
+
 print()
 if FAILS:
     print(f"FAILED ({len(FAILS)}): " + ", ".join(FAILS))

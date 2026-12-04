@@ -302,6 +302,10 @@ class Intent(BaseModel):
     # The provinces named as where the car should be; any one meets it. Empty
     # when none was stated.
     provinces: list[str] = Field(default_factory=list)
+    # The models and the makes the buyer excludes; a listing of one is left
+    # out.
+    excluded_models: list[str] = Field(default_factory=list)
+    excluded_makes: list[str] = Field(default_factory=list)
     use_case: str | None = None
     risk_profile: str | None = None
     deal_breakers: list[str] = Field(default_factory=list)

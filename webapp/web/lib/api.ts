@@ -251,6 +251,9 @@ export interface Intent {
      model, a company's name with its own makes. */
   makes: string[];
   provinces: string[];
+  /* The models and the makes the buyer excludes. */
+  excluded_models: string[];
+  excluded_makes: string[];
   use_case: string | null;
   risk_profile: string | null;
   deal_breakers: string[];

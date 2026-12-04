@@ -59,6 +59,11 @@ export default function IntentPanel({ intent }: { intent: Intent }) {
     known.push([by('خودرو', 'model'), intent.models
       .map((m) => m.split('|').map((p) => MODEL_FA[p.toLowerCase()] ?? p).join(' ')).join('، ')]);
   }
+  const excluded = [...(intent.excluded_makes ?? []), ...(intent.excluded_models ?? [])];
+  if (excluded.length) {
+    known.push(['بجز', excluded
+      .map((m) => m.split('|').map((p) => MODEL_FA[p.toLowerCase()] ?? p).join(' ')).join('، ')]);
+  }
   if (intent.budget_max_toman != null) {
     known.push([
       by(intent.budget_hard ? 'سقف بودجه' : 'سقف بودجه (انعطاف‌پذیر)', 'budget'),
