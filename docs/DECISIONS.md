@@ -11497,3 +11497,125 @@ environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
 on Vercel was not read: it runs `b9f9090`, not this merge (D119); a name
 inside a negated name read as negated reaches a site once the server
 serves `main`.
+
+## D149 — The names a buyer excludes are left out of the listings shown, «بجز: پراید» on the panel, by the owner's choice on a measurement (F1)
+
+Since E2 (D147), a model's or a make's name that the buyer excludes is not
+read, and its phrase was listed under «نفهمیدیم». The listings shown still
+held it. «ماشین غیر از پراید زیر 2 میلیارد» showed all 163 listings run17
+has under 2 billion, its one Pride among them. «بجز ایران خودرو هر ماشینی»
+showed all 492, among them the 210 by IKCO, Peugeot and Reera. The owner
+chose this round on 2026-12-03, in the round of D147, and chose to close
+C1's gap (D148) first.
+
+**Measured** on `main` at `250a674`. The predictions were written and locked
+on 2026-12-03 at 16:46:06Z (sha256 `aaec3b9d…`), together with the
+candidates (sha256 `c18058fc…`) and the suites' 2,059 queries and 323
+listing texts, gathered on that commit (sha256 `4329c4e3…`). Today's
+readings of the made sentences were taken on main before the predictions
+were written. They were inputs, not predictions. Each rule was written
+into its own copy of the repository:
+
+    F0    today
+    F1    the models and the makes a sentence excludes are kept on the
+          reading, and a listing of one is left out of the listings shown,
+          on the ranked path and on the evidence alike; the panel says so
+          in a line of its own, «بجز», and the phrase is no longer listed;
+          a company's name excludes the makes it reads (G2), and a make
+          excluded beside a model of its own excluded too is not
+    F2    F1, except that a company's name excludes its own make alone
+
+    cells, run17 (matched / apart)                     F0          F1          F2
+    «ماشین غیر از پراید زیر 2 میلیارد»              163 / 10    162 / 10    162 / 10
+    «هر ماشینی بجز پژو زیر 1 میلیارد»               12 / 10      8 / 9       8 / 9
+    «پراید و تیبا نمیخوام»                         492 / 0     482 / 0     482 / 0
+    «بجز ایران خودرو هر ماشینی»                    492 / 0     282 / 0     388 / 0
+    «هر ماشینی غیر از پژو 206»                     492 / 0     460 / 0     460 / 0
+    the suites' 2,059 queries, read differently                  19          19
+    the suites' 323 listing texts, read differently               0           0
+
+The 19 queries that read differently are the ones that negate a name. Each
+now excludes the name where it used to list the phrase. Under F1 and F2 the
+19 rows of E2 and C1 that pinned a listed phrase failed. The panel drew
+«بجز: پراید». For «بجز ایران خودرو» it drew «ایران‌خودرو، پژو، ری‌را» under
+F1 and «ایران‌خودرو» under F2. «پراید نیست؟» and «غیر از تهران پراید
+میخوام» read as they did.
+
+All 9 predictions held. The result was put to the owner on 2026-12-04, and
+the owner chose F1. The next round is a negation with a word between it
+and the name («پراید سفید نمیخوام»).
+
+Merged on 2026-12-04 in #104:
+
+    commit    what it does                                          suites    bare
+    b7d645d   the names excluded, the API, the panel, the rows,        4359    3577
+              the counts
+    0430f01   the README and the roadmap's parser item                4359    3577
+
+Each commit passed on its own with the network off: the suites, the bare
+set, and the site's typecheck, lint and build. CI succeeded on the head.
+The code as built read every cell exactly as F1 was measured: 12 made
+sentences, 2,059 queries, 323 texts, 5 searches and 2 panels.
+
+**The rule** is in these places:
+- `caro/ranking.py`: `_excluded`, `IntentSpec.excluded_models` and
+  `excluded_makes`, and `_passes`;
+- `webapp/api/main.py`: `_intent` and `_evidence`;
+- `Intent` in `webapp/api/schemas.py` and in `webapp/web/lib/api.ts`;
+- `webapp/web/components/IntentPanel.tsx`.
+
+A model's name, a number or a make's name that a negation stands beside
+(E2, C1) is excluded. It is kept on the reading, and a row or a listing of
+it is left out. It is matched the way a wanted model or make is, and the
+ladder never loosens it. `_negations`, which listed the phrase, is gone.
+
+**Tests.**
+- `tests/test_ranking.py`:
+  - the 19 rows of E2 and C1 that pinned a listed phrase now pin the names
+    excluded;
+  - six more sentences, two of them pinning what was found while building;
+  - `_passes` on ingest's keys: five rows, and one row for the ladder.
+- `tests/test_api_contract.py`, EX1-EX3, counted from run17:
+  - the Prides are left out of «ماشین زیر 2 میلیارد»;
+  - IKCO's three makes are left out of every listing;
+  - the 206 alone is left out of every listing, and out of the Peugeots.
+- `tests/test_screens.py`, EX4: the panel's «بجز» line is in Persian, and
+  nothing is listed under «نفهمیدیم».
+
+**Mutants**, with bytecode off, in a worktree of their own and against a
+baseline on the clean code: 14 of 18 were caught. Four lived:
+- A number inside a longer number. No row reaches it. Under it, «مدل 1405
+  نمیخوام» would exclude the 405.
+- A name, or a make's name, excluded only where it stands and not inside a
+  longer negated name (two mutants). On the names the rows hold, both are
+  in effect equivalent.
+- The evidence matching an excluded model by its own name alone. It would
+  keep a model two makes write («jac|s5»), and no row excludes one on
+  run17's evidence.
+
+No row was added to catch them.
+
+**Left.** The first five were found while building, and none of them was
+measured.
+- A make or a company excluded beside a model of its own, written apart, is
+  not excluded itself. «بجز سایپا و پراید» leaves out the Pride alone. This
+  is pinned.
+- «بجز کیا و هیوندای سوناتا» shows nothing. The negation does not reach
+  «سوناتا» past «هیوندای», so the Sonata is read as wanted and Hyundai is
+  excluded. This is pinned.
+- An excluded longer name also excludes the shorter one it holds. «هر
+  ماشینی غیر از ام وی ام x22 پرو» leaves out the X22 too.
+- A filter that names the make or the model the sentence excludes shows
+  nothing, for example «هر ماشینی بجز پژو» with the make Peugeot.
+- A negated year is read as the minimum year. «پراید مدل 1400 نباشه» reads
+  1400 and up. This predates F1 and was seen in passing.
+- A negation with a word between it and the name is the owner's next round.
+- D133's other items stand.
+
+**On `main` after `d57d674`**, read on 2026-12-04: `ci` and `images` passed
+at the first attempt. Among their steps were the e2e walk and the images
+job's walk of the key routes in a browser, and `reached` said that no
+environment is named yet. Nothing was pushed to `Tecso-Dev/caro`. The site
+on Vercel was not read: it runs `b9f9090`, not this merge (D119). The names
+excluded will be left out of the listings on a site once the server serves
+`main`.
