@@ -497,16 +497,17 @@ or is a whole number taken for no year, no model's number and no engine's
 size: «۵۰۰ تا ۸۰۰ میلیون», D123 to D127), the minimum year, an odometer cap in
 five shapes, the province where the car should be (by its name, or by its
 capital's, with the assumption printed: «در مشهد» is Razavi Khorasan), the
+models and the makes the buyer excludes, since 2026-12-04 («غیر از پراید و
+تیبا», «پژو نباشه», «بجز ایران خودرو» its company's three makes, «پژو 206
+نمیخوام» the 206 and not every Peugeot), a listing of one left out of those
+shown and the panel saying so, «بجز: پراید», the
 use, the risk profile and the red lines. It lists under «نفهمیدیم» what it
 does not read: another city after a cue it knows («در کاشان»; a make's name
 after it is no part of it since 2026-12-03, «در مرند پژو میخوام» listing «در
 مرند»), a figure with
 no scale word, a phrase it cannot place, and since 2026-11-29 a phrase that
 holds a model's name only inside another word («گرند ویتارا», «تارا» standing
-inside it), a name counting there, as everywhere, as a word of its own, and
-since 2026-12-03 a model or a make the buyer excludes, which it reads as
-none («غیر از پراید و تیبا», «پژو نباشه»), a name of two words with its parts
-(«پژو 206 نمیخوام» reading neither the 206 nor Peugeot).
+inside it), a name counting there, as everywhere, as a word of its own.
 
 What it does not read yet, each pinned by a test so that it changes on
 purpose, is in the roadmap with the numbers measured for it: a city that is no

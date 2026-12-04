@@ -195,19 +195,30 @@ an item says so.
    The same day, the owner's choice on a measurement (C1, D148): a name, a number
    or a make's name inside a longer name a negation stands beside is negated
    with it, so «هر ماشینی غیر از پژو 206» shows the 492 listings, not the 32
-   206s, and «پژو 206 نمیخوام» no longer the 105 Peugeots. Next, by the
-   owner's choice of the same day: the name excluded left out of the
-   listings shown, the panel saying so («بجز: پراید»). Offered on
-   2026-11-02, on 2026-11-26, on 2026-11-29, twice on 2026-12-01 and three
-   times on 2026-12-03 and not chosen: a short unread name listed as
-   unread; offered three times on 2026-11-29, twice on 2026-12-01 and three
-   times on 2026-12-03 and not chosen: «جک», a word, not listed beside a
+   206s, and «پژو 206 نمیخوام» no longer the 105 Peugeots. On 2026-12-04,
+   the owner's choice on a measurement (F1): the models and the makes a
+   sentence excludes are kept on the reading, a company's name with its
+   makes, and a listing of one is left out of those shown, the panel saying
+   so in a line of its own, so «ماشین غیر از پراید زیر 2 میلیارد» shows 162
+   of run17's 163 listings under 2 billion, not its one Pride, with «بجز:
+   پراید», and «بجز ایران خودرو هر ماشینی» 282 of its 492, none of IKCO's,
+   Peugeot's or Reera's. Found while it was built: a make or a company
+   excluded beside a model of its own written apart is not excluded itself,
+   so «بجز سایپا و پراید» leaves out the Pride alone, and «بجز کیا و هیوندای
+   سوناتا», the negation not reaching «سوناتا» past «هیوندای», reads the
+   Sonata wanted and Hyundai excluded and shows nothing. Next, by the
+   owner's choice of the same day: a negation with a word between it and
+   the name («پراید سفید نمیخوام»). Offered on 2026-11-02, on 2026-11-26, on
+   2026-11-29, twice on 2026-12-01, three times on 2026-12-03 and on
+   2026-12-04 and not chosen: a short unread name listed as unread; offered
+   three times on 2026-11-29, twice on 2026-12-01, three times on 2026-12-03
+   and on 2026-12-04 and not chosen: «جک», a word, not listed beside a
    model; offered twice on 2026-11-29 and twice on 2026-12-01 and not
    chosen: a label for Farda's T5 on the site that, typed back as a query,
    names it;
-   offered twice on 2026-12-01 and three times on 2026-12-03 and not chosen:
-   «کیا» as «who» at the start of a clause that a verb ends («کیا تو تهران
-   تیبا میفروشن»).
+   offered twice on 2026-12-01, three times on 2026-12-03 and on 2026-12-04
+   and not chosen: «کیا» as «who» at the start of a clause that a verb ends
+   («کیا تو تهران تیبا میفروشن»).
    A session measures and builds; the owner decides each.
 5. **An estimator that clears the gate on real data** (the product gaps, item
    2). A session, on the corpus of item 2. It is what reopens the ranked
