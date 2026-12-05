@@ -499,8 +499,11 @@ five shapes, the province where the car should be (by its name, or by its
 capital's, with the assumption printed: «در مشهد» is Razavi Khorasan), the
 models and the makes the buyer excludes, since 2026-12-04 («غیر از پراید و
 تیبا», «پژو نباشه», «بجز ایران خودرو» its company's three makes, «پژو 206
-نمیخوام» the 206 and not every Peugeot), a listing of one left out of those
-shown and the panel saying so, «بجز: پراید», the
+نمیخوام» the 206 and not every Peugeot; and since 2026-12-05 past the words
+that carry a negation, «پراید رو نمیخوام», and a model's name right after
+its own make's as one name with it, «بجز کیا و هیوندای سوناتا» the Sonata
+and Kia), a listing of one left out of those shown and the panel saying so,
+«بجز: پراید», the
 use, the risk profile and the red lines. It lists under «نفهمیدیم» what it
 does not read: another city after a cue it knows («در کاشان»; a make's name
 after it is no part of it since 2026-12-03, «در مرند پژو میخوام» listing «در

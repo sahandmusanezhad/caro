@@ -205,15 +205,27 @@ an item says so.
    Peugeot's or Reera's. Found while it was built: a make or a company
    excluded beside a model of its own written apart is not excluded itself,
    so «بجز سایپا و پراید» leaves out the Pride alone; «بجز کیا و هیوندای
-   سوناتا», the negation not reaching «سوناتا» past «هیوندای», reads the
-   Sonata wanted and Hyundai excluded and shows nothing; a longer name
+   سوناتا», the negation not reaching «سوناتا» past «هیوندای», read the
+   Sonata wanted, Hyundai excluded, and showed nothing until B2; a longer name
    excluded excludes the shorter one it holds, so «هر ماشینی غیر از ام وی ام
    x22 پرو» leaves out the X22 too; and a filter naming the make or the
    model the sentence excludes shows nothing. Seen in passing, from before
    F1: a negated year is read as the minimum year, so «پراید مدل 1400 نباشه»
-   reads 1400 and up. Next, by the
-   owner's choice of the same day: a negation with a word between it and
-   the name («پراید سفید نمیخوام»). Offered on 2026-11-02, on 2026-11-26, on
+   reads 1400 and up. On 2026-12-05, the owner's choice on a measurement
+   (B2): a negation after a name reaches it past the words that carry
+   one («رو», «را», «اصلا», «دیگه», «هم» …), and a model's name right
+   after its own make's name is one name with it, so «پراید رو نمیخوام»
+   shows 491 of run17's 492 listings, not its one Pride, and «بجز کیا و
+   هیوندای سوناتا» 480, none of the Sonatas or the Kias, where it showed
+   nothing. A word of any other kind between stops it, and the name reads
+   as before: «پراید سفید نمیخوام» reads the Pride, the colour neither read
+   nor listed. Passing one word of any kind besides (B1) left out the Pride
+   in «پراید تصادفی نباشه» and «پراید تهران نباشه» too. Next, by the owner's
+   choice of the same day: «بجز سایپا و پراید» leaving out the Pride alone;
+   then the negated year, the longer name excluding the shorter, and the
+   filter naming a name excluded; then a word refused and not read, «سفید»
+   in «پراید سفید نمیخوام», listed as not understood, offered on 2026-12-05
+   to come first and not chosen. Offered on 2026-11-02, on 2026-11-26, on
    2026-11-29, twice on 2026-12-01, three times on 2026-12-03 and on
    2026-12-04 and not chosen: a short unread name listed as unread; offered
    three times on 2026-11-29, twice on 2026-12-01, three times on 2026-12-03
