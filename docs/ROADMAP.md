@@ -57,7 +57,7 @@ an item says so.
   two environments; the error reports' DSN set for the API and the site;
   `caro.noxioai.com` behind Cloudflare; UptimeRobot alerting to Telegram.
   The owner, every step written down in [PHASE0_SETUP](PHASE0_SETUP.md).
-  Every merge since D84 has its entry, D85 to D106 and D109 to D151, and
+  Every merge since D84 has its entry, D85 to D106 and D109 to D152, and
   the owner's two decisions after phase 7 theirs, D107 and D108.
 - **Phases 1 to 7 built, merged and closed** on 2026-11-07 (this
   repository's pull requests #18 to #23 and #25; #24, the repository's side
@@ -212,7 +212,7 @@ an item says so.
    model the sentence excludes shows nothing. Seen in passing, from before
    F1: a negated year is read as the minimum year, so «پراید مدل 1400 نباشه»
    reads 1400 and up. On 2026-12-05, the owner's choice on a measurement
-   (B2): a negation after a name reaches it past the words that carry
+   (B2, D152): a negation after a name reaches it past the words that carry
    one («رو», «را», «اصلا», «دیگه», «هم» …), and a model's name right
    after its own make's name is one name with it, so «پراید رو نمیخوام»
    shows 491 of run17's 492 listings, not its one Pride, and «بجز کیا و
