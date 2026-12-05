@@ -3296,6 +3296,24 @@ check(f"EX3: on {RUN}, «هر ماشینی غیر از پژو 206» leaves out t
       and _ex_n(_ex_pg) == _mk_count.get("Peugeot", 0) - _ex_n206 and bool(_ex_all(_ex_pg))
       and all(e["make"] == "Peugeot" and (e["model"] or "").lower() != "206" for e in _ex_all(_ex_pg)),
       str((_ex_n(_ex_206), _ex_n(_ex_pg), _ex_n206, _mk_count.get("Peugeot"))))
+# A negation after a name reaches it past the words that carry one, and a
+# model's name right after its own make's name is one name with it
+# (2026-12-05, the owner's choice on a measurement, B2).
+_ex_ro, _ex_son = _ex_get("پراید رو نمیخوام"), _ex_get("بجز کیا و هیوندای سوناتا")
+_ex_npr = sum(1 for x in _md_cars if (x.model or "").lower() == "pride")
+_ex_nson = sum(1 for x in _md_cars if (x.model or "").lower() == "sonata")
+check(f"EX5: on {RUN}, «پراید رو نمیخوام» excludes the Pride and shows every other listing, and «بجز کیا و "
+      "هیوندای سوناتا» excludes the Sonata and Kia, not Hyundai, and shows every listing less the Sonatas and the Kias",
+      _ex_ro["intent"]["excluded_models"] == ["pride"] and _ex_ro["intent"]["models"] == []
+      and _ex_npr > 0 and _ex_n(_ex_ro) == len(_md_cars) - _ex_npr
+      and not any((e["model"] or "").lower() == "pride" for e in _ex_all(_ex_ro))
+      and _ex_son["intent"]["excluded_models"] == ["sonata"] and _ex_son["intent"]["excluded_makes"] == ["Kia"]
+      and _ex_son["intent"]["models"] == [] and _ex_son["intent"]["makes"] == []
+      and _ex_nson > 0 and _mk_count.get("Kia", 0) > 0
+      and _ex_n(_ex_son) == len(_md_cars) - _ex_nson - _mk_count.get("Kia", 0)
+      and any(e["make"] == "Hyundai" for e in _ex_all(_ex_son))
+      and not any(e["make"] == "Kia" or (e["model"] or "").lower() == "sonata" for e in _ex_all(_ex_son)),
+      str((_ex_n(_ex_ro), _ex_npr, _ex_n(_ex_son), _ex_nson, _mk_count.get("Kia"), len(_md_cars))))
 
 
 # ---------------------------------------------------------------------------

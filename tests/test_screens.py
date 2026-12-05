@@ -1612,6 +1612,21 @@ check("EX4: the panel says the names excluded in a line of their own, «بجز: 
       and _ex_f[1].get("بجز") == f"ایران{_ZW}خودرو، پژو، ری{_ZW}را"
       and not any("نفهمیدیم" in h for h in _ex_html), why_ex or str(_ex_f))
 
+# A negation after a name past the words that carry one, and a make's name
+# with its own model's (2026-12-05, the owner's choice on a measurement, B2):
+# the panel says the names excluded, and no make or model wanted.
+with serving(ART.parent):
+    _nb_real = [api.search(q=q, k=8) for q in ("پراید رو نمیخوام", "بجز کیا و هیوندای سوناتا")]
+_nb_panel, why_nb = node({"component": "components/IntentPanel.tsx", "export": "default",
+                          "props": [{"intent": as_json(r.intent)} for r in _nb_real]})
+_nb_html = (_nb_panel or {}).get("markup", [])
+_nb_f = [_facts11(h) for h in _nb_html]
+check("EX6: the panel draws «بجز: پراید» for «پراید رو نمیخوام» and «بجز: کیا، سوناتا» for «بجز کیا و هیوندای "
+      "سوناتا», no «برند» and no «خودرو» line, and nothing under «نفهمیدیم»",
+      len(_nb_f) == 2 and _nb_f[0].get("بجز") == "پراید" and _nb_f[1].get("بجز") == "کیا، سوناتا"
+      and not any(f.get("برند") or f.get("خودرو") for f in _nb_f)
+      and not any("نفهمیدیم" in h for h in _nb_html), why_nb or str(_nb_f))
+
 print()
 if FAILS:
     print(f"FAILED ({len(FAILS)}): " + ", ".join(FAILS))

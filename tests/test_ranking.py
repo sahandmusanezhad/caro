@@ -1980,8 +1980,46 @@ for q, models, makes, out_models, out_makes, unread, why in [
     ("پراید زیر 500 میلیون", ("pride",), (), (), (), (), "none excluded"),
     ("بجز سایپا و پراید", (), (), ("pride",), (), (),
      "a company excluded beside a model of its own written apart: the model alone, as measured"),
-    ("بجز کیا و هیوندای سوناتا", ("sonata",), (), (), ("Hyundai", "Kia"), (),
-     "  a make between the negation and a model: the model read, as it was, its make excluded"),
+    ("بجز کیا و هیوندای سوناتا", (), (), ("sonata",), ("Kia",), (),
+     "  a make right before a model of its own: one name with it since B2 (below), the model excluded, not the make"),
+]:
+    _sp = P.parse(q)
+    _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
+    check(f"«{q}» → {list(models) or 'no model'}, makes {list(makes) or 'none'}, "
+          f"excludes {list(out_models + out_makes) or 'nothing'}, «نفهمیدیم» {list(unread) or 'nothing'} ({why})",
+          _sp.model_hints == models and _sp.makes == makes and _sp.excluded_models == out_models
+          and _sp.excluded_makes == out_makes and _un == unread,
+          str((_sp.model_hints, _sp.makes, _sp.excluded_models, _sp.excluded_makes, _sp.unparsed)))
+
+
+# ---------------------------------------------------------------------------
+print("\na negation after a name reaches it past the words that carry one (2026-12-05, the owner's choice on a "
+      "measurement, B2)")
+# A negation after a name was read only right after it, so a word between
+# turned the reading around: «پراید رو نمیخوام» read the Pride as wanted. It
+# reaches the name past the words that carry a negation («رو», «را», «اصلا»,
+# «دیگه», «هم» …); a word of any other kind stops it, and the name reads as it
+# did. A model's name right after its own make's name is one name with it, its
+# make neither excluded nor read.
+for q, models, makes, out_models, out_makes, unread, why in [
+    ("پراید رو نمیخوام", (), (), ("pride",), (), (), "«رو», the object's mark, between"),
+    ("پراید را نمیخواهم", (), (), ("pride",), (), (), "  «را»"),
+    ("پراید اصلا نمیخوام", (), (), ("pride",), (), (), "  «اصلا»"),
+    ("تیبا دیگه نمیخوام", (), (), ("tiba",), (), (), "  «دیگه»"),
+    ("سمند هم نباشه", (), (), ("samand",), (), (), "  «هم», before «نباشه»"),
+    ("پراید رو اصلا نمیخوام", (), (), ("pride",), (), (), "  two of them"),
+    ("پراید و تیبا رو نمیخوام", (), (), ("pride", "tiba"), (), (), "two names joined, then «رو»: both"),
+    ("پژو 206 رو نمیخوام", (), (), ("206",), (), (), "a name of two words, then «رو»: the 206, no make"),
+    ("بجز سایپا تیبا", (), (), ("tiba",), (), (),
+     "a company's name right before a model of its own: one name with it, the model excluded"),
+    ("هیوندای سوناتا نمیخوام", (), (), ("sonata",), (), (), "  a make's, the negation after: no make read"),
+    ("کیا سراتو رو نمیخوام", (), (), ("cerato-assembled",), (), (), "  and «رو» between"),
+    ("پراید تصادفی نمیخوام", ("pride",), (), (), (), (), "a word of another kind between: as it was"),
+    ("پراید سفید رو نمیخوام", ("pride",), (), (), (), (), "  before «رو»"),
+    ("پراید 1400 نباشه", ("pride",), (), (), (), (), "  a number"),
+    ("هیوندای سوناتا میخوام", ("sonata",), (), (), (), (), "a make and its model, no negation: as it was"),
+    ("غیر از یه پراید", ("pride",), (), (), (), ("غیر از یه",),
+     "a word between a negation before a name and the name: as it was"),
 ]:
     _sp = P.parse(q)
     _un = tuple(u.strip() for u in _sp.unparsed if u.strip())
