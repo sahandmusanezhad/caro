@@ -559,9 +559,33 @@ def _names_model(q: str, alias: str, bare: str) -> bool:
 # 2,051 queries and 323 texts, the predictions locked first: none of the
 # suites' reads differently. Leaving a make's name inside out of it (C2)
 # read «پژو 206 نمیخوام» as Peugeot still.
+#
+# A NEGATION AFTER A NAME REACHES IT PAST THE WORDS THAT CARRY ONE (2026-12-05,
+# the owner's choice on a measurement, B2). A negation after a name was read
+# only right after it, so a word between turned the reading around: «پراید رو
+# نمیخوام» read the Pride as wanted and showed run17's one Pride, and «پراید و
+# تیبا رو نمیخوام» its 9 Tibas. It reaches the name past any number of the
+# words that carry a negation (`_CARRY`: «رو», «را», «اصلا», «اصن», «ابدا»,
+# «هم», «دیگه», «دیگر», «که», «فعلا», «واقعا», «حتما», «لطفا», «هیچ وقت»). A
+# word of any other kind stops it, for in the suites' queries such a word is
+# mostly what the buyer refuses and the car what they want: «پراید تصادفی
+# نباشه», «پراید تهران نباشه» and «پراید سفید نمیخوام» read the Pride as
+# before. And a model's name right after its own make's name (or a company's
+# that reads that make, MAKE_ALSO) is one name with it, on either side of a
+# negation (`_negated_names`), the make then neither excluded nor read (F1):
+# «بجز کیا و هیوندای سوناتا» excluded Hyundai, read the Sonata and showed
+# nothing, and leaves out the Sonatas and the Kias, showing 480; «هیوندای
+# سوناتا نمیخوام» showed the 11 other Hyundais alone, and shows 488. Measured
+# on 22 made sentences, 5 searches on run17 and the suites' 2,066 queries and
+# 323 texts, the predictions locked first: one of the queries reads
+# differently, «بجز کیا و هیوندای سوناتا». Passing one word of any kind
+# besides (B1) left out the Pride in «پراید تصادفی نباشه» and «پراید تهران
+# نباشه» too.
 _NEG_BEFORE = re.compile(r"(?:^|(?<=\s))(غیر(?:\s+از)?|به\s*جز|بجز|جز|نه|خارج\s+از|بدون)\s+"
                          r"(?:[^\s،,]+(?:\s+[^\s،,]+)?\s*(?:،|,|\sو|\sیا)\s+)*$")
+_CARRY = r"(?:رو|را|اصلاً?|اصن|ابداً?|هم|دیگه|دیگر|که|فعلاً?|واقعاً?|حتماً?|لطفاً?|هیچ\s*وقت)"
 _NEG_AFTER = re.compile(r"(?:\s*(?:،|,|\sو|\sیا)\s+[^\s،,]+(?:\s+[^\s،,]+)?)*"
+                        r"(?:\s+" + _CARRY + r"(?!\w))*"
                         r"\s*(?:نباش(?:ه|د|ن|ند)?|نمی\s*خوا(?:م|هم|یم)|نخوا(?:م|هم|یم))(?!\w)")
 
 
@@ -579,16 +603,25 @@ def _negation_direct(text: str, s: int, e: int) -> str | None:
 @functools.lru_cache(maxsize=256)
 def _negated_names(text: str) -> tuple[tuple[int, int, str], ...]:
     """Each model's name and make's name in `text` that a negation stands
-    beside, as its start, its end and the phrase; a number is not one."""
+    beside, as its start, its end and the phrase; a number is not one. A
+    model's name right after its own make's name is one name with it (B2)."""
     out = []
     folded = text.translate(_FOLD)
-    for als in MODEL_ALIASES.values():
+    for k, als in MODEL_ALIASES.items():
+        own = [n for mk, ns in MAKES if _KEY_MAKE[k] in (mk, *MAKE_ALSO.get(mk, ())) for n in ns
+               if n.translate(_FOLD) in folded]
         for a in als:
             if a not in _NUMERIC_ALIASES and a.translate(_FOLD) in folded:
                 for s, e in name_spans(text, a):
                     p = _negation_direct(text, s, e)
                     if p:
                         out.append((s, e, p))
+                    for n in own:
+                        for ms, me in make_spans(text, n):
+                            if me < s and not text[me:s].strip():
+                                p = _negation_direct(text, ms, e)
+                                if p:
+                                    out.append((ms, e, p))
     for _mk, ns in MAKES:
         for n in ns:
             if n.translate(_FOLD) in folded:
