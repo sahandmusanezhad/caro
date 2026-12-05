@@ -11768,3 +11768,143 @@ walked the key routes against them in a browser and pushed them, and
 `reached` said that no environment is named yet. Nothing was pushed to
 `Tecso-Dev/caro`. The site on Vercel was not read: it runs `b9f9090`, not
 this merge (D119).
+
+## D152 — A negation after a name reaches it past «رو», «اصلا», «دیگه» and the like, and a make's name and its own model's are one name, by the owner's choice on a measurement (B2)
+
+A negation after a model's or a make's name was read only right after it,
+so a word between turned the reading around. «پراید رو نمیخوام» read the
+Pride as wanted and showed run17's one Pride, and «پراید و تیبا رو
+نمیخوام» showed its 9 Tibas. A negation that reached a make's name did not
+reach its own model written right after it either. «بجز کیا و هیوندای
+سوناتا» excluded Hyundai, read the Sonata as wanted and showed nothing
+(D149's second gap), and «هیوندای سوناتا نمیخوام» showed the 11 Hyundais
+that are not Sonatas, and nothing else. The owner chose this round on
+2026-12-04, in the round of D149, with «پراید سفید نمیخوام» as its example
+and «بجز کیا و هیوندای سوناتا» as one of its cells, and chose to close the
+suites job's hole (D151) first.
+
+**Measured** on `main` at `776fd09`. The predictions were written and locked
+on 2026-12-05 at 10:07:04Z (sha256 `2cd5df79…`), together with the
+candidates (sha256 `c1a219a4…`) and the suites' 2,066 queries and 323
+listing texts, gathered on that commit (sha256 `8ba5b63e…`). Today's
+readings of the 22 made sentences were taken on main before the
+predictions were written. They were inputs, not predictions. Each rule was
+written into its own copy of the repository:
+
+    B0    today
+    B1    a negation after a name reaches it past any number of the words
+          that carry one («رو», «را», «اصلا», «اصن», «ابدا», «هم», «دیگه»,
+          «دیگر», «که», «فعلا», «واقعا», «حتما», «لطفا», «هیچ وقت»), and
+          past one word of any other kind among them; a model's name right
+          after its own make's name (or a company's that reads that make)
+          is one name with it, on either side of a negation, the make then
+          neither excluded nor read (F1)
+    B2    B1, except that only the words that carry a negation are passed:
+          a word of any other kind stops it
+
+    cells, run17 (matched / apart)                     B0          B1          B2
+    «پراید سفید نمیخوام»                              1 / 0     491 / 0       1 / 0
+    «پراید رو نمیخوام»                                1 / 0     491 / 0     491 / 0
+    «بجز کیا و هیوندای سوناتا»                        0 / 0     480 / 0     480 / 0
+    «هیوندای سوناتا نمیخوام»                         11 / 0     488 / 0     488 / 0
+    «پراید و تیبا رو نمیخوام»                         9 / 0     482 / 0     482 / 0
+    the 22 made sentences, read differently                       16          12
+    the suites' 2,066 queries, read differently                    9           1
+    the suites' 323 listing texts, read differently                0           0
+
+Under B2 the 12 made sentences that read differently are those with a word
+that carries a negation, or with a make's name right before its own model.
+Each excludes the model it names, «بجز کیا و هیوندای سوناتا» Kia too, and
+none reads a model or a make as wanted. The one query of the suites that
+reads differently is «بجز کیا و هیوندای سوناتا», and its row failed. The
+panel drew «بجز: پراید» and «بجز: کیا، سوناتا» and listed nothing. Under B1
+the owner's example, «پراید سفید نمیخوام», left out the Pride. So did
+«پراید تصادفی نباشه» and the four «پراید تهران نباشه», and «سمند فرسوده
+نباشه» left out the Samand. In each, the word between is what the buyer
+refuses, and the car is what they want. Under B1, eight rows failed: that
+one, and seven that pin a name read as wanted past a word between.
+
+All 9 predictions held. The result was put to the owner on 2026-12-05, and
+the owner chose B2. The next round is «بجز سایپا و پراید», which leaves out
+the Pride alone. After it come the negated year, a longer name excluded
+excluding the shorter one, and a filter naming a name excluded, in that
+order. Then comes a word refused and not read («سفید» in «پراید سفید
+نمیخوام»), to be listed under «نفهمیدیم»; it was offered to come first and
+not chosen.
+
+Merged on 2026-12-05 in #110:
+
+    commit    what it does                                          suites    bare
+    3dc27f7   the words that carry a negation, a make's name with     4378    3594
+              its own model's, the rows, the counts
+    4ba5634   the README and the roadmap's parser item                4378    3594
+
+Each commit passed on its own with the network off: the suites, the bare
+set, and the site's typecheck, lint and build. CI succeeded on the head.
+The code as built read every cell exactly as B2 was measured: 22 made
+sentences, 2,066 queries, 323 texts, 5 searches and 2 panels.
+
+**The rule** is in `caro/ranking.py`:
+- `_CARRY` holds the words that carry a negation. `_NEG_AFTER` passes any
+  number of them between a name and the negation after it.
+- `_negated_names` takes a model's name right after its own make's name (or
+  a company's that reads that make, `MAKE_ALSO`) as one name with it. The
+  make's name inside it is negated with it (C1) and, being the model's own,
+  is not excluded (F1).
+
+**Tests.**
+- `tests/test_ranking.py`:
+  - the row of «بجز کیا و هیوندای سوناتا» now pins the Sonata and Kia
+    excluded, and no model read;
+  - 16 more sentences: eleven that read differently under B2, and five that
+    read as they did (a word of another kind between, a number between, no
+    negation, a word between a negation before a name and the name).
+- `tests/test_api_contract.py`, EX5, counted from run17: «پراید رو نمیخوام»
+  leaves out the Prides alone; «بجز کیا و هیوندای سوناتا» leaves out the
+  Sonatas and the Kias, and shows Hyundai's other models.
+- `tests/test_screens.py`, EX6: the panel draws «بجز: پراید» and «بجز: کیا،
+  سوناتا», no «برند» and no «خودرو», and nothing under «نفهمیدیم».
+
+**Mutants**, with bytecode off, in a worktree of their own and against a
+baseline on the clean code: 9 of 14 were caught. Five lived:
+- The carrying words no row names («اصن», «ابدا», «دیگر», «که», «فعلا»,
+  «واقعا», «حتما», «لطفا», «هیچ وقت») carrying none. No row names them.
+- A carrying word read at the start of a longer word. It is in effect
+  equivalent: only a negation may follow the carrying words, so the longer
+  word would have to run straight into «نمیخوام» or «نباشه».
+- A make's name right before a model being one name with it whatever the
+  make, not only the model's own. Under it, «کیا پراید نمیخوام» would
+  exclude Kia as well as the Pride.
+- A company's name not being one name with its makes' models (`MAKE_ALSO`
+  left out). Under it, «بجز ایران خودرو پارس» would read the Pars as wanted
+  and exclude IKCO's makes, and so show nothing.
+- A make's name being one name with its own model however far before it.
+  Under it, «هیوندای میخوام ولی سوناتا نمیخوام» would no longer read
+  Hyundai as wanted.
+
+No row holds the sentences that would tell the last three apart, and no
+row was added to catch any of the five.
+
+**Left.**
+- A word of any other kind between a name and the negation after it.
+  «پراید سفید نمیخوام» reads the Pride as wanted and lists nothing, and
+  «دنا پلاس نمیخوام» reads the Dena as wanted. This is pinned.
+- A word between a negation before a name and the name. «غیر از یه پراید»
+  reads the Pride as wanted and lists «غیر از یه». This is pinned.
+- Seen while building it, not measured and not pinned: a model named by its
+  number alone, right after its make's or its company's name, is not one
+  name with it. «بجز ایران خودرو 206» reads the 206 as wanted and IKCO's
+  makes as excluded, and shows nothing. «ایران خودرو 206 نمیخوام» reads
+  IKCO's makes as wanted and excludes the 206.
+- D149's other gaps stand: «بجز سایپا و پراید», the negated year, the
+  longer name excluded excluding the shorter one, and the filter naming a
+  name excluded. So do D133's other items.
+
+**On `main` after `7b40b95`**, read on 2026-12-05: `ci` and `images` passed
+at the first attempt. In the `suites` job all 4378 assertions across 19
+suites passed. The images job ran the suites inside the image with none
+skipped, built both images, walked the key routes against them in a
+browser and pushed them, and `reached` said that no environment is named
+yet. Nothing was pushed to `Tecso-Dev/caro`. The site on Vercel was not
+read: it runs `b9f9090`, not this merge (D119). The new readings will reach
+a site once the server serves `main`.
